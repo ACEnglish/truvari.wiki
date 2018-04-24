@@ -38,8 +38,8 @@ Pull the TP sets' difference.
 -----------------------------
 
 ```bash
-cat missed_names.txt | xargs -I {} grep {} cmp_A/combined_tps.txt > missed_by_B.txt
-cat missed_names.txt | xargs -I {} grep {} cmp_B/combined_tps.txt > missed_by_A.txt
+cat missed_names.txt | xargs -I {} grep -w {} cmp_A/combined_tps.txt > missed_by_B.txt
+cat missed_names.txt | xargs -I {} grep -w {} cmp_B/combined_tps.txt > missed_by_A.txt
 ```
 
 To look at the base-calls that Bsvs found, but Asvs didn't, run `cut -f1-12 missed_by_A.txt`.
