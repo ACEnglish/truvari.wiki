@@ -31,15 +31,15 @@ Grab the FNs missed by only one program.
 ----------------------------------------
 
 ```bash
-(grep -v "#" cmp_A/fn.vcf && grep -v "#" cmp_B/fn.vcf) | cut -f3 | sort | uniq -c | grep "^ *1 " > missed_names.txt
+(grep -v "#" cmp_A/fn.vcf && grep -v "#" cmp_B/fn.vcf) | cut -f3 | sort | uniq -c | grep "^ *1 " | cut -f2- -d1 > missed_names.txt
 ```
 
 Pull the TP sets' difference.
 -----------------------------
 
 ```bash
-cat missed_names.txt | xargs -I {} grep {} cmp_A/tp-base.vcf > missed_by_B.txt
-cat missed_names.txt | xargs -I {} grep {} cmp_B/tp-base.vcf > missed_by_A.txt
+cat missed_names.txt | xargs -I {} grep {} cmp_A/combined_tps.txt > missed_by_B.txt
+cat missed_names.txt | xargs -I {} grep {} cmp_B/combined_tps.txt > missed_by_A.txt
 ```
 
 To look at the base-calls that Bsvs found, but Asvs didn't, run `cut -f1-12 missed_by_A.txt`.
