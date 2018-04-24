@@ -7,7 +7,7 @@ are different between the programs.
 Below is a set of scripts that may help you generate those results. For our examples,
 we'll be comparing arbitrary programs Asvs and Bsvs aginst base calls Gsvs.
 
-_Note_ - This uses vcf-tools.
+_Note_ - This uses [vcftools](http://vcftools.sourceforge.net/).
 
 Generate the Truvari report for Asvs and Bsvs.
 ----------------------------------------------
