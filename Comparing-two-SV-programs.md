@@ -7,7 +7,7 @@ are different between the programs.
 Below is a set of scripts that may help you generate those results. For our examples,
 we'll be comparing arbitrary programs Asvs and Bsvs aginst base calls Gsvs.
 
-_Note_ - This uses [vcftools](http://vcftools.sourceforge.net/).
+*_Note_* - This assumes that each record in Gsvs has a unique ID in the vcf.
 
 Generate the Truvari report for Asvs and Bsvs.
 ----------------------------------------------
@@ -31,11 +31,11 @@ Grab the FNs missed by only one program.
 ----------------------------------------
 
 ```
-$ vcf-concat cmp_A/fn.vcf cmp_B/fn.vcf | sort | uniq -c | sort -nr | grep "^ *1 " | grep -v "#" | cut -f3 > missed_names.txt
+$ (grep -v "#" cmp_A/fn.vcf && grep -v "#" cmp_B/fn.vcf) | cut -f3 | sort | uniq -c | grep "^ *1 " > missed_names.txt
 ```
 
-Pull the TPs sets' difference.
----------------------------------
+Pull the TP sets' difference.
+-----------------------------
 
 ```
 $ cat missed_names.txt | xargs -I {} grep {} cmp_A/tp-base.vcf > missed_by_B.txt
@@ -50,10 +50,7 @@ Calculate the overlap.
 ----------------------
 
 One may wish for summary numbers of how many calls are shared/unique between the two programs.
-
-You can run `vcf-compare` over the tp-base.vcfs after running `bgzip` and `tabix`.
-
-Alternatively, Truvari has a program to help.
+Truvari has a program to help.
 
 ```
 $ multi_venn.py cmp_A/tp-base.vcf cmp_B/tp-base.vcf
