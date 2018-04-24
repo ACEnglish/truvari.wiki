@@ -12,34 +12,34 @@ we'll be comparing arbitrary programs Asvs and Bsvs aginst base calls Gsvs.
 Generate the Truvari report for Asvs and Bsvs.
 ----------------------------------------------
 
-```
-$ ./truvari.py -b Gsvs.vcf.gz -c Asvs.vcf.gz -o cmp_A/
-$ ./truvari.py -b Gsvs.vcf.gz -c Bsvs.vcf.gz -o cmp_B/
+```bash
+./truvari.py -b Gsvs.vcf.gz -c Asvs.vcf.gz -o cmp_A/
+./truvari.py -b Gsvs.vcf.gz -c Bsvs.vcf.gz -o cmp_B/
 ```
 
 Combine the TPs within each report.
 -----------------------------------
 
-```
-$ cd cmp_A/
-$ paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-call.vcf) > combined_tps.txt
-$ cd ../cmp_B/
-$ paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-call.vcf) > combined_tps.txt
+```bash
+cd cmp_A/
+paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-call.vcf) > combined_tps.txt
+cd ../cmp_B/
+paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-call.vcf) > combined_tps.txt
 ```
 
 Grab the FNs missed by only one program.
 ----------------------------------------
 
-```
-$ (grep -v "#" cmp_A/fn.vcf && grep -v "#" cmp_B/fn.vcf) | cut -f3 | sort | uniq -c | grep "^ *1 " > missed_names.txt
+```bash
+(grep -v "#" cmp_A/fn.vcf && grep -v "#" cmp_B/fn.vcf) | cut -f3 | sort | uniq -c | grep "^ *1 " > missed_names.txt
 ```
 
 Pull the TP sets' difference.
 -----------------------------
 
-```
-$ cat missed_names.txt | xargs -I {} grep {} cmp_A/tp-base.vcf > missed_by_B.txt
-$ cat missed_names.txt | xargs -I {} grep {} cmp_B/tp-base.vcf > missed_by_A.txt
+```bash
+cat missed_names.txt | xargs -I {} grep {} cmp_A/tp-base.vcf > missed_by_B.txt
+cat missed_names.txt | xargs -I {} grep {} cmp_B/tp-base.vcf > missed_by_A.txt
 ```
 
 To look at the base-calls that Bsvs found, but Asvs didn't, run `cut -f1-12 missed_by_A.txt`.
@@ -52,8 +52,8 @@ Calculate the overlap.
 One may wish for summary numbers of how many calls are shared/unique between the two programs.
 Truvari has a program to help.
 
-```
-$ multi_venn.py cmp_A/tp-base.vcf cmp_B/tp-base.vcf
+```bash
+multi_venn.py cmp_A/tp-base.vcf cmp_B/tp-base.vcf
 ```
 
 Example output:
