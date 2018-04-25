@@ -69,3 +69,13 @@ Group	Total	FileName=pct_of_files_calls
 ```
 
 This report says that 50.63% of the Asvs TPs are unique to it. Also, 62.08% of the Bsvs TPs are also found by Asvs.
+
+Shared calls not in the base calls
+----------------------------------
+
+All of the work above has been about how to analyze the TruePositives. If you'd like to see which calls are shared between Asvs and Bsvs that aren't in Gsvs, simply run Truvari again.
+
+```bash
+bgzip cmp_B/fp.vcf && tabix -p vcf cmp_B/fp.vcf.gz
+./truvari.py -b cmp_A/fp.vcf -c cmp_B/fp.vcf.gz -o shared_fps
+```
