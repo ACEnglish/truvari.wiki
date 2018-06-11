@@ -9,10 +9,10 @@ ATCACAGATACAGGAGTACGTACAGTACAGTACGA
 
 30bp Aligned
 1bp Mismatched  (96% similarity)
-5bp  Left-Trimmed (~14% of the sequence)
+5bp  Left-Trimmed (~14% of the bottom sequence)
 ```
 
-The code below runs swalign and Levenshtein to compute the `--pctsim` between the two sequence.
+The code below runs swalign and Levenshtein to compute the `--pctsim` between the two sequences.
 
 
 ```python
