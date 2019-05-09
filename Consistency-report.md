@@ -1,0 +1,53 @@
+In addition to looking at performance of a single set of variation against a baseline, one may wish to measure the consistency between multiple sets of variation. The tool `consistency_report.py` can automatically create that result. 
+
+# Running
+
+Simply provide the input set of VCFs
+
+```bash
+python consistency_report.py fileA.vcf fileB.vcf fileC.vcf
+```
+
+# Matching Entries
+
+VCF entries will be considered matching if and only if they have an exact same key of `CHROM:POS ID REF ALT`
+
+# The Report
+
+Below is an example report:
+
+```text
+#
+# Total 5534 calls across 3 VCFs
+#
+#File	NumCalls
+fileA.vcf	4706
+fileB.vcf	4827
+fileC.vcf	4882
+#
+# Summary of consistency
+#
+#VCFs	Calls	Pct
+3	3973	71.79%
+2	935	16.90%
+1	626	11.31%
+#
+# Breakdown of VCFs' consistency
+#
+#Group	Total	TotalPct	PctOfFileCalls
+111	3973	71.79%	84.42% 82.31% 81.38%
+011	351	6.34%	7.27% 7.19%
+101	308	5.57%	6.54% 6.31%
+110	276	4.99%	5.86% 5.72%
+001	250	4.52%	5.12%
+010	227	4.10%	4.70%
+100	149	2.69%	3.17%
+```
+
+In this example, 71.79% of all the 5,534 calls are shared between the 3 vcfs, with file3.vcf having the most calls at 4,882. 
+
+Reading the "Breakdown of VCFs' consistency", a `Group` is a unique key for presence (1) or absence (0) of a call within each of the listed `#Files`. For example, `Group 111` is calls present in all VCFs. `Group 011` is calls present in the 2nd and 3rd VCFs (i.e. fileB.vcf and fileC.vcf).
+
+We see that `Group 101` has calls belonging to the 1st and 3rd `#Files` (i.e. fileA.vcf and fileC.vcf). This group has a total of 308 calls that intersect, or 5.57%  of all calls in all VCFs. This 308 represents 6.54% of all the calls in fileA.vcf and 6.31% of calls in fileC.vcf. 
+
+Additionally, we see that fileA.vcf has the least amount of calls unique to it since `Group 100`
