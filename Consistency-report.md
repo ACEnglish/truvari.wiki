@@ -44,7 +44,7 @@ fileC.vcf	4882
 100	149	2.69%	3.17%
 ```
 
-At the top we see that we compared 5,534 unique variants between the 3 files with fileC.vcf having the most calls at 4,882.
+At the top we see that we compared 5,534 unique variants between the 3 files, with fileC.vcf having the most calls at 4,882.
 
 The "Summary of consistency" shows us that 3,973 (71.79%) of all the calls are shared between the 3 VCFs, while 626 (11.31%) are only found in one of the VCFs.
 
