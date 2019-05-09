@@ -50,25 +50,7 @@ Calculate the overlap.
 ----------------------
 
 One may wish for summary numbers of how many calls are shared/unique between the two programs.
-Truvari has a program to help.
-
-```bash
-multi_venn.py cmp_A/tp-base.vcf cmp_B/tp-base.vcf
-```
-
-Example output:
-
-```
-#Files
-#cmp_A/tp-base.vcf
-#cmp_B/tp-base.vcf
-Group	Total	FileName=pct_of_files_calls
-11	2339 cmp_A/tp-base.vcf=49.37% cmp_B/tp-base.vcf=62.08%
-10	2399 cmp_A/tp-base.vcf=50.63%
-01	1429 cmp_B/tp-base.vcf=37.92%
-```
-
-This report says that 50.63% of the Asvs TPs are unique to it. Also, 62.08% of the Bsvs TPs are also found by Asvs.
+Truvari has a program to help. See https://github.com/spiralgenetics/truvari/wiki/Consistency-report for details.
 
 Shared FPs between the programs
 -------------------------------
