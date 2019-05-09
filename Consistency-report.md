@@ -10,7 +10,7 @@ python consistency_report.py fileA.vcf fileB.vcf fileC.vcf
 
 # Matching Entries
 
-VCF entries will be considered matching if and only if they have an exact same key of `CHROM:POS ID REF ALT`
+VCF entries will be considered matching if and only if they have an exact same key of `CHROM:POS ID REF ALT`. Because of this stringency, it is recommend that you compare the tp-base.vcf or fn.vcf results from each individual VCFs Truvari output.
 
 # The Report
 
