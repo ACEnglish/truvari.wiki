@@ -44,10 +44,12 @@ fileC.vcf	4882
 100	149	2.69%	3.17%
 ```
 
-In this example, 71.79% of all the 5,534 calls are shared between the 3 vcfs, with file3.vcf having the most calls at 4,882. 
+At the top we see that we compared 5,534 unique variants between the 3 files with file3.vcf having the most calls at 4,882.
 
-Reading the "Breakdown of VCFs' consistency", a `Group` is a unique key for presence (1) or absence (0) of a call within each of the listed `#Files`. For example, `Group 111` is calls present in all VCFs. `Group 011` is calls present in the 2nd and 3rd VCFs (i.e. fileB.vcf and fileC.vcf).
+The "Summary of consistency" shows us that 3,973 (71.79%) of all the calls are shared between the 3 VCFs, while 626 (11.31%) are only found in one of the VCFs.
+
+Reading the "Breakdown of VCFs' consistency", a `Group` is a unique key for presence (1) or absence (0) of a call within each of the listed `#Files`. For example, `Group 111` is calls present in all VCFs. `Group 011` is calls present in only the 2nd and 3rd VCFs (i.e. fileB.vcf and fileC.vcf).
 
 We see that `Group 101` has calls belonging to the 1st and 3rd `#Files` (i.e. fileA.vcf and fileC.vcf). This group has a total of 308 calls that intersect, or 5.57%  of all calls in all VCFs. This 308 represents 6.54% of all the calls in fileA.vcf and 6.31% of calls in fileC.vcf. 
 
-Additionally, we see that fileA.vcf has the least amount of calls unique to it since `Group 100`
+Finally, we see that fileA.vcf has the least amount of calls unique to it on the `Group 100` line.
