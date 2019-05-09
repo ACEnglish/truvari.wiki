@@ -1,6 +1,7 @@
 In addition to looking at performance of a single set of variation against a baseline, one may wish to measure the consistency between multiple sets of variation. The tool `consistency_report.py` can automatically create that result. 
 
-# Running
+Running
+-------
 
 Simply provide the input set of VCFs
 
@@ -8,11 +9,13 @@ Simply provide the input set of VCFs
 python consistency_report.py fileA.vcf fileB.vcf fileC.vcf
 ```
 
-# Matching Entries
+Matching Entries
+----------------
 
 VCF entries will be considered matching if and only if they have an exact same key of `CHROM:POS ID REF ALT`. Because of this stringency, it is recommend that you compare the tp-base.vcf or fn.vcf results from each individual VCF's Truvari output.
 
-# The Report
+Output Report
+-------------
 
 Below is an example report:
 
