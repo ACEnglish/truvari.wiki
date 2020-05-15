@@ -7,7 +7,7 @@ Truvari expects input VCFs to be valid so that it will only output valid VCFs.
 
 We've developed a separate tool that runs multiple validation programs and standard VCF parsing libraries in order to validate a VCF. 
 
-Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that are giving Truvari trouble before opening a ticket. 
+Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that are giving Truvari trouble. 
 
 # Index:
 
