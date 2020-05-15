@@ -1,12 +1,27 @@
-In addition to looking at performance of a single set of variation against a baseline, one may wish to measure the consistency between multiple sets of variation. The tool `consistency_report.py` can automatically create that result. 
+
+In addition to looking at performance of a single set of variation against a baseline, one may wish to measure the consistency between multiple sets of variation. The tool `truvari consistency` can automatically create that result. 
 
 Running
 -------
 
-Simply provide the input set of VCFs
+```
+usage: consistency_report [-h] VCFs [VCFs ...]
+
+Over multiple vcfs, calculate their intersection/consistency.
+
+Calls will match between VCFs if they have a matching key of:
+    CHROM:POS ID REF ALT
+
+positional arguments:
+  VCFs        VCFs to intersect
+
+optional arguments:
+  -h, --help  show this help message and exit
+```
+# Example 
 
 ```bash
-python consistency_report.py fileA.vcf fileB.vcf fileC.vcf
+truvari consistency fileA.vcf fileB.vcf fileC.vcf
 ```
 
 Matching Entries
