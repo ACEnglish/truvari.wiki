@@ -1,5 +1,15 @@
-(Work in progress.. some links may not work)
-Index:
+(Work in progress.. some links may not work.. Some details may be missing)
+
+# Before you start
+VCFs aren't always created with a strong adherence to the format's specification. To make matters worse, many tools don't require input VCFs to strictly adhere to the format. 
+
+Truvari expects input VCFs to be valid so that it will only output valid VCFs. 
+
+We've developed a separate tool that runs multiple validation programs and standard VCF parsing libraries in order to validate a VCF. 
+
+Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that are giving Truvari trouble before opening a ticket. 
+
+# Index:
 
 - [Updates](https://github.com/spiralgenetics/truvari/wiki/Updates)
 - Truvari Commands:
