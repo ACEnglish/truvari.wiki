@@ -2,9 +2,9 @@
 # Truvari 2.0
 *May 14, 2020*
 
-After performing a drastic code refactor, we were able to create  several helper methods for Truvari's core functionality around SV comparisons as well as VCF manipulation. Reusable code gave us an opportunity to creating tools relevant for SV analysis. 
+After performing a drastic code refactor, we were able to create several helper methods from Truvari's core functionality around SV comparisons and VCF manipulations. This reusable code gave us an opportunity to create tools relevant for SV analysis. 
 
-Truvari now contains multiple subcommands. In addition to the original benchmarking functionality (`truvar bench`), Truvari can help generate SV relevant summary statistics, compute consistency of calls within VCFs, and we've begun to develop annotations for structural variants. Details on these tools are on the [wiki here]
+Truvari now contains multiple subcommands. In addition to the original benchmarking functionality (`truvari bench`), Truvari can generate SV relevant summary statistics, compute consistency of calls within VCFs, and we've begun to develop annotations for SVs. Details on these tools are on the [WIKI](https://github.com/spiralgenetics/truvari/wiki).
 
 We are committed to continually improving Truvari with the hopes of advancing the study and analysis of structural variation.
 
