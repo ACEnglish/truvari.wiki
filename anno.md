@@ -41,7 +41,7 @@ optional arguments:
 # truvari anno trf
 Adds a tandem-repeat annotation to each entry in your VCF.
 
-This requires [trf](http://tandem.bu.edu/trf/trf.download.html) executable, which can either be in your environment `$PATH` or can be directly pointed to through the command line parameters. Every entry will have the deleted or inserted sequence run through TRF, and the returned fields will be added to the entry's INFO fields.
+This requires [trf executable](http://tandem.bu.edu/trf/trf.download.html), which can either be in your environment `$PATH` or can be directly pointed to through the command line parameters. Every entry will have the deleted or inserted sequence run through TRF, and the returned fields will be added to the entry's INFO fields.
 
 Use the `--ref-bed` with a reference based truvari annotation track  (`resources/*simpleRepeat.truvari.txt.gz`). Any intersection to a known tandem repeat in the reference will also be added to the entry's INFO field. 
 
