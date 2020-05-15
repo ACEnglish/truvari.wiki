@@ -10,6 +10,6 @@ Index:
     - [stratifications.sh](https://github.com/spiralgenetics/truvari/wiki/stratifications.sh)
     - [Comparing two SV programs](https://github.com/spiralgenetics/truvari/wiki/Comparing-two-SV-programs)
   - [stats](https://github.com/spiralgenetics/truvari/wiki/stats)
-  - [consistency](https://github.com/spiralgenetics/truvari/wiki/Consistency-report)
+  - [consistency](https://github.com/spiralgenetics/truvari/wiki/consistency)
   - [anno](https://github.com/spiralgenetics/truvari/wiki/anno)
     - [Creating an annotation source](https://github.com/spiralgenetics/truvari/wiki/making-annotations)
