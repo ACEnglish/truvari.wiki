@@ -5,7 +5,7 @@ Running
 -------
 
 ```
-usage: consistency_report [-h] VCFs [VCFs ...]
+usage: consistency [-h] VCFs [VCFs ...]
 
 Over multiple vcfs, calculate their intersection/consistency.
 
