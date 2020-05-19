@@ -23,10 +23,8 @@ optional arguments:
 `$ truvari stats tp-call.vcf.gz`
 
 ## How it works
+Counts per SVTYPE, SZBIN, QUALBIN, Genotype the number of events found.
 
-```
-data = numpy.zeros((len(SV),len(SZBINS),len(GT),len(QUALBINS)))
-```
+The text output makes multiple tables for 'total' and per-sample. Per-sample is the subset of total where the sample has a HET or HOM genotype.
 
-## Dataframe
-just it's joblib
+Optionally outputs a joblib dictionary (`--dataframe`) with keys for the total, and per-sample. The total array doesn't have the GT dimension. See this [notebook](https://github.com/spiralgenetics/truvari/blob/develop/TruvariStatsPlots.ipynb) for examples of how to use this data. 
