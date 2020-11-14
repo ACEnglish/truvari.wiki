@@ -23,3 +23,4 @@ Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that a
   - [consistency](https://github.com/spiralgenetics/truvari/wiki/consistency)
   - [anno](https://github.com/spiralgenetics/truvari/wiki/anno)
     - [Creating an annotation source](https://github.com/spiralgenetics/truvari/wiki/making-annotations)
+  - [collapse](https://github.com/spiralgenetics/truvari/wiki/collapse)
