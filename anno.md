@@ -1,6 +1,6 @@
 
 Truvari annotations:
-        gcpct, gtcnt, trf
+        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh
 
 # truvari anno gcpct
 
@@ -73,5 +73,147 @@ optional arguments:
                         Reference bed of tandem repeat regions
   -r REF, --ref REF     Reference fasta file (use with -R)
   -l, --layered         (non-functional)
+  --debug               Verbose logging
+```
+
+# truvari anno grm
+
+For every SV, we create a kmer over the the upstream and downstream reference and alternate breakpoints. 
+We then remap that kmer to the reference genome and report alignment information.
+This does not alter the VCF traditional annotations, but instead will create a pandas 
+DataFrame and save it to a joblib object.
+
+There are four queries made per-SV. For both reference (r), alternate (a) we create upstream (up) and downstream (dn) kmers.
+So the columns are all prefixed with one of "rup_", "rdn_", "aup_", "adn_".
+
+In the alignment information per-query, there are three 'hit' counts:
+- nhits : number of query hits
+- dir_hits : direct strand hit count
+- com_hits : compliment strand hit count
+
+The rest of the alignment information is reported by average (avg), maximum (max), and minimum (min)
+
+The suffixes are:
+- q : mapping quality score of the hits
+- ed : edit distance of the hits
+- mat : number of matches
+- mis : number of mismatches
+
+For example, "aup_avg_q", is the alternate's upstream breakend kmer's average mapping quality score.
+
+```
+usage: grm [-h] -i INPUT -r REFERENCE [-o OUTPUT] [-k KMERSIZE] [-t THREADS] [--debug]
+
+Maps graph edge kmers with BWA to assess Graph Reference Mappability
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Input VCF
+  -r REFERENCE, --reference REFERENCE
+                        BWA indexed reference
+  -o OUTPUT, --output OUTPUT
+                        Output dataframe (results.jl)
+  -k KMERSIZE, --kmersize KMERSIZE
+                        Size of kmer to map (50)
+  -t THREADS, --threads THREADS
+                        Number of threads (4)
+  --debug               Verbose logging
+```
+
+# truvari anno repmask
+
+```
+usage: repmask [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-m MIN_LENGTH] [-M MAX_LENGTH] [-t THRESHOLD] [-p PARAMS] [-T THREADS] [--debug]
+
+ Wrapper around RepeatMasker to annotate insertion sequences in a VCF
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate (None)
+  -o OUTPUT, --output OUTPUT
+                        Output filename (/dev/stdout)
+  -e EXECUTABLE, --executable EXECUTABLE
+                        Path to RepeatMasker (RepeatMasker)
+  -m MIN_LENGTH, --min-length MIN_LENGTH
+                        Minimum size of entry to annotate (50)
+  -M MAX_LENGTH, --max-length MAX_LENGTH
+                        Maximum size of entry to annotate (50000)
+  -t THRESHOLD, --threshold THRESHOLD
+                        Threshold for pct of allele covered (0.8)
+  -p PARAMS, --params PARAMS
+                        Default parameter string to send to RepeatMasker (-pa {threads} -e hmmer -species human -lcambig -nocut -div 50
+                        -no_id -s {fasta})
+  -T THREADS, --threads THREADS
+                        Number of threads to use (4)
+  --debug               Verbose logging
+```
+
+# truvari anno remap
+
+```
+usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH] [-t THRESHOLD] [--debug]
+
+Remap VCF'S alleles sequence to the reference to annotate REMAP = novel/tandem/interspersed
+Currently only works on Insertions
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Input VCF (/dev/stdin)
+  -r REFERENCE, --reference REFERENCE
+                        BWA indexed reference
+  -o OUTPUT, --output OUTPUT
+                        Output VCF (/dev/stdout)
+  -m MINLENGTH, --minlength MINLENGTH
+                        Smallest length of allele to remap (50)
+  -t THRESHOLD, --threshold THRESHOLD
+                        Threshold for pct of allele covered (0.8)
+  --debug               Verbose logging
+```
+# truvari anno hompct
+
+```
+usage: hompct [-h] -i INPUT [-o OUTPUT] [-b BUFFER] [-m MINANNO] [-M MAXGT] [--debug]
+
+Calcluate the the Hom / (Het + Hom) of variants in the region of SVs
+Requires the VCF to contain SVs beside SNPs/Indels
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Compressed, indexed VCF to annotate
+  -o OUTPUT, --output OUTPUT
+                        Output filename (stdout)
+  -b BUFFER, --buffer BUFFER
+                        Number of base-pairs up/dn-stream to query (5000)
+  -m MINANNO, --minanno MINANNO
+                        Minimum size of event to annotate
+  -M MAXGT, --maxgt MAXGT
+                        Largest event size to count for genotyping (1)
+  --debug               Verbose logging
+```
+
+# truvari anno numneigh
+
+```
+usage: numneigh [-h] -i INPUT [-o OUTPUT] [-r REFDIST] [-s SIZEMIN] [--passonly] [--debug]
+
+For every call within size boundaries,
+Add NumNeighbors info field of how many calls over within size boundary
+are in the neighborhood
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate
+  -o OUTPUT, --output OUTPUT
+                        Output vcf (stdout)
+  -r REFDIST, --refdist REFDIST
+                        Max reference location distance (1000)
+  -s SIZEMIN, --sizemin SIZEMIN
+                        Minimum variant size to consider for annotation (50)
+  --passonly            Only count calls with FILTER == PASS
   --debug               Verbose logging
 ```
