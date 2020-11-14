@@ -1,5 +1,7 @@
 # truvari collapse
 
+Will collapse all variants within sizemin/max that match over thresholds. All variants outside size boundaries will be placed into the output.
+
 Collapse will iterate over a single VCF and 'collapse' variants that match one another above the provided thresholds. This is useful when removing potentially redundant calls or merging calls between samples/software. 
 
 Merging SVs is a tricky business. Most approaches will simply use distances or reciprocal overlap of calls to merge them. There may be a more informed way to merge calls, especially when they're sequence-resolved breakpoint exact calls. This command helps do a more sophisticated merge.
@@ -72,9 +74,6 @@ usage: collapse [-h] -i INPUT [-o OUTPUT] [-c COLLAPSED_OUTPUT] [-f REFERENCE] [
                 [-O PCTOVL] [-t] [--hap] [--chain] [-s SIZEMIN] [-S SIZEMAX] [--passonly]
 
 Structural variant collapser
-
-Will collapse all variants within sizemin/max that match over thresholds
-All variants outside size boundaries will be placed into the output
 
 optional arguments:
   -h, --help            show this help message and exit
