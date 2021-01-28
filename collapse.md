@@ -48,6 +48,7 @@ For example, if we collapse anything at the same position:
     chr1 2 .. GT 1|0
 
 will become:
+
     chr1 1 .. GT 1/1
     chr1 2 .. GT 1|0
 
