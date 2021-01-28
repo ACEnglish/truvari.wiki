@@ -57,15 +57,15 @@ together, we'll collapse all variants in a matching set together.
 For example, if we have
 
     chr1 5 ..
-    chr1 6 ..
     chr1 7 ..
+    chr1 9 ..
 
-When we collapse anything within 1bp of each other, without --chain, we output:
+When we collapse anything within 2bp of each other, without --chain, we output:
 
     chr1 5 ..
-    chr1 7 ..
+    chr1 9 ..
 
-With `--chain`, we would collapse `chr1 7` as well, producing
+With `--chain`, we would collapse `chr1 9` as well, producing
 
     chr1 5 ..
 
