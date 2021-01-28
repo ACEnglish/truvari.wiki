@@ -1,3 +1,7 @@
+# Truvari 2.1
+*Jan 27, 2021
+
+We've expanded and improved Truvari's [annotations](https://github.com/spiralgenetics/truvari/wiki/anno). We've added an [SV "collapsing" tool](https://github.com/spiralgenetics/truvari/wiki/collapse). And we've added a way to [turn VCFs into pandas DataFrames](https://github.com/spiralgenetics/truvari/wiki/truv2df) easily for downstream analysis/QC. 
 
 # Truvari 2.0
 *May 14, 2020*
