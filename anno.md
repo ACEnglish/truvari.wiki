@@ -151,12 +151,22 @@ optional arguments:
 ```
 
 # truvari anno remap
-
+Note that 'novel' in the context of Deletions means that the deleted sequence has no *other* hits in reference besides the source location.
 ```
-usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH] [-t THRESHOLD] [--debug]
+usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH]
+             [-t THRESHOLD] [-d DIST] [--debug]
 
-Remap VCF'S alleles sequence to the reference to annotate REMAP = novel/tandem/interspersed
-Currently only works on Insertions
+Remap VCF'S alleles sequence to the reference to annotate REMAP
+
+novel - Allele has no hits in reference
+tandem - Allele's closest hit is within len(allele) bp of the SV's position
+interspersed - Allele's closest hit is not tandem
+
+Which alleles and alignments to consider can be altered with:
+--minlength - minimum SV length to considred (50)
+--dist - For deletion SVs, do not consider alignments that hit within Nbp of the SV's position
+        (a.k.a. alignments back to the source sequence) (10)
+--threshold - Minimum percent of allele's sequence used by alignment to be considered (.8)
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -170,6 +180,8 @@ optional arguments:
                         Smallest length of allele to remap (50)
   -t THRESHOLD, --threshold THRESHOLD
                         Threshold for pct of allele covered (0.8)
+  -d DIST, --dist DIST  Minimum distance an alignment must be from a DEL's
+                        position to be considered (10))
   --debug               Verbose logging
 ```
 # truvari anno hompct
