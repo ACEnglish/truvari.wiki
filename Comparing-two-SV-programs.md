@@ -13,8 +13,8 @@ Generate the Truvari report for Asvs and Bsvs.
 ----------------------------------------------
 
 ```bash
-./truvari.py -b Gsvs.vcf.gz -c Asvs.vcf.gz -o cmp_A/
-./truvari.py -b Gsvs.vcf.gz -c Bsvs.vcf.gz -o cmp_B/
+truvari bench -b Gsvs.vcf.gz -c Asvs.vcf.gz -o cmp_A/ ...
+truvari bench -b Gsvs.vcf.gz -c Bsvs.vcf.gz -o cmp_B/ ...
 ```
 
 Combine the TPs within each report.
