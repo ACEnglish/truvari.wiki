@@ -1,7 +1,7 @@
 The wiki holds documentation most relevant for develop. For information on a specific version of Truvari, see [`docs/`](https://github.com/spiralgenetics/truvari/tree/develop/docs)
 
 # Before you start
-VCFs aren't always created with a strong adherence to the format's specification. However, 
+VCFs aren't always created with a strong adherence to the format's specification. 
 
 Truvari expects input VCFs to be valid so that it will only output valid VCFs. 
 
