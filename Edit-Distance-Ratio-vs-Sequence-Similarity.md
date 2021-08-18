@@ -1,4 +1,4 @@
-By default, Truvari uses the [Levenshtein edit distance ratio](https://en.wikipedia.org/wiki/Levenshtein_distance) to compute the `--pctsim` between two variants. This measure is different than the sequence similarity calculated by [Smith-Waterman alignment](https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm).
+By default, Truvari uses [edlib](https://github.com/Martinsos/edlib) to calculate the edit distance between two SV calls. Optionally, the [Levenshtein edit distance ratio](https://en.wikipedia.org/wiki/Levenshtein_distance) can be used to compute the `--pctsim` between two variants. These measure is different than the sequence similarity calculated by [Smith-Waterman alignment](https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm).
 
 To show this difference, consider the following two sequences.:
 
@@ -18,6 +18,7 @@ The code below runs swalign and Levenshtein to compute the `--pctsim` between th
 ```python
 import swalign
 import Levenshtein
+import edlib
 
 seq1 = "AGATACAGGAGTACGAACAGTACAGTACGA"
 seq2 = "ATCACAGATACAGGAGTACGTACAGTACAGTACGA"
@@ -32,17 +33,23 @@ if denom == 0:
     ident = 0
 else:
     ident = mat_tot / denom
+scr = edlib.align(seq1, seq2)
+totlen = len(seq1) + len(seq2)
 
-print 'swalign', ident
+print('swalign', ident)
 # swalign 0.966666666667
-print 'levedit', Levenshtein.ratio(seq1, seq2)
+print('levedit', Levenshtein.ratio(seq1, seq2))
 # levedit 0.892307692308
+print('edlib', (totlen - scr["editDistance"]) / totlen)
+# edlib 0.9076923076923077
 ```
 
-Because the swalign procedure only considers the number of matches and mismatches, the `--pctsim` is higher than the Levenshtein ratio. 
+Because the swalign procedure only considers the number of matches and mismatches, the `--pctsim` is higher than the edlib and Levenshtein ratio. 
 
 If we were to account for the 5 'trimmed' bases from the Smith-Waterman alignment when calculating the `--pctsim` by counting each base as a mismatch, we would se the similarity drop to ~83%. 
 
 [This post](https://stackoverflow.com/questions/14260126/how-python-levenshtein-ratio-is-computed) has a nice response describing exactly how the Levenshtein ratio is computed.
 
-The Smith-Waterman alignment is much more expensive to compute compared to the Levenshtein ratio, and does not account for 'trimmed' sequence difference. Therefore, Levenshtein is preferred when running Truvari. 
+The Smith-Waterman alignment is much more expensive to compute compared to the Levenshtein ratio, and does not account for 'trimmed' sequence difference. 
+
+However, edlib is the fastest comparison method and is used by default. Levenshtein can be specified with `--use-lev` in `bench` and `collapse`.
