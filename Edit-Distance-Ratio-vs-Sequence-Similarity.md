@@ -12,7 +12,7 @@ ATCACAGATACAGGAGTACGTACAGTACAGTACGA
 5bp  Left-Trimmed (~14% of the bottom sequence)
 ```
 
-The code below runs swalign and Levenshtein to compute the `--pctsim` between the two sequences.
+The code below runs swalign, Levenshtein, and edlib to compute the `--pctsim` between the two sequences.
 
 
 ```python
@@ -46,7 +46,7 @@ print('edlib', (totlen - scr["editDistance"]) / totlen)
 
 Because the swalign procedure only considers the number of matches and mismatches, the `--pctsim` is higher than the edlib and Levenshtein ratio. 
 
-If we were to account for the 5 'trimmed' bases from the Smith-Waterman alignment when calculating the `--pctsim` by counting each base as a mismatch, we would se the similarity drop to ~83%. 
+If we were to account for the 5 'trimmed' bases from the Smith-Waterman alignment when calculating the `--pctsim` by counting each trimmed base as a mismatch, we would see the similarity drop to ~83%. 
 
 [This post](https://stackoverflow.com/questions/14260126/how-python-levenshtein-ratio-is-computed) has a nice response describing exactly how the Levenshtein ratio is computed.
 
