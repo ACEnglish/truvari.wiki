@@ -64,7 +64,7 @@ For each CompCall:
 ```
 
 Matching Parameters
---------------------
+===================
 <table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
 <tr><td>refdist</td><td>500</td>
 <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
@@ -80,13 +80,13 @@ See "Comparing Haplotype Sequences of Variants" below.
 </table>
 
 Comparing VCFs without sequence resolved calls
-----------------------------------------------
+==============================================
 
 If the base or comp vcfs do not have sequence resolved calls, simply set `--pctsim=0` to turn off
 sequence comparison.
 
 Difference between --sizemin and --sizefilt
--------------------------------------------
+===========================================
 
 `--sizemin` is the minimum size of a base call or comparison call to be considered.  
 
@@ -105,7 +105,7 @@ threshold. So we're giving the call a better chance to be useful and less chance
 to final statistics.
 
 Definition of annotations added to TP vcfs
---------------------------------------------
+==========================================
 <table>
 <tr><th>Anno                   </th><th>Definition</th></tr>
 <tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((2*sim + 1*size + 1*ovl) / 3.0)`</td></tr>
@@ -122,7 +122,7 @@ Definition of annotations added to TP vcfs
 NumNeighbors and NumThresholdNeighbors are also added to the FN vcf.
 
 Using the GIAB Report
----------------------
+=====================
 
 When running against the GIAB SV benchmark (link below), you can create a detailed report of 
 calls summarized by the GIAB VCF's SVTYPE, SVLEN, Technology, and Repeat annotations.
@@ -144,7 +144,7 @@ will need to be done to ensure Truvari can parse future GIAB SV releases.
 ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/
 
 Include Bed & VCF Header Contigs 
---------------------------------
+================================
 
 If an `--includebed` is provided, only base and comp calls contained within the defined regions are used 
 for comparison. This is similar to pre-filtering your base/comp calls using:
@@ -162,7 +162,7 @@ statistics and will not be present in any output vcfs.
 
 
 Comparing Haplotype Sequences of Variants
----------------------------------------
+=========================================
 
 While many SV overlapping approaches match changes within regions with metrics such as reciprocal overlap and
 start/end distances, few account for the possibility to represent the same sequence change in multiple ways.
