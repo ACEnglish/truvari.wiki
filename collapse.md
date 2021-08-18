@@ -71,10 +71,16 @@ With `--chain`, we would collapse `chr1 9` as well, producing
 
 
 ```
-usage: collapse [-h] -i INPUT [-o OUTPUT] [-c COLLAPSED_OUTPUT] [-f REFERENCE] [--debug] [-r REFDIST] [-p PCTSIM] [-B BUFFER] [-P PCTSIZE]
-                [-O PCTOVL] [-t] [--hap] [--chain] [-s SIZEMIN] [-S SIZEMAX] [--passonly]
+usage: collapse [-h] -i INPUT [-o OUTPUT] [-c COLLAPSED_OUTPUT] [-f REFERENCE]
+                [-k {first,maxqual,common}] [--debug] [-r REFDIST] [-p PCTSIM]
+                [-B BUFFER] [-P PCTSIZE] [-O PCTOVL] [-t] [--use-lev] [--hap]
+                [--chain] [--null-consolidate NULL_CONSOLIDATE] [-s SIZEMIN]
+                [-S SIZEMAX] [--passonly]
 
 Structural variant collapser
+
+Will collapse all variants within sizemin/max that match over thresholds
+All variants outside size boundaries will be placed into the output
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -86,27 +92,41 @@ optional arguments:
                         Where collapsed variants are written (collapsed.vcf)
   -f REFERENCE, --reference REFERENCE
                         Indexed fasta used to call variants
+  -k {first,maxqual,common}, --keep {first,maxqual,common}
+                        When collapsing calls, which one to keep (first)
   --debug               Verbose logging
-  --hap                 Collapsing a single individual's haplotype resolved calls (False)
-  --chain               Chain comparisons to extend possible collapsing (False)
+  --hap                 Collapsing a single individual's haplotype resolved
+                        calls (False)
+  --chain               Chain comparisons to extend possible collapsing
+                        (False)
+  --null-consolidate NULL_CONSOLIDATE
+                        Comma separated list of FORMAT fields to consolidate
+                        into the kept entry by taking the first non-null from
+                        all neighbors (None)
 
 Comparison Threshold Arguments:
   -r REFDIST, --refdist REFDIST
                         Max reference location distance (500)
   -p PCTSIM, --pctsim PCTSIM
-                        Min percent allele sequence similarity. Set to 0 to ignore. (0.95)
+                        Min percent allele sequence similarity. Set to 0 to
+                        ignore. (0.95)
   -B BUFFER, --buffer BUFFER
-                        Percent of the reference span to buffer the haplotype sequence created
+                        Percent of the reference span to buffer the haplotype
+                        sequence created
   -P PCTSIZE, --pctsize PCTSIZE
-                        Min pct allele size similarity (minvarsize/maxvarsize) (0.95)
+                        Min pct allele size similarity (minvarsize/maxvarsize)
+                        (0.95)
   -O PCTOVL, --pctovl PCTOVL
                         Minimum pct reciprocal overlap (0.0) for DEL events
   -t, --typeignore      Variant types don't need to match to compare (False)
+  --use-lev             Use the Levenshtein distance ratio instead of edlib
+                        editDistance ratio (False)
 
 Filtering Arguments:
   -s SIZEMIN, --sizemin SIZEMIN
                         Minimum variant size to consider for comparison (50)
   -S SIZEMAX, --sizemax SIZEMAX
-                        Maximum variant size to consider for comparison (50000)
+                        Maximum variant size to consider for comparison
+                        (50000)
   --passonly            Only consider calls with FILTER == PASS
 ```
