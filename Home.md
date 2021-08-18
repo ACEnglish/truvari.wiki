@@ -11,7 +11,7 @@ Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that a
 
 Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpret BND signals across SVTYPEs (e.g. combining two BND lines to match a DEL call). A brief description Truvari bench methodology is linked below.
 
-# Index:
+# Index
 
 - [Updates](https://github.com/spiralgenetics/truvari/wiki/Updates)
 - Truvari Commands:
