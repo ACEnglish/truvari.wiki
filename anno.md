@@ -8,7 +8,7 @@ This will add an INFO tag `GCPCT` to each element in a VCF of the GC percent of 
 
 For deletions, this is the GC percent of the reference range of the call. For insertions, the ALT sequence is analyzed.
 ```
-usage: truvari anno gcpct [-h] [-i INPUT] [-o OUTPUT] -r REFERENCE
+usage: gcpct [-h] [-i INPUT] [-o OUTPUT] -r REFERENCE
 
 Annotates GC content of SVs
 
@@ -26,7 +26,7 @@ optional arguments:
 This will add an INFO tag `GTCNT` to each element in a VCF with the count of genotypes found across all samples. The value is a list of Counts of genotypes for the allele across all samples (UNK, REF, HET, HOM). This is most useful for pVCFs.
 
 ```
-usage: truvari anno gtcnt [-h] [-i INPUT] [-o OUTPUT]
+usage: gtcnt [-h] [-i INPUT] [-o OUTPUT]
 
 Annotates GTCounts of alleles
 
@@ -48,10 +48,10 @@ Use the `--ref-bed` with a reference based truvari annotation track  (`resources
 An additional INFO field `TRF_diffs` is populated where any tandem repeat motifs shared between the reference annotation and the TRF annotation over the entry's sequence are the same, we report the Alternate allele copy number difference from its reference SREP_repeat copy number. These numbers are reported 1-to-1 in the same order of `TRF_repeats`.
 
 ```
-usage: truvari anno trf [-h] [-i INPUT] [-o OUTPUT] [-e EXECUTABLE] [-f] [-m MIN_LENGTH]
-           [-b BESTN] [-t TRF_PARAMS] [-R REF_BED] [-r REF] [-l] [--debug]
+usage: trf [-h] [-i INPUT] [-o OUTPUT] [-e EXECUTABLE] [-f] [-m MIN_LENGTH]
+           [-t THRESHOLD] [-T TRF_PARAMS] [-R REF_BED] [-r REF] [--debug]
 
- Wrapper around TRF to annotate a VCF 
+ Wrapper around TRF to annotate a VCF
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -64,15 +64,14 @@ optional arguments:
   -f, --full            Write full trf output to entries
   -m MIN_LENGTH, --min-length MIN_LENGTH
                         Minimum size of entry to annotate (50)
-  -b BESTN, --bestn BESTN
-                        Top trf hits to report (5)
-  -t TRF_PARAMS, --trf-params TRF_PARAMS
-                        Default parameters to send to tr (2 7 7 80 10 50 500
+  -t THRESHOLD, --threshold THRESHOLD
+                        Threshold for pct of allele covered (0.8)
+  -T TRF_PARAMS, --trf-params TRF_PARAMS
+                        Default parameters to send to trf (2 7 7 80 10 50 500
                         -m -f -h -d -ngs)
   -R REF_BED, --ref-bed REF_BED
-                        Reference bed of tandem repeat regions
+                        Reference bed of simple repeats
   -r REF, --ref REF     Reference fasta file (use with -R)
-  -l, --layered         (non-functional)
   --debug               Verbose logging
 ```
 
@@ -102,7 +101,8 @@ The suffixes are:
 For example, "aup_avg_q", is the alternate's upstream breakend kmer's average mapping quality score.
 
 ```
-usage: grm [-h] -i INPUT -r REFERENCE [-o OUTPUT] [-k KMERSIZE] [-t THREADS] [--debug]
+usage: grm [-h] -i INPUT -r REFERENCE [-o OUTPUT] [-k KMERSIZE] [-m MIN_SIZE]
+           [-t THREADS] [--debug]
 
 Maps graph edge kmers with BWA to assess Graph Reference Mappability
 
@@ -116,15 +116,19 @@ optional arguments:
                         Output dataframe (results.jl)
   -k KMERSIZE, --kmersize KMERSIZE
                         Size of kmer to map (50)
+  -m MIN_SIZE, --min-size MIN_SIZE
+                        Minimum size of variants to map (25)
   -t THREADS, --threads THREADS
-                        Number of threads (4)
+                        Number of threads (48)
   --debug               Verbose logging
 ```
 
 # truvari anno repmask
 
 ```
-usage: repmask [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-m MIN_LENGTH] [-M MAX_LENGTH] [-t THRESHOLD] [-p PARAMS] [-T THREADS] [--debug]
+usage: repmask [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-m MIN_LENGTH]
+               [-M MAX_LENGTH] [-t THRESHOLD] [-p PARAMS] [-T THREADS]
+               [--debug]
 
  Wrapper around RepeatMasker to annotate insertion sequences in a VCF
 
@@ -143,10 +147,11 @@ optional arguments:
   -t THRESHOLD, --threshold THRESHOLD
                         Threshold for pct of allele covered (0.8)
   -p PARAMS, --params PARAMS
-                        Default parameter string to send to RepeatMasker (-pa {threads} -e hmmer -species human -lcambig -nocut -div 50
-                        -no_id -s {fasta})
+                        Default parameter string to send to RepeatMasker (-pa
+                        {threads} -e hmmer -species human -lcambig -nocut -div
+                        50 -no_id -s {fasta})
   -T THREADS, --threads THREADS
-                        Number of threads to use (4)
+                        Number of threads to use (48)
   --debug               Verbose logging
 ```
 
@@ -161,6 +166,7 @@ Remap VCF'S alleles sequence to the reference to annotate REMAP
 novel - Allele has no hits in reference
 tandem - Allele's closest hit is within len(allele) bp of the SV's position
 interspersed - Allele's closest hit is not tandem
+partial - Allele only has partial hit(s) less than --threshold
 
 Which alleles and alignments to consider can be altered with:
 --minlength - minimum SV length to considred (50)
@@ -179,7 +185,8 @@ optional arguments:
   -m MINLENGTH, --minlength MINLENGTH
                         Smallest length of allele to remap (50)
   -t THRESHOLD, --threshold THRESHOLD
-                        Threshold for pct of allele covered (0.8)
+                        Threshold for pct of allele covered to consider hit
+                        (0.8)
   -d DIST, --dist DIST  Minimum distance an alignment must be from a DEL's
                         position to be considered (10))
   --debug               Verbose logging
@@ -187,7 +194,8 @@ optional arguments:
 # truvari anno hompct
 
 ```
-usage: hompct [-h] -i INPUT [-o OUTPUT] [-b BUFFER] [-m MINANNO] [-M MAXGT] [--debug]
+usage: hompct [-h] -i INPUT [-o OUTPUT] [-b BUFFER] [-m MINANNO] [-M MAXGT]
+              [--debug]
 
 Calcluate the the Hom / (Het + Hom) of variants in the region of SVs
 Requires the VCF to contain SVs beside SNPs/Indels
@@ -210,11 +218,17 @@ optional arguments:
 # truvari anno numneigh
 
 ```
-usage: numneigh [-h] -i INPUT [-o OUTPUT] [-r REFDIST] [-s SIZEMIN] [--passonly] [--debug]
+usage: numneigh [-h] [-i INPUT] [-o OUTPUT] [-r REFDIST] [-s SIZEMIN]
+                [--passonly] [--debug]
 
 For every call within size boundaries,
-Add NumNeighbors info field of how many calls over within size boundary
-are in the neighborhood
+Add NumNeighbors info field of how many calls are within the distance
+Add NeighId clustering field in the same chained neighborhood
+For example,
+-- is a call, refdist is 2
+     - - -   -    - -
+nn:  1 2 1   0    1 1
+id:  0 0 0   1    2 2
 
 optional arguments:
   -h, --help            show this help message and exit
