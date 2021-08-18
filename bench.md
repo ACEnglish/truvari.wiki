@@ -11,8 +11,6 @@ Outputs
   * tp-base.vcf -- anotated true positive calls form the BASE
   * fn.vcf -- false negative calls from BASE
   * fp.vcf -- false positive calls from COMP
-  * base-filter.vcf -- size filtered calls from BASE
-  * call-filter.vcf -- size filtered calls from COMP
   * summary.txt -- json output of performance stats
   * log.txt -- run log
   * giab_report.txt -- (optional) Summary of GIAB benchmark calls. See "Using the GIAB Report" below.
@@ -54,8 +52,8 @@ Input:
 Build IntervalTree of CompCalls
 For each BaseCall:
   Fetch CompCalls overlapping within *refdist*. 
-    If typematch and LevDistRatio >= *pctsim* \
-    and SizeRatio >= *pctsize* and PctRecOvl >= *pctovl*: 
+    If typematch and sequence_similarity >= *pctsim* \
+    and size_ratio>= *pctsize* and PctRecOvl >= *pctovl*: 
       Add CompCall to list of Neighbors
   Sort list of Neighbors by TruScore ((2*sim + 1*size + 1*ovl) / 3.0)
   Take CompCall with highest TruScore and BaseCall as TPs
@@ -71,7 +69,7 @@ Matching Parameters
 <tr><td>refdist</td><td>500</td>
 <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
 <tr><td>pctsim</td><td>0.7</td>
-<td>Levenshtein distance ratio between the REF/ALT haplotype sequences of base and comparison call.
+<td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call.
 See "Comparing Haplotype Sequences of Variants" below.
 <tr><td>pctsize</td><td>0.7</td>
 <td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
