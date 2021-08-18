@@ -9,7 +9,7 @@ We've developed a separate tool that runs multiple validation programs and stand
 
 Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that are giving Truvari trouble. 
 
-Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpret BND signals across SVTYPEs (e.g. combining two BND lines to match a DEL call). A brief description Truvari bench methodology is linked below.
+Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpret BND signals across SVTYPEs (e.g. combining two BND lines to match a DEL call). A brief description of Truvari bench methodology is linked below.
 
 # Index
 
