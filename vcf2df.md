@@ -1,5 +1,3 @@
-# vcf2df
-
 After you've created your benchmarking results with `truvari bench`, you'll often want to plot different views of your results. We enjoy using [pandas](https://pandas.pydata.org/)/[seaborn](https://seaborn.pydata.org/) for python plotting, so we've made the command `truvari vcf2df`. This will take an output Truvari directory and convert each vcf entry into a row of a pandas DataFrame. The resulting DataFrame will always have the columns:
 * id : VCF column ID
 * svtype : SVTYPE as determined by `truvari.entry_variant_type`
