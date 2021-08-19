@@ -251,7 +251,7 @@ How SVLEN is determined:
 How SVTYPE is determined:
 - Starts by trying to use INFO/SVTYPE
 - If SVTYPE is unavailable, infer if entry is a insertion or deletion by looking at the REF/ALT sequence size differences
-- If REF/ALT sequences are not available, try to parse the <INS>, <DEL>, etc from the ALT column.
+- If REF/ALT sequences are not available, try to parse the \<INS\>, \<DEL\>, etc from the ALT column.
 - Otherwise, assume 'UNK'
 
 ```
