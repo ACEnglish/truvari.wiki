@@ -2,7 +2,7 @@
 In addition to looking at performance of a single set of variation against a baseline, one may wish to measure the consistency between multiple sets of variation. The tool `truvari consistency` can automatically create that result. 
 
 Running
--------
+=======
 
 ```
 usage: consistency [-h] VCFs [VCFs ...]
@@ -18,19 +18,20 @@ positional arguments:
 optional arguments:
   -h, --help  show this help message and exit
 ```
-# Example 
+Example
+=======
 
 ```bash
 truvari consistency fileA.vcf fileB.vcf fileC.vcf
 ```
 
 Matching Entries
-----------------
+================
 
 VCF entries will be considered matching if and only if they have an exact same key of `CHROM:POS ID REF ALT`. Because of this stringency, it is recommend that you compare the tp-base.vcf or fn.vcf results from each individual VCF's Truvari output.
 
 Output Report
--------------
+=============
 
 Below is an example report:
 
