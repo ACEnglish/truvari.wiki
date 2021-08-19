@@ -25,3 +25,4 @@ Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpre
   - [anno](https://github.com/spiralgenetics/truvari/wiki/anno)
   - [collapse](https://github.com/spiralgenetics/truvari/wiki/collapse)
   - [vcf2df](https://github.com/spiralgenetics/truvari/wiki/vcf2df)
+- [Development](https://github.com/spiralgenetics/truvari/wiki/Development)
