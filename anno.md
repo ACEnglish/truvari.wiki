@@ -1,6 +1,6 @@
 
 Truvari annotations:
-        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh
+        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh, svinfo
 
 # truvari anno gcpct
 
@@ -237,6 +237,36 @@ optional arguments:
                         Output vcf (stdout)
   -r REFDIST, --refdist REFDIST
                         Max reference location distance (1000)
+```
+
+# truvari anno svinfo
+
+Uses `truvari.entry_size` and  `truvari.entry_variant_type` on entries >= `args.minsize` to add ‘SVTYPE’ and ‘SVLEN’ annotations to a VCF’s INFO.
+
+How SVLEN is determined:
+- Starts by trying to use INFO/SVLEN
+- If SVLEN is unavailable and ALT field is an SV (e.g. \<INS\>, \<DEL\>, etc), use abs(vcf.start - vcf.end). The INFO/END tag needs to be available, especially for INS.
+- Otherwise, return the size difference of the sequence resolved call using abs(len(vcf.REF) - len(str(vcf.ALT[0])))
+
+How SVTYPE is determined:
+- Starts by trying to use INFO/SVTYPE
+- If SVTYPE is unavailable, infer if entry is a insertion or deletion by looking at the REF/ALT sequence size differences
+- If REF/ALT sequences are not available, try to parse the <INS>, <DEL>, etc from the ALT column.
+- Otherwise, assume 'UNK'
+
+```
+usage: svinfo [-h] [-i INPUT] [-o OUTPUT] [-m MINSIZE]
+
+Adds SVTYPE and SVLEN INFO fields
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate (stdin)
+  -o OUTPUT, --output OUTPUT
+                        Output filename (stdout)
+  -m MINSIZE, --minsize MINSIZE
+                        Minimum size of entry to annotate (50)
   -s SIZEMIN, --sizemin SIZEMIN
                         Minimum variant size to consider for annotation (50)
   --passonly            Only count calls with FILTER == PASS
