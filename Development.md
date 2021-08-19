@@ -33,3 +33,7 @@ Truvari uses [Semantic Versioning](https://semver.org/). As of v3.0.0, a single 
 # docs
 
 The github wiki serves the documentation most relevant too the `develop/` branch. When cutting a new release, we freeze and version the wiki's documentation with the helper utility `docs/freeze_wiki.sh`.
+
+# conda
+
+The package management we maintain is via PyPi so that the command `pip install truvari` is available. There is a very old version of Truvari that was uploaded to conda that we'll eventually look into maintaining. In the meantime, we recommend reading [this](https://www.anaconda.com/blog/using-pip-in-a-conda-environment) when using conda and trying to use Truvari's documented installation procedure.
