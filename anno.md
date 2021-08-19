@@ -41,17 +41,17 @@ optional arguments:
 # truvari anno trf
 Adds a tandem-repeat annotation to each entry in your VCF.
 
-This requires [trf executable](http://tandem.bu.edu/trf/trf.download.html), which can either be in your environment `$PATH` or can be directly pointed to through the command line parameters. Every entry will have the deleted or inserted sequence run through TRF, and the returned fields will be added to the entry's INFO fields.
+This requires the [trf executable](http://tandem.bu.edu/trf/trf.download.html), which can either be in your environment `$PATH` or can be directly pointed to through the command line parameters. This also uses SimpleRepeat tracks over the reference genome (e.g. [`resources/`](https://github.com/spiralgenetics/truvari/tree/develop/resources)).
 
-Use the `--ref-bed` with a reference based truvari annotation track  (`resources/*simpleRepeat.truvari.txt.gz`). Any intersection to a known tandem repeat in the reference will also be added to the entry's INFO field. 
+First, every SV is parsed and intersected with the SimpleRepeat track. If the SV hits a SimpleRepeat region, we build the haplotype sequence of the alternate allele and the SimpleRepeat region and feed that sequence into tandem repeat finder. We then intersect the repeats trf found with the repeats found in the SimpleRepeat track intersection. If the same repeat is found in both, we report the difference in the number of copies in alternate allele's haplotype sequence reported by trf and the reference SimpleRepeat track.
 
-An additional INFO field `TRF_diffs` is populated where any tandem repeat motifs shared between the reference annotation and the TRF annotation over the entry's sequence are the same, we report the Alternate allele copy number difference from its reference SREP_repeat copy number. These numbers are reported 1-to-1 in the same order of `TRF_repeats`.
+Currently, this approach is very simplistic and only reports a `SimpleRepeatDiff` of the single longest repeat shared by trf and the SimpleRepeat track. Future development may allow better control of which repeat(s) are reported and may add more INFO tags describing the locus.
 
 ```
-usage: trf [-h] [-i INPUT] [-o OUTPUT] [-e EXECUTABLE] [-f] [-m MIN_LENGTH]
-           [-t THRESHOLD] [-T TRF_PARAMS] [-R REF_BED] [-r REF] [--debug]
+uusage: trf [-h] [-i INPUT] [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS] [-s SIMPLE_REPEATS] [-f REFERENCE] [--debug]
 
- Wrapper around TRF to annotate a VCF
+Intersect vcf with reference simple repeats and report
+how the an alternate allele affects the copies using TRF
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -61,17 +61,12 @@ optional arguments:
                         Output filename (stdout)
   -e EXECUTABLE, --executable EXECUTABLE
                         Path to tandem repeat finder (trf409.linux64)
-  -f, --full            Write full trf output to entries
-  -m MIN_LENGTH, --min-length MIN_LENGTH
-                        Minimum size of entry to annotate (50)
-  -t THRESHOLD, --threshold THRESHOLD
-                        Threshold for pct of allele covered (0.8)
   -T TRF_PARAMS, --trf-params TRF_PARAMS
-                        Default parameters to send to trf (2 7 7 80 10 50 500
-                        -m -f -h -d -ngs)
-  -R REF_BED, --ref-bed REF_BED
-                        Reference bed of simple repeats
-  -r REF, --ref REF     Reference fasta file (use with -R)
+                        Default parameters to send to trf (2 7 7 80 10 50 500 -m -f -h -d -ngs)
+  -s SIMPLE_REPEATS, --simple-repeats SIMPLE_REPEATS
+                        Simple repeats bed
+  -f REFERENCE, --reference REFERENCE
+                        Reference fasta file
   --debug               Verbose logging
 ```
 
