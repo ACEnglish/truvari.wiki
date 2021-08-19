@@ -16,6 +16,7 @@ match was chosen. The latter is a reporting problem, but the former had an effec
 * NeighId added to `truvari anno numneigh`, which works like bedtools cluster
 * af_calc now makes MAC/AC
 * Added 'partial' to `truvari anno remap`
+* Added `truvari anno svinfo`
 * removed `truvari stats` as `truvari vcf2df` is better
 * Ubiquitous single version
 * Code and repository cleaning
