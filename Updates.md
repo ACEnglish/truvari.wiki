@@ -7,18 +7,17 @@ As Truvari's adoption and functionality grows, we decided to spend time working 
 
 * Added edlib as the default when calculating pctseq_sim, keeping Levenstein as an option (`--use-lev`)
 * Added `—keep common` to collapse which allows one to choose to keep the allele with the highest MAC
-* Collapse `--hap` wasn't working correctly. The assumptions about the calls being phased wasn't being 
+* `truvari collapse --hap` wasn't working correctly. The assumptions about the calls being phased wasn't being 
 properly used (don't collapse 1|1) and the NumCollapsed was being populated before the single-best 
 match was chosen. The latter is a reporting problem, but the former had an effect on the results with 
 ~3% of collapsed calls being mis-collapsed
-* trf annotation is now much simpler in its approach and whats reported.. and hopefully more useful.
-* truvari annos grm has min_size argument
-* truv2df’s vcf_to_df now allows a specific sample to be specified and better Number=A handling
-* reworked truv2df into vcf2df - Default is vcf conversion with options to run on a truvari directory
-* NeighId added to numneigh annotations which works like bedtools cluster
+* `truvari anno trf` is now much simpler in its approach and whats reported.. and hopefully more useful.
+* `truvari anno grm` has min_size argument
+* truv2df has become `truvari vcf2df` where the default is vcf conversion with options to run on a `truvari bench` output directory. It also allows a specific sample parsed and better Number=A handling
+* NeighId added to `truvari anno numneigh`, which works like bedtools cluster
 * af_calc now makes MAC/AC
-* Added 'partial' to remap anno
-* removed `truvari stats` as vcf2df is better
+* Added 'partial' to `truvari anno remap`
+* removed `truvari stats` as `truvari vcf2df` is better
 * Ubiquitous single version
 * Code and repository cleaning
 * Github actions for automated pylint, testing, and releases to pypi
