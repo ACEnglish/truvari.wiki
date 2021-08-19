@@ -37,3 +37,28 @@ The github wiki serves the documentation most relevant too the `develop/` branch
 # conda
 
 The package management we maintain is via PyPi so that the command `pip install truvari` is available. There is a very old version of Truvari that was uploaded to conda that we'll eventually look into maintaining. In the meantime, we recommend reading [this](https://www.anaconda.com/blog/using-pip-in-a-conda-environment) when using conda and trying to use Truvari's documented installation procedure.
+
+# docker
+
+A Dockerfile exists to build an image of Truvari. To make a Docker image run:
+```
+docker build -t truvari .
+```
+
+You can then run Truvari through docker using:
+```
+docker run -v `pwd`:/data -it truvari
+```
+Where `pwd` can be whatever directory you'd like to mount in the docker to the path `/data/`, which is the working directory for the Truvari run. You can provide parameters directly to the entry point.
+```
+docker run -v `pwd`:/data -it truvari anno svinfo -i example.vcf.gz
+```
+
+If you'd like to interact within the docker container for things like running the CI/CD scripts:
+```
+docker run -v `pwd`:/data --entrypoint /bin/bash -it truvari
+# You'll now be inside the container. Run the FuncTests
+bash repo_utils/truvari_ssshtests.sh
+# Perform an annotation
+truvari anno svinfo -i example.vcf.gz
+```
