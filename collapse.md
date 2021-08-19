@@ -1,5 +1,3 @@
-# truvari collapse
-
 Will collapse all variants within sizemin/max that match over thresholds. All variants outside size boundaries will be placed into the output.
 
 Collapse will iterate over a single VCF and 'collapse' variants that match one another above the provided thresholds. This is useful when removing potentially redundant calls or merging calls between samples/software. 
