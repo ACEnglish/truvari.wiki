@@ -11,6 +11,7 @@ As Truvari's adoption and functionality grows, we decided to spend time working 
 properly used (don't collapse 1|1) and the NumCollapsed was being populated before the single-best 
 match was chosen. The latter is a reporting problem, but the former had an effect on the results with 
 ~3% of collapsed calls being mis-collapsed
+* trf annotation is now much simpler in its approach and whats reported.. and hopefully more useful.
 * truvari annos grm has min_size argument
 * truv2df’s vcf_to_df now allows a specific sample to be specified and better Number=A handling
 * reworked truv2df into vcf2df - Default is vcf conversion with options to run on a truvari directory
