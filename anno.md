@@ -156,7 +156,11 @@ optional arguments:
 ```
 
 # truvari anno remap
-Note that 'novel' in the context of Deletions means that the deleted sequence has no *other* hits in reference besides the source location.
+
+Taking the Allele’s sequence, remap it to the reference and annotate based on the closest alignment.
+
+![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/remap_example.png)
+
 ```
 usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH]
              [-t THRESHOLD] [-d DIST] [--debug]
