@@ -14,10 +14,10 @@ match was chosen. The latter is a reporting problem, but the former had an effec
 * `truvari anno grm` has min_size argument
 * truv2df has become `truvari vcf2df` where the default is vcf conversion with options to run on a `truvari bench` output directory. It also allows a specific sample to be parsed with `--format` and better Number=A handling
 * NeighId added to `truvari anno numneigh`, which works like bedtools cluster
-* af_calc now makes MAC/AC
+* The method af_calc now makes MAC/AC
 * Added 'partial' to `truvari anno remap`
 * Added `truvari anno svinfo`
-* removed `truvari stats` as `truvari vcf2df` is better
+* Removed `truvari stats` as `truvari vcf2df` is better
 * Ubiquitous single version
 * Code and repository cleaning
 * Github actions for automated pylint, testing, and releases to pypi
