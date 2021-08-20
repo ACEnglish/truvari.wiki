@@ -241,7 +241,7 @@ optional arguments:
 
 # truvari anno svinfo
 
-Uses `truvari.entry_size` and  `truvari.entry_variant_type` on entries >= `args.minsize` to add ‘SVTYPE’ and ‘SVLEN’ annotations to a VCF’s INFO.
+Uses `truvari.entry_size` and  `truvari.entry_variant_type` on entries >= `args.minsize` to add 'SVLEN' and ‘SVTYPE’ annotations to a VCF’s INFO.
 
 How SVLEN is determined:
 - Starts by trying to use INFO/SVLEN
