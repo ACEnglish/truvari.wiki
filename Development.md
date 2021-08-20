@@ -40,12 +40,12 @@ The package management we maintain is via PyPi so that the command `pip install 
 
 # docker
 
-A Dockerfile exists to build an image of Truvari. To make a Docker image run:
+A Dockerfile exists to build an image of Truvari. To make a Docker image, clone of the repository and run
 ```
 docker build -t truvari .
 ```
 
-You can then run Truvari through docker using:
+You can then run Truvari through docker using
 ```
 docker run -v `pwd`:/data -it truvari
 ```
@@ -54,7 +54,7 @@ Where `pwd` can be whatever directory you'd like to mount in the docker to the p
 docker run -v `pwd`:/data -it truvari anno svinfo -i example.vcf.gz
 ```
 
-If you'd like to interact within the docker container for things like running the CI/CD scripts:
+If you'd like to interact within the docker container for things like running the CI/CD scripts
 ```
 docker run -v `pwd`:/data --entrypoint /bin/bash -it truvari
 # You'll now be inside the container. Run the FuncTests
