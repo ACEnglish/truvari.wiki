@@ -10,7 +10,7 @@ As Truvari's adoption and functionality grows, we decided to spend time working 
 properly used (e.g. don't collapse 1|1) and the NumCollapsed was being populated before the single-best 
 match was chosen. The latter is a reporting problem, but the former had an effect on the results with 
 ~3% of collapsed calls being mis-collapsed
-* `truvari anno trf` is now much simpler in its approach and whats reported.. and hopefully more useful
+* `truvari anno trf` is now faster and simpler in its approach and whats reported.. and hopefully more useful
 * `truvari anno grm` has min_size argument
 * truv2df has become `truvari vcf2df` where the default is vcf conversion with options to run on a `truvari bench` output directory. It also allows a specific sample to be parsed with `--format` and better Number=A handling
 * NeighId added to `truvari anno numneigh`, which works like bedtools cluster
