@@ -32,7 +32,7 @@ Truvari uses [Semantic Versioning](https://semver.org/). As of v3.0.0, a single 
 
 # docs
 
-The github wiki serves the documentation most relevant too the `develop/` branch. When cutting a new release, we freeze and version the wiki's documentation with the helper utility `docs/freeze_wiki.sh`.
+The github wiki serves the documentation most relevant to the `develop/` branch. When cutting a new release, we freeze and version the wiki's documentation with the helper utility `docs/freeze_wiki.sh`.
 
 # conda
 
