@@ -31,7 +31,7 @@ p.set(title="True Positives by svtype and szbin")
 
 This enables concatenation of Truvari results across multiple benchmarking experiments for advanced comparison. For example, imagine there's multiple parameters used for SV discovery over multiple samples. After running `truvari bench` on each of the results with the output directories named to `params/sample/` and each converted to DataFrames with `truvari vcf2df`, we can expand/concatenate the saved joblib DataFrames with:
 
-```
+```python
 import glob
 import joblib
 import pandas as pd
