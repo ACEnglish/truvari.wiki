@@ -2,17 +2,17 @@
 
 Extra dependencies need to be installed in order to run Truvari's CI/CD scripts. These scripts help ensure the tool's quality.
 
-```
+```bash
 pip install pylint anybadge coverage
 ```
 
 Check code formatting with 
-```
+```bash
 python repo_utils/pylint_maker.py
 ```
 
 Test the code and generate a coverage report with 
-```
+```bash
 bash repo_utils/truvari_ssshtests.sh
 ```
 
@@ -41,21 +41,21 @@ The package management we maintain is via PyPi so that the command `pip install 
 # docker
 
 A Dockerfile exists to build an image of Truvari. To make a Docker image, clone the repository and run
-```
+```bash
 docker build -t truvari .
 ```
 
 You can then run Truvari through docker using
-```
+```bash
 docker run -v `pwd`:/data -it truvari
 ```
 Where `pwd` can be whatever directory you'd like to mount in the docker to the path `/data/`, which is the working directory for the Truvari run. You can provide parameters directly to the entry point.
-```
+```bash
 docker run -v `pwd`:/data -it truvari anno svinfo -i example.vcf.gz
 ```
 
 If you'd like to interact within the docker container for things like running the CI/CD scripts
-```
+```bash
 docker run -v `pwd`:/data --entrypoint /bin/bash -it truvari
 # You'll now be inside the container. Run the FuncTests
 bash repo_utils/truvari_ssshtests.sh
