@@ -40,7 +40,7 @@ The package management we maintain is via PyPi so that the command `pip install 
 
 # docker
 
-A Dockerfile exists to build an image of Truvari. To make a Docker image, clone of the repository and run
+A Dockerfile exists to build an image of Truvari. To make a Docker image, clone the repository and run
 ```
 docker build -t truvari .
 ```
