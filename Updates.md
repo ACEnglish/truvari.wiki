@@ -5,6 +5,8 @@ As Truvari's adoption and functionality grows, we decided to spend time working 
 
 * Working on speed improvements
 * Added edlib as the default when calculating pctseq_sim, keeping Levenstein as an option (`--use-lev`)
+* `truvari bench` summary's gt_precision/gt_recall are replaced by gt_concordance, which is just the percent of TP-comp calls with a concordant genotype. `--no-ref` has better functionality.
+measure of how many TPs have the correct genotype 
 * Added `—keep common` to `truvari collapse`, which allows one to choose to keep the allele with the highest MAC
 * `truvari collapse --hap` wasn't working correctly. The assumptions about the calls being phased wasn't being 
 properly used (e.g. don't collapse 1|1) and the NumCollapsed was being populated before the single-best 
