@@ -124,17 +124,9 @@ NumNeighbors and NumThresholdNeighbors are also added to the FN vcf.
 Using the GIAB Report
 =====================
 
-When running against the GIAB SV benchmark (link below), you can create a detailed report of 
-calls summarized by the GIAB VCF's SVTYPE, SVLEN, Technology, and Repeat annotations.
+When running against the GIAB SV benchmark (link below), you can automatically add a text `giab_report.txt` to the output directory containing calls summarized by the GIAB VCF's SVTYPE, SVLEN, Technology, and Repeat annotations. This also adds a DataFrame `giab.jl` (similar to running `truvari vcf2df --bench`.
 
-To create this report.
-
-1. Run truvari with the flag `--giabreport`.
-2. In your output directory, you will find a file named `giab_report.txt`.
-3. Next, make a copy of the 
-[Truvari Report Template Google Sheet](https://docs.google.com/spreadsheets/d/1T3EdpyLO1Kq-bJ8SDatqJ5nP_wwFKCrH0qhxorvTVd4/edit?usp=sharing).
-4. Finally, paste ALL of the information inside `giab_report.txt` into the "RawData" tab. Be careful not 
-to alter the report text in any way. If successul, the "Formatted" tab you will have a fully formated report.
+See the [Recipes Discussions](https://github.com/spiralgenetics/truvari/discussions/categories/vcf2df-recipes) on how make interesting summaries and plots.
 
 While Truvari can use other benchmark sets, this formatted report currently only works with GIAB SV v0.5 and v0.6. Work
 will need to be done to ensure Truvari can parse future GIAB SV releases.
