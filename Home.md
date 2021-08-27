@@ -19,7 +19,7 @@ Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpre
     - [[The multimatch parameter|The--multimatch-parameter]]
     - [[Edit Distance Ratio vs Sequence Similarity|Edit-Distance-Ratio-vs-Sequence-Similarity]]
     - [[Multi-allelic VCFs|Multi-allelic-VCFs]]
-    - [[stratifications.sh|stratifications.sh]]
+    - [[stratifications.sh|GIAB-stratifications.sh]]
     - [[Comparing two SV programs|Comparing-two-SV-programs]]
   - [[consistency|consistency]]
   - [[anno|anno]]
