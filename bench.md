@@ -1,8 +1,10 @@
 
 Quick start
 ===========
-
-  $ truvari bench -b base_calls.vcf -c compare_calls.vcf -f reference.fa -o output_dir/
+Run this command where base is your 'truth set' SVs and comp is the comparison set of SVs.
+```bash
+truvari bench -b base_calls.vcf -c comp_calls.vcf -f reference.fa -o output_dir/
+```
 
 Outputs
 =======
