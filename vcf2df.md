@@ -50,7 +50,7 @@ joblib.dump(df, "results.jl")
 
 Since these DataFrames may be useful outside of Truvari results, by default a single VCF file is converted to a DataFrame where `--bench-dir` needs to be specified for a directory.
 
-```bash
+```
 usage: vcf2df [-h] [-b] [-i] [-f] [-S] [--debug] VCF JL
 
 Takes a vcf and creates a data frame. Can parse a bench output directory
