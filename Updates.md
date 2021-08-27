@@ -18,7 +18,7 @@ match was chosen. The latter is a reporting problem, but the former had an effec
 * The method af_calc now makes MAC/AC.
 * Added 'partial' to `truvari anno remap`.
 * Added `truvari anno svinfo`.
-* Removed `truvari stats` as `truvari vcf2df` is better.
+* Removed `truvari stats` as `truvari vcf2df` is better and began building [community-driven summaries](https://github.com/spiralgenetics/truvari/discussions/categories/vcf2df-recipes).
 * Ubiquitous single version.
 * Added a Dockerfile and instructions for making a Truvari docker container.
 * Code and repository cleaning.
