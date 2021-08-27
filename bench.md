@@ -2,7 +2,7 @@
 Quick start
 ===========
 
-  $ truvari -b base_calls.vcf -c compare_calls.vcf -o output_dir/
+  $ truvari -b base_calls.vcf -c compare_calls.vcf -f reference.fa -o output_dir/
 
 Outputs
 =======
@@ -14,11 +14,12 @@ Outputs
   * summary.txt -- json output of performance stats
   * log.txt -- run log
   * giab_report.txt -- (optional) Summary of GIAB benchmark calls. See "Using the GIAB Report" below.
+  * giab.jl -- (optional) DataFrame of benchmark results.
 
 summary.txt
 ===========
 
-The following stats are generated for benchmarking your call set.
+The following stats are generated for benchmarking your call set and written to summary.txt as a json dump.
 <table><tr><th>Metric</th><th>Definition</th>
 <tr><td>TP-base</td><td>Number of matching calls from the base vcf</td></tr>
 <tr><td>TP-call</td><td>Number of matching calls from the comp vcf</td></tr>
@@ -29,17 +30,11 @@ The following stats are generated for benchmarking your call set.
 <tr><td>f1</td><td>2 * ((recall * precision) / (recall + precision))</td></tr>
 <tr><td>base cnt</td><td>Number of calls in the base vcf</td></tr>
 <tr><td>call cnt</td><td>Number of calls in the comp vcf</td></tr>
-<tr><td>base size filtered</td><td>Number of base vcf calls outside of (sizemin, sizemax)</td></tr>
-<tr><td>call size filtered</td><td>Number of comp vcf calls outside of (sizemin, sizemax)</td></tr>
-<tr><td>base gt filtered</td><td>Number of base calls not passing the no-ref parameter filter</td></tr>
-<tr><td>call gt filtered</td><td>Number of comp calls not passing the no-ref parameter filter</td></tr>
 <tr><td>TP-call_TP-gt</td><td>TP-call's with genotype match</td></tr>
 <tr><td>TP-call_FP-gt</td><td>TP-call's without genotype match</td></tr>
 <tr><td>TP-base_TP-gt</td><td>TP-base's with genotype match</td></tr>
 <tr><td>TP-base_FP-gt</td><td>TP-base's without genotype match</td></tr>
-<tr><td>gt_precision</td><td>TP-call_TP-gt / (TP-call_TP-gt + FP + TP-call_FP-gt)</td></tr>
-<tr><td>gt_recall</td><td>TP-base_TP-gt / (TP-base_TP-gt / FN)</td></tr>
-<tr><td>gt_f1</td><td>(gt_recall * gt_precision) / (gt_recall + gt_precision)</td></tr>
+<tr><td>gt_concordance</td><td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
 </table>
 
 Methodology
