@@ -13,16 +13,17 @@ Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpre
 
 # Index
 
-- [Updates](https://github.com/spiralgenetics/truvari/wiki/Updates)
+- [[Updates|Updates]]
 - Truvari Commands:
-  - [bench](https://github.com/spiralgenetics/truvari/wiki/bench)
-    - [The multimatch parameter](https://github.com/spiralgenetics/truvari/wiki/The--multimatch-parameter)
-    - [Edit Distance Ratio vs Sequence Similarity](https://github.com/spiralgenetics/truvari/wiki/Edit-Distance-Ratio-vs-Sequence-Similarity)
-    - [Multi-allelic VCFs](https://github.com/spiralgenetics/truvari/wiki/Multi-allelic-VCFs)
-    - [stratifications.sh](https://github.com/spiralgenetics/truvari/wiki/stratifications.sh)
-    - [Comparing two SV programs](https://github.com/spiralgenetics/truvari/wiki/Comparing-two-SV-programs)
-  - [consistency](https://github.com/spiralgenetics/truvari/wiki/consistency)
-  - [anno](https://github.com/spiralgenetics/truvari/wiki/anno)
-  - [collapse](https://github.com/spiralgenetics/truvari/wiki/collapse)
-  - [vcf2df](https://github.com/spiralgenetics/truvari/wiki/vcf2df)
-- [Development](https://github.com/spiralgenetics/truvari/wiki/Development)
+  - [[bench|bench]]
+    - [[The multimatch parameter|The--multimatch-parameter]]
+    - [[Edit Distance Ratio vs Sequence Similarity|Edit-Distance-Ratio-vs-Sequence-Similarity]]
+    - [[Multi-allelic VCFs|Multi-allelic-VCFs]]
+    - [[stratifications.sh|stratifications.sh]]
+    - [[Comparing two SV programs|Comparing-two-SV-programs]]
+  - [[consistency|consistency]]
+  - [[anno|anno]]
+  - [[collapse|collapse]]
+  - [[vcf2df|vcf2df]]
+- [[Development|Development]]
+- [[Citations|Citations]]
