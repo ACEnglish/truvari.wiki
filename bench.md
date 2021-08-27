@@ -9,66 +9,62 @@ truvari bench -b base_calls.vcf -c comp_calls.vcf -f reference.fa -o output_dir/
 Outputs
 =======
 Truvari bench creates an output directory with the following files.
-  * tp-call.vcf -- annotated true positive calls from the COMP
-  * tp-base.vcf -- annotated true positive calls form the BASE
-  * fn.vcf -- false negative calls from BASE
-  * fp.vcf -- false positive calls from COMP
-  * summary.txt -- json output of performance stats
-  * log.txt -- run log
-  * giab_report.txt -- (optional) Summary of GIAB benchmark calls. See "Using the GIAB Report" below.
-  * giab.jl -- (optional) DataFrame of benchmark results.
+<table><tr><th>File</th><th>Description</th>
+<tr><td>tp-call.vcf</td><td>Annotated true positive calls from the comparison VCF</td></tr>
+<tr><td>tp-base.vcf</td><td>Annotated true positive calls form the base VCF</td></tr>
+<tr><td>fp.vcf</td><td>False positive calls from comparison</td></tr>
+<tr><td>fn.vcf</td><td>False negative calls from base</td></tr>
+<tr><td>summary.txt</td><td>Json output of performance stats</td></tr>
+<tr><td>log.txt</td><td>Run's logging output</td></tr>
+<tr><td>giab_report.txt</td><td>(optional) Summary of GIAB benchmark calls. See "Using the GIAB Report" below.</td></tr>
+<tr><td>giab.jl</td><td>(optional) DataFrame of benchmark results.</td></tr>
+</table>
 
 summary.txt
 ===========
 The following stats are generated for benchmarking your call set and written to summary.txt as a json dump.
 
-<table><tr><th>Metric</th><th>Definition</th>
-<tr><td>TP-base</td><td>Number of matching calls from the base vcf</td></tr>
-<tr><td>TP-call</td><td>Number of matching calls from the comp vcf</td></tr>
-<tr><td>FP</td><td>Number of non-matching calls from the comp vcf</td></tr>
-<tr><td>FN</td><td>Number of non-matching calls from the base vcf</td></tr>
-<tr><td>precision</td><td>TP-call / (TP-call +  FP)</td></tr>
-<tr><td>recall</td><td>TP-base / (TP-base + FN)</td></tr>
-<tr><td>f1</td><td>2 * ((recall * precision) / (recall + precision))</td></tr>
-<tr><td>base cnt</td><td>Number of calls in the base vcf</td></tr>
-<tr><td>call cnt</td><td>Number of calls in the comp vcf</td></tr>
-<tr><td>TP-call_TP-gt</td><td>TP-call's with genotype match</td></tr>
-<tr><td>TP-call_FP-gt</td><td>TP-call's without genotype match</td></tr>
-<tr><td>TP-base_TP-gt</td><td>TP-base's with genotype match</td></tr>
-<tr><td>TP-base_FP-gt</td><td>TP-base's without genotype match</td></tr>
-<tr><td>gt_concordance</td><td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
+<table><tr><th>Metric</th>  <th>Definition</th>
+<tr><td>TP-base</td>        <td>Number of matching calls from the base vcf</td></tr>
+<tr><td>TP-call</td>        <td>Number of matching calls from the comp vcf</td></tr>
+<tr><td>FP</td>             <td>Number of non-matching calls from the comp vcf</td></tr>
+<tr><td>FN</td>             <td>Number of non-matching calls from the base vcf</td></tr>
+<tr><td>precision</td>      <td>TP-call / (TP-call + FP)</td></tr>
+<tr><td>recall</td>         <td>TP-base / (TP-base + FN)</td></tr>
+<tr><td>f1</td>             <td>2 * ((recall * precision) / (recall + precision))</td></tr>
+<tr><td>base cnt</td>       <td>Number of calls in the base vcf</td></tr>
+<tr><td>call cnt</td>       <td>Number of calls in the comp vcf</td></tr>
+<tr><td>TP-call_TP-gt</td>  <td>TP-call with genotype match</td></tr>
+<tr><td>TP-call_FP-gt</td>  <td>TP-call without genotype match</td></tr>
+<tr><td>TP-base_TP-gt</td>  <td>TP-base with genotype match</td></tr>
+<tr><td>TP-base_FP-gt</td>  <td>TP-base without genotype match</td></tr>
+<tr><td>gt_concordance</td> <td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
 </table>
 
 Matching Parameters
 ===================
 Picking matching parameters is can be more of an art than a science. It really depends on the precision of your callers and the tolerance you wish to allow them such that it is a fair comparison.
 
-For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy' boundaries, and don't report the exact deleted sequence but only varying regions. So thresholds of pctsim==0, pctsize==.5, pctovl==.5, refdist==1000 may seem fair.
+For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy' boundaries, and don't report the exact deleted sequence but only varying regions. So thresholds of `pctsim=0`, `pctsize=.5`, `pctovl=.5`, `refdist=1000` may seem fair.
 
 [BioGraph](https://github.com/spiralgenetics/biograph) and many long-read callers report precise breakpoints and full alternate allele sequences. When benchmarking those results, we want to ensure our accuracy by using the stricter default thresholds.
 
-If you're still having trouble picking thresholds, it may be beneficial to do a few runs of Truvari bench over different values. Start with the strict defaults and gradually increase the leniency. From there, you can look at the performance metrics and manually inspect differences between the runs to find out what level you find acceptable. I built truvari to be flexible in this manner, but more importantly, truvari helps one clearly report the thresholds used for reproducibility (see the json at the top of your log.txt).
+If you're still having trouble picking thresholds, it may be beneficial to do a few runs of Truvari bench over different values. Start with the strict defaults and gradually increase the leniency. From there, you can look at the performance metrics and manually inspect differences between the runs to find out what level you find acceptable. Truvari is meant to be flexible for comparison. More importantly, Truvari helps one clearly report the thresholds used for reproducibility (see the json at the top of your log.txt).
 
 Here is a rundown of each matching parameter.
 <table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
-<tr><td>refdist</td><td>500</td>
-<td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
-<tr><td>pctsim</td><td>0.7</td>
-<td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call.
-See "Comparing Haplotype Sequences of Variants" below.
-<tr><td>pctsize</td><td>0.7</td>
-<td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
-<tr><td>pctovl</td><td>0.0</td>
-<td>Ratio of two calls' (overlapping bases)/(longest span)</td></tr>
-<tr><td>typeignore</td><td>False</td>
-<td>Types don't need to match to compare calls.</td>
+<tr><td>refdist</td>         <td>500</td>    <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
+<tr><td>pctsim</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Haplotype Sequences of Variants" below.</td></tr>
+<tr><td>pctsize</td>         <td>0.7</td>    <td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
+<tr><td>pctovl</td>          <td>0.0</td>    <td>Ratio of two calls' (overlapping bases)/(longest span)</td></tr>
+<tr><td>typeignore</td>      <td>False</td>  <td>Types don't need to match to compare calls.</td></tr>
 </table>
 
 Comparing VCFs without sequence resolved calls
 ==============================================
 
 If the base or comp vcfs do not have sequence resolved calls, simply set `--pctsim=0` to turn off
-sequence comparison.
+sequence comparison. The `--reference` does not need to be set when not using sequence comparison.
 
 Difference between --sizemin and --sizefilt
 ===========================================
