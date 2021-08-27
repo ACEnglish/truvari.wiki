@@ -50,7 +50,7 @@ Calculate the overlap
 =====================
 
 One may wish for summary numbers of how many calls are shared/unique between the two programs.
-Truvari has a program to help. See https://github.com/spiralgenetics/truvari/wiki/Consistency-report for details.
+Truvari has a program to help. See [[Consistency-report|Consistency-report]] for details.
 
 Shared FPs between the programs
 ===============================
