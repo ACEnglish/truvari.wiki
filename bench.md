@@ -2,13 +2,13 @@
 Quick start
 ===========
 
-  $ truvari -b base_calls.vcf -c compare_calls.vcf -f reference.fa -o output_dir/
+  $ truvari bench -b base_calls.vcf -c compare_calls.vcf -f reference.fa -o output_dir/
 
 Outputs
 =======
-
+Truvari bench creates an output directory with the following files.
   * tp-call.vcf -- annotated true positive calls from the COMP
-  * tp-base.vcf -- anotated true positive calls form the BASE
+  * tp-base.vcf -- annotated true positive calls form the BASE
   * fn.vcf -- false negative calls from BASE
   * fp.vcf -- false positive calls from COMP
   * summary.txt -- json output of performance stats
@@ -18,8 +18,8 @@ Outputs
 
 summary.txt
 ===========
-
 The following stats are generated for benchmarking your call set and written to summary.txt as a json dump.
+
 <table><tr><th>Metric</th><th>Definition</th>
 <tr><td>TP-base</td><td>Number of matching calls from the base vcf</td></tr>
 <tr><td>TP-call</td><td>Number of matching calls from the comp vcf</td></tr>
@@ -37,29 +37,17 @@ The following stats are generated for benchmarking your call set and written to 
 <tr><td>gt_concordance</td><td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
 </table>
 
-Methodology
-===========
-
-```
-Input:
-    BaseCall - Benchmark TruthSet of SVs
-    CompCalls - Comparison SVs from another program
-Build IntervalTree of CompCalls
-For each BaseCall:
-  Fetch CompCalls overlapping within *refdist*. 
-    If typematch and sequence_similarity >= *pctsim* \
-    and size_ratio>= *pctsize* and PctRecOvl >= *pctovl*: 
-      Add CompCall to list of Neighbors
-  Sort list of Neighbors by TruScore ((2*sim + 1*size + 1*ovl) / 3.0)
-  Take CompCall with highest TruScore and BaseCall as TPs
-  Only use a CompCall once if not --multimatch
-  If no neighbors: BaseCall is FN
-For each CompCall:
-  If not used: mark as FP
-```
-
 Matching Parameters
 ===================
+Picking matching parameters is can be more of an art than a science. It really depends on the precision of your callers and the tolerance you wish to allow them such that it is a fair comparison.
+
+For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy' boundaries, and don't report the exact deleted sequence but only varying regions. So thresholds of pctsim==0, pctsize==.5, pctovl==.5, refdist==1000 may seem fair.
+
+[BioGraph](https://github.com/spiralgenetics/biograph) and many long-read callers report precise breakpoints and full alternate allele sequences. When benchmarking those results, we want to ensure our accuracy by using the stricter default thresholds.
+
+If you're still having trouble picking thresholds, it may be beneficial to do a few runs of Truvari bench over different values. Start with the strict defaults and gradually increase the leniency. From there, you can look at the performance metrics and manually inspect differences between the runs to find out what level you find acceptable. I built truvari to be flexible in this manner, but more importantly, truvari helps one clearly report the thresholds used for reproducibility (see the json at the top of your log.txt).
+
+Here is a rundown of each matching parameter.
 <table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
 <tr><td>refdist</td><td>500</td>
 <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
@@ -119,7 +107,7 @@ NumNeighbors and NumThresholdNeighbors are also added to the FN vcf.
 Using the GIAB Report
 =====================
 
-When running against the GIAB SV benchmark (link below), you can automatically add a text `giab_report.txt` to the output directory containing calls summarized by the GIAB VCF's SVTYPE, SVLEN, Technology, and Repeat annotations. This also adds a DataFrame `giab.jl` (similar to running `truvari vcf2df --bench`.
+When running against the GIAB SV benchmark (link below), you can automatically add a text `giab_report.txt` to the output directory containing calls summarized by the GIAB VCF's SVTYPE, SVLEN, Technology, and Repeat annotations. This also adds a DataFrame `giab.jl` (similar to running `truvari vcf2df --bench`).
 
 See the [Recipes Discussions](https://github.com/spiralgenetics/truvari/discussions/categories/vcf2df-recipes) on how make interesting summaries and plots.
 
@@ -177,3 +165,24 @@ Where `a1_seq1` is the longer of the REF or ALT allele.
 
 Future versions of Truvari may take this concept further to reconstruct haplotypes based on phasing information
 between variants in order to allow for more flexibility in complex multi-allelic representations.
+
+Methodology
+===========
+Here is a high-level pseudocode description of the steps Truvari bench conducts to compare the two VCFs.
+```
+Input:
+    BaseCall - Benchmark TruthSet of SVs
+    CompCalls - Comparison SVs from another program
+Build IntervalTree of CompCalls
+For each BaseCall:
+  Fetch CompCalls overlapping within *refdist*. 
+    If typematch and sequence_similarity >= *pctsim* \
+    and size_ratio >= *pctsize* and PctRecOvl >= *pctovl*: 
+      Add CompCall to list of Neighbors
+  Sort list of Neighbors by TruScore ((2*sim + 1*size + 1*ovl) / 3.0)
+  Take CompCall with highest TruScore and BaseCall as TPs
+  Only use a CompCall once if not --multimatch
+  If no neighbors: BaseCall is FN
+For each CompCall:
+  If not used: mark as FP
+```
