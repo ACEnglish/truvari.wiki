@@ -45,7 +45,7 @@ This requires the [trf executable](http://tandem.bu.edu/trf/trf.download.html), 
 
 First, every SV is parsed and intersected with the SimpleRepeat track. If the SV hits a SimpleRepeat region, the SV will be annotated with a flag named SREP. Furthermore, we build the haplotype sequence of the alternate allele and the SimpleRepeat region and feed that sequence into tandem repeat finder. We then intersect the repeats trf found with the repeats found in the SimpleRepeat track intersection. If the same repeat is found in both, we report the difference in the number of copies in alternate allele's haplotype sequence reported by trf and the reference SimpleRepeat track.
 
-Currently, this approach is very simplistic and only reports a `SimpleRepeatDiff` of the single longest repeat shared by trf and the SimpleRepeat track. Future development may allow better control of which repeat(s) are reported and may add more INFO tags describing the locus.
+Currently, this approach is simplistic and only reports minimal information. `SimpleRepeatDiff` of the single longest repeat shared by trf and the SimpleRepeat track. `SREP` if the event hits a regions of the SimpleRepeat track. Future development may allow better control of which repeat(s) are reported and may add more INFO tags describing the locus.
 
 ```
 usage: trf [-h] [-i INPUT] [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS]
