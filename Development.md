@@ -55,8 +55,9 @@ docker run -v `pwd`:/data -it truvari anno svinfo -i example.vcf.gz
 If you'd like to interact within the docker container for things like running the CI/CD scripts
 ```bash
 docker run -v `pwd`:/data --entrypoint /bin/bash -it truvari
-# You'll now be inside the container. Run the FuncTests
+```
+You'll now be inside the container and can run FuncTests or run Truvari directly
+```bash
 bash repo_utils/truvari_ssshtests.sh
-# Perform an annotation
 truvari anno svinfo -i example.vcf.gz
 ```
