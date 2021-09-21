@@ -1,3 +1,9 @@
+Better formatted help is available by looking at
+```python
+import truavri
+help(truvari)
+```
+
 <a id="truvari"></a>
 
 # truvari
