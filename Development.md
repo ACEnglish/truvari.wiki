@@ -63,4 +63,10 @@ truvari anno svinfo -i example.vcf.gz
 ```
 
 # Truvari API
-Many of the helper methods/objects are documented such that developers can reuse truvari in their own code. To see developer documentation, visit [[api|api]]
+Many of the helper methods/objects are documented such that developers can reuse truvari in their own code. To see developer documentation, visit [[api|api]].
+
+The api page can be generated via:
+```bash
+python3 -m pip install 'pydoc-markdown>=4.0.0,<5.0.0'
+pydoc-markdown -p truvari > docs/apidocs.md
+```
