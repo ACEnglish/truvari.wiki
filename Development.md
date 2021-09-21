@@ -61,3 +61,6 @@ You'll now be inside the container and can run FuncTests or run Truvari directly
 bash repo_utils/truvari_ssshtests.sh
 truvari anno svinfo -i example.vcf.gz
 ```
+
+# Truvari API
+Many of the helper methods/objects are documented such that developers can reuse truvari in their own code. To see developer documentation, visit [[api|api]]
