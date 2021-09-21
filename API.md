@@ -1,6 +1,6 @@
 Better formatted help is available by looking at
 ```python
-import truavri
+import truvari
 help(truvari)
 ```
 
