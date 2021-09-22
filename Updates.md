@@ -2,7 +2,9 @@
 *in progress*
 
 * An experimental tool `truvari segment` added to help SV association analysis.
-* Improved developer documentation, including http://truvari.readthedocs.io/
+* Improved documentation, including http://truvari.readthedocs.io/ for developers
+* Minor fixes of bugs exposed by increasing/diversifying test coverage
+* Minor usability feature implemented in `help_unknown_cmd`
 
 # Truvari 3.0
 *Sep 15, 2021*
