@@ -1,8 +1,8 @@
 # Truvari 3.1
 *in progress*
 
-* An experimental tool to help SV association analysis `truvari segment` added.
-* Improved developer documentation so that `import truvari; help(truvari)` is more useful for reuse in other code.
+* An experimental tool `truvari segment` added to help SV association analysis.
+* Improved developer documentation, including http://truvari.readthedocs.io/
 
 # Truvari 3.0
 *Sep 15, 2021*
