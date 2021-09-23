@@ -10,6 +10,7 @@ Check code formatting with
 ```bash
 python repo_utils/pylint_maker.py
 ```
+We use [autopep8](https://pypi.org/project/autopep8/) (via [vim-autopep8](https://github.com/tell-k/vim-autopep8)) for formatting.
 
 Test the code and generate a coverage report with 
 ```bash
