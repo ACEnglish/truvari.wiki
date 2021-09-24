@@ -28,3 +28,4 @@ Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpre
   - [[segment|segment]]
 - [[Development|Development]]
 - [[Citations|Citations]]
+- [[Resources|Resources]]
