@@ -1,8 +1,9 @@
 # Truvari 3.1
 *in progress*
 
-* An experimental tool `truvari segment` added to help SV association analysis.
+* An experimental tool `truvari segment` added to help SV association analysis
 * Improved documentation, including http://truvari.readthedocs.io/ for developers
+* `vcf2df` now supports pulling FORMAT fields from multiple samples
 * Minor fixes of bugs exposed by increasing/diversifying test coverage
 * Minor usability feature implemented in `help_unknown_cmd`
 
