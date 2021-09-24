@@ -51,7 +51,7 @@ joblib.dump(df, "results.jl")
 Since these DataFrames may be useful outside of Truvari results, by default a single VCF file is converted to a DataFrame where `--bench-dir` needs to be specified for a directory.
 
 ```
-usage: vcf2df [-h] [-b] [-i] [-f] [-S] [--debug] VCF JL
+usage: vcf2df [-h] [-b] [-i] [-f] [-s SAMPLE] [-m] [-S] [--debug] VCF JL
 
 Takes a vcf and creates a data frame. Can parse a bench output directory
 
@@ -64,6 +64,9 @@ optional arguments:
   -b, --bench-dir       Input is a truvari bench directory
   -i, --info            Attempt to put the INFO fields into the dataframe
   -f, --format          Attempt to put the FORMAT fileds into the dataframe
+  -s SAMPLE, --sample SAMPLE
+                        SAMPLE name to parse when building columns for --format
+  -m, --multisample     Parse multiple samples. Splits -s by comma. Sample column names will be flattened
   -S, --skip-compression
                         Skip the attempt to optimize the dataframe's size
   --debug               Verbose logging
