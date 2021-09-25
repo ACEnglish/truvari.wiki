@@ -7,6 +7,7 @@
 * `vcf2df` now adds `('_ref', '_alt')`, or `('_ref', '_het', '_hom')` for `INFO,Numer=[R|G]` fields, respectively
 * Minor fixes of bugs exposed by increasing/diversifying test coverage
 * Minor usability feature implemented in `help_unknown_cmd`
+* Increases in test coverage
 
 # Truvari 3.0
 *Sep 15, 2021*
