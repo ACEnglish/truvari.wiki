@@ -79,7 +79,7 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
 --pctsize PCTSIZE (0.7)
   Min pct allele size similarity
 
-    ACTGATCATGA
+    ACTGATCATGA    sizes
       █████     -> 5bp
         ████    -> 4bp
 
@@ -89,7 +89,7 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
 --pctovl PCTOVL (0.0)
   Min pct reciprocal overlap
 
-    ACTGATCATGA
+    ACTGATCATGA  ranges
       █████      [2,7)
         ████     [4,8)
 
@@ -106,8 +106,6 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
 
   haplotypes have 100% sequence similarity
 ```
-
-
 
 Comparing VCFs without sequence resolved calls
 ==============================================
