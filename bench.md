@@ -60,6 +60,55 @@ Here is a rundown of each matching parameter.
 <tr><td>typeignore</td>      <td>False</td>  <td>Types don't need to match to compare calls.</td></tr>
 </table>
 
+Matching Parameter Diagrams
+===========================
+Below are matching parameter diagrams to illustrate (approximately) how they work.
+
+```
+ █ = Deletion ^ = Insertion
+
+--refdist REFDIST (500)
+  Max reference location distance
+
+    ACTGATCATGAT
+     |--████--|    
+          █████      
+  
+  Calls are within reference distance of 2
+
+--pctsize PCTSIZE (0.7)
+  Min pct allele size similarity
+
+    ACTGATCATGA
+      █████     -> 5bp
+        ████    -> 4bp
+
+  variants have 0.8 size similarity
+
+
+--pctovl PCTOVL (0.0)
+  Min pct reciprocal overlap
+
+    ACTGATCATGA
+      █████      [2,7)
+        ████     [4,8)
+
+  variants have 0.6 reciprocial overlap
+
+
+--pctsim PCTSIM (0.7)
+  Min percent allele sequence similarity
+
+    A-CTG-ACTG
+     ^   ^       haplotypes
+     |   └ACTG -> CTGACTGA
+     └CTGA     -> CTGACTGA
+
+  haplotypes have 100% sequence similarity
+```
+
+
+
 Comparing VCFs without sequence resolved calls
 ==============================================
 
