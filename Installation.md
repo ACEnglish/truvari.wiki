@@ -22,7 +22,7 @@ To see a list of all available tags, run:
 ```
 git tag -l
 ```
-If you have an older clone of the repository, but don't see the version you're looking for, make sure to pull the latest changes:
+If you have an older clone of the repository, but don't see the version you're looking for in tags, make sure to pull the latest changes:
 ```
 git pull
 git fetch --all --tags
