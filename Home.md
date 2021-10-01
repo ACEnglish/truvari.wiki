@@ -14,6 +14,7 @@ Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpre
 # Index
 
 - [[Updates|Updates]]
+- [[Installation|Installation]]
 - Truvari Commands:
   - [[bench|bench]]
     - [[The multimatch parameter|The--multimatch-parameter]]
