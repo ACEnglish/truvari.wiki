@@ -32,3 +32,6 @@ Building from develop
 =====================
 The default branch is `develop`, which holds in-development changes. This is for developers or those wishing to try experimental features and is not recommended for production. Development is versioned higher than the most recent stable release with an added suffix (e.g. Current stable release is `3.0.0`, develop holds `3.1.0-dev`). If you'd like to install develop, repeat the steps above but without `git checkout tags/v3.0.0`. See [wiki](https://github.com/spiralgenetics/truvari/wiki/Development#git-flow) for details on how branching is handled.
 
+Docker
+======
+See [Development](https://github.com/spiralgenetics/truvari/wiki/Development#docker) for details on building a docker container.
