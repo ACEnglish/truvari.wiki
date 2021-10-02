@@ -6,6 +6,7 @@
 * `vcf2df` now supports pulling `FORMAT` fields from multiple samples
 * `vcf2df` now adds `('_ref', '_alt')`, or `('_ref', '_het', '_hom')` for `INFO,Number=[R|G]` fields, respectively
 * Minor fixes of bugs exposed by increasing/diversifying test coverage
+* `bench --no-ref --cSample` bug fixes.
 * Minor usability feature implemented in `help_unknown_cmd`
 * Increases in test coverage
 
