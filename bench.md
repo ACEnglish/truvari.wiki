@@ -218,16 +218,17 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 Input:
     BaseCall - Benchmark TruthSet of SVs
     CompCalls - Comparison SVs from another program
-Build IntervalTree of CompCalls
-For each BaseCall:
-  Fetch CompCalls overlapping within *refdist*. 
-    If typematch and sequence_similarity >= *pctsim* \
-    and size_ratio >= *pctsize* and PctRecOvl >= *pctovl*: 
-      Add CompCall to list of Neighbors
-  Sort list of Neighbors by TruScore ((2*sim + 1*size + 1*ovl) / 3.0)
-  Take CompCall with highest TruScore and BaseCall as TPs
-  Only use a CompCall once if not --multimatch
-  If no neighbors: BaseCall is FN
-For each CompCall:
-  If not used: mark as FP
+
+* zip the Base and Comp calls together in sorted order
+* create chunks of all calls overlapping within ±`--chunksize` basepaird
+* make a |BaseCall| x |CompCall| match matrix
+* build a Match for each call pair - annotate as TP if >= all thresholds 
+* if the chunk has no Base or Comp calls
+** return them all as FNs/FPs 
+* if multimatch:
+** return the max of each row (TP-base) and of each column (TP-call) from the match matrix
+* else:
+** ravel and sort the match matrix
+** return the first use of each call in its current state (True or False)
+** return the second use of each call as False
 ```
