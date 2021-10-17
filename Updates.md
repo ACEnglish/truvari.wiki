@@ -1,7 +1,9 @@
 # Truvari 3.1
 *in progress*
 
+* `bench` now annotates FPs by working a little differently. See [[bench|bench]] for details.
 * An experimental tool `truvari segment` added to help SV association analysis
+* Match objects are now usable via the SDK
 * Improved documentation, including http://truvari.readthedocs.io/ for developers
 * `vcf2df` now supports pulling `FORMAT` fields from multiple samples
 * `vcf2df` now adds `('_ref', '_alt')`, or `('_ref', '_het', '_hom')` for `INFO,Number=[R|G]` fields, respectively
