@@ -138,16 +138,17 @@ Definition of annotations added to TP vcfs
 <tr><th>Anno                   </th><th>Definition</th></tr>
 <tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((2*sim + 1*size + 1*ovl) / 3.0)`</td></tr>
 <tr><td>PctSeqSimilarity       </td><td>Pct sequence similarity between this variant and its closest match</td></tr>
-<tr><td>PctSizeSimilarity      </td><td>Pct size similarity between this variant and it's closest match</td></tr>
-<tr><td>PctRecOverlap          </td><td>Percent reciprocal overlap of the two calls' coordinates</td></tr>
-<tr><td>StartDistance          </td><td>Distance of this call's start from matching  call's start</td></tr>
-<tr><td>EndDistance            </td><td>Distance of this call's end from matching  call's end</td></tr>
-<tr><td>SizeDiff               </td><td>Difference in size(basecall) and size(compcall)</td></tr>
-<tr><td>NumNeighbors           </td><td>Number of comparison calls that were in the neighborhood (REFDIST) of the base call</td></tr>
-<tr><td>NumThresholdNeighbors  </td><td>Number of comparison calls that passed threshold matching of the base call</td></tr>
+<tr><td>PctSizeSimilarity      </td><td>Pct size similarity between this variant and its closest match</td></tr>
+<tr><td>PctRecOverlap          </td><td>Percent reciprocal overlap percent of the two calls</td></tr>
+<tr><td>StartDistance          </td><td>Distance of the base call's end from comparison call's start</td></tr>
+<tr><td>EndDistance            </td><td>Distance of the base call's end from comparison call's end</td></tr>
+<tr><td>SizeDiff               </td><td>Difference in size of base and comp calls</td></tr>
+<tr><td>GTMatch                </td><td>Base/comp calls\' Genotypes match</td></tr>
+<tr><td>MatchId                </td><td>Id to help tie base/comp calls together {chunkid}.{baseid}.{compid}</td></tr>
+<tr><td>Multi                  </td><td>Call is false due to non-multimatching</td></tr>
 </table>
 
-NumNeighbors and NumThresholdNeighbors are also added to the FN vcf.
+See [[MatchIds wiki|MatchIds]] for details.
 
 Using the GIAB Report
 =====================
