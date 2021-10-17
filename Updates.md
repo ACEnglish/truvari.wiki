@@ -1,7 +1,7 @@
 # Truvari 3.1
 *in progress*
 
-* `bench` now annotates FPs by working a little differently. See [[bench|bench]] for details.
+* `bench` now annotates FPs by working a little differently. See [[bench|bench#methodology]] for details.
 * An experimental tool `truvari segment` added to help SV association analysis
 * Match objects are now usable via the SDK
 * Improved documentation, including http://truvari.readthedocs.io/ for developers
