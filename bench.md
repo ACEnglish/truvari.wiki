@@ -143,7 +143,7 @@ Definition of annotations added to TP vcfs
 <tr><td>StartDistance          </td><td>Distance of the base call's end from comparison call's start</td></tr>
 <tr><td>EndDistance            </td><td>Distance of the base call's end from comparison call's end</td></tr>
 <tr><td>SizeDiff               </td><td>Difference in size of base and comp calls</td></tr>
-<tr><td>GTMatch                </td><td>Base/comp calls\' Genotypes match</td></tr>
+<tr><td>GTMatch                </td><td>Base/comp calls' Genotypes match</td></tr>
 <tr><td>MatchId                </td><td>Id to help tie base/comp calls together {chunkid}.{baseid}.{compid}</td></tr>
 <tr><td>Multi                  </td><td>Call is false due to non-multimatching</td></tr>
 </table>
