@@ -227,7 +227,7 @@ Input:
 * if the chunk has no Base or Comp calls
 ** return them all as FNs/FPs 
 * if multimatch:
-** return the max of each row (TP-base) and of each column (TP-call) from the match matrix
+** return the max of each row (base) and of each column (call) from the match matrix
 * else:
 ** ravel and sort the match matrix
 ** return the first use of each call in its current state (True or False)
