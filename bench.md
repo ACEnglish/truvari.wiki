@@ -216,10 +216,6 @@ Methodology
 ===========
 Here is a high-level pseudocode description of the steps Truvari bench conducts to compare the two VCFs.
 ```
-Input:
-    BaseCall - Benchmark TruthSet of SVs
-    CompCalls - Comparison SVs from another program
-
 * zip the Base and Comp calls together in sorted order
 * create chunks of all calls overlapping within ±`--chunksize` basepairs
 * make a |BaseCall| x |CompCall| match matrix for each chunk
