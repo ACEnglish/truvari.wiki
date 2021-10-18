@@ -221,9 +221,9 @@ Input:
     CompCalls - Comparison SVs from another program
 
 * zip the Base and Comp calls together in sorted order
-* create chunks of all calls overlapping within ±`--chunksize` basepaird
-* make a |BaseCall| x |CompCall| match matrix
-* build a Match for each call pair - annotate as TP if >= all thresholds 
+* create chunks of all calls overlapping within ±`--chunksize` basepairs
+* make a |BaseCall| x |CompCall| match matrix for each chunk
+* build a Match for each call pair in the chunk - annotate as TP if >= all thresholds 
 * if the chunk has no Base or Comp calls
 ** return them all as FNs/FPs 
 * if multimatch:
@@ -231,5 +231,5 @@ Input:
 * else:
 ** ravel and sort the match matrix
 ** return the first use of each call in its current state (True or False)
-** return the second use of each call as False
+** return the second use of each call with state=False and set Multi=True
 ```
