@@ -2,16 +2,16 @@
 *in progress*
 
 * `bench` now annotates FPs by working a little differently. See [[bench|bench#methodology]] for details.
-* An experimental tool `truvari segment` added to help SV association analysis
-* Match objects are now usable via the SDK
+* Match objects are now usable via the SDK.
+* `collapse` refactored to use Match object and for prettier code, cleaner output.
 * `anno remap` now optionally adds `INFO` field of the location of the top N hits.
-* Improved documentation, including http://truvari.readthedocs.io/ for developers
-* `vcf2df` now supports pulling `FORMAT` fields from multiple samples
-* `vcf2df` now adds `('_ref', '_alt')`, or `('_ref', '_het', '_hom')` for `INFO,Number=[R|G]` fields, respectively
-* Minor fixes of bugs exposed by increasing/diversifying test coverage
+* An experimental tool `truvari segment` added to help SV association analysis.
+* `vcf2df` now supports pulling `FORMAT` fields from multiple samples.
+* `vcf2df` now adds `('_ref', '_alt')`, or `('_ref', '_het', '_hom')` for `INFO,Number=[R|G]` fields, respectively.
+* Improved documentation, including http://truvari.readthedocs.io/ for developers.
+* Increasing/diversifying test coverage exposed minor bugs which were fixed.
 * `bench --no-ref --cSample` bug fixes.
-* Minor usability feature implemented in `help_unknown_cmd`
-* Increases in test coverage
+* Minor usability feature implemented in `help_unknown_cmd`.
 
 # Truvari 3.0
 *Sep 15, 2021*
