@@ -67,6 +67,15 @@ With `--chain`, we would collapse `chr1 9` as well, producing
 
     chr1 5 ..
 
+Annotations
+===========
+`collapse` produces two files. The output file has kept variants along with unanalyzed (< sizemin) variants. The collapsed file contains the variants that were collapsed into the kept variants. 
+
+The output file has only two annotations added to the `INFO`. 
+- `CollapseId` - the identifier of the variant when comparing to the collapse outputs. 
+- `NumCollapsed` - the number of variants collapsed into this variant
+
+The collapsed file has all of the annotations added by [[bench|bench#definition-of-annotations-added-to-tp-vcfs]]. Note that `MatchId` is tied to the output file's `CollapseId`
 
 ```
 usage: collapse [-h] -i INPUT [-o OUTPUT] [-c COLLAPSED_OUTPUT] [-f REFERENCE]
