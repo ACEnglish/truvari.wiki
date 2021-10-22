@@ -229,3 +229,4 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 ** return the first use of each call in its current state (True or False)
 ** return the second use of each call with state=False and set Multi=True
 ```
+![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/TruvariBenchMethod.png)
