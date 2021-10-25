@@ -63,7 +63,7 @@ bash repo_utils/truvari_ssshtests.sh
 truvari anno svinfo -i example.vcf.gz
 ```
 
-# Truvari API
+# Truvari SDK
 Many of the helper methods/objects are documented such that developers can reuse truvari in their own code. To see developer documentation, visit [readthedocs](https://truvari.readthedocs.io/en/latest/).
 
 Documentation can also be seen using
