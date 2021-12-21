@@ -3,7 +3,7 @@
 
 * `bench` now annotates FPs by working a little differently. See [[bench|bench#methodology]] for details.
 * Recalibrated TruScore and new reciprocal overlap measurement for sequence resolved `INS` ([details](https://github.com/spiralgenetics/truvari/discussions/92))
-* Match objects are now usable via the SDK.
+* Match objects are now usable via the SDK. See [#94](https://github.com/spiralgenetics/truvari/discussions/94) for an example of using Truvari programmatically
 * `file_zipper` VCF iteration strategy (`GenomeTree` -> `RegionVCFIterator`) that improves speed, particularly when using `--includebed`
 * `collapse` refactored to use Match object and for prettier code, cleaner output.
 * `anno remap` now optionally adds `INFO` field of the location of the top N hits.
