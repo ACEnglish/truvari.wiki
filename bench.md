@@ -136,7 +136,7 @@ Definition of annotations added to TP vcfs
 ==========================================
 <table>
 <tr><th>Anno                   </th><th>Definition</th></tr>
-<tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((2*sim + 1*size + 1*ovl) / 3.0)`</td></tr>
+<tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((pctsim + pctsize + pctovl) / 3 * 100)`</td></tr>
 <tr><td>PctSeqSimilarity       </td><td>Pct sequence similarity between this variant and its closest match</td></tr>
 <tr><td>PctSizeSimilarity      </td><td>Pct size similarity between this variant and its closest match</td></tr>
 <tr><td>PctRecOverlap          </td><td>Percent reciprocal overlap percent of the two calls</td></tr>
