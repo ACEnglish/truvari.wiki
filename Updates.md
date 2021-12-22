@@ -1,5 +1,5 @@
 # Truvari 3.1
-*in progress*
+*Dec 22, 2021*
 
 * `bench` now annotates FPs by working a little differently. See [[bench|bench#methodology]] for details.
 * Recalibrated TruScore and new reciprocal overlap measurement for sequence resolved `INS` ([details](https://github.com/spiralgenetics/truvari/discussions/92))
