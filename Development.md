@@ -71,3 +71,24 @@ Documentation can also be seen using
 import truvari
 help(truvari)
 ```
+
+# Creating a release
+Follow these steps to create a release
+
+0) Bump release version
+1) Run tests locally
+2) Update API Docs
+3) Freeze the Wiki
+4) Ensure all code is checked in
+5) Do a [git-flow release](https://danielkummer.github.io/git-flow-cheatsheet/)
+6) Use github action to make a testpypi release
+7) Check test release
+```bash
+python3 -m venv test_truvari
+python3 -m pip install --index-url https://test.pypi.org/simple --extra-index-url https://pypi.org/simple/ truvari
+```
+8) Use GitHub action to make a pypi release
+9) Change Updates Wiki
+10) Download release-tarball.zip from step #8’s action
+11) Create release (include #9) from the tag
+12) Checkout develop and Bump to dev version and README ‘commits since’ badge
