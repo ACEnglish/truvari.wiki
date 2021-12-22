@@ -43,7 +43,7 @@ The following stats are generated for benchmarking your call set and written to 
 
 Matching Parameters
 ===================
-Picking matching parameters is can be more of an art than a science. It really depends on the precision of your callers and the tolerance you wish to allow them such that it is a fair comparison.
+Picking matching parameters can be more of an art than a science. It really depends on the precision of your callers and the tolerance you wish to allow them such that it is a fair comparison.
 
 For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy' boundaries, and don't report the exact deleted sequence but only varying regions. So thresholds of `pctsim=0`, `pctsize=.5`, `pctovl=.5`, `refdist=1000` may seem fair.
 
@@ -118,7 +118,7 @@ Difference between --sizemin and --sizefilt
 
 `--sizemin` is the minimum size of a base call or comparison call to be considered.  
 
-`--sizefilt` is the minimum size of a call to be added into the IntervalTree for searching. It should
+`--sizefilt` is the minimum size of a call that will be matched to other calls. It should
 be less than `sizemin` for edge case variants.
 
 For example: `sizemin` is 50 and `sizefilt` is 30. A 50bp base call is 98% similar to a 49bp call at 
