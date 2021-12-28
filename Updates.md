@@ -1,3 +1,8 @@
+# Truvari 3.2
+*In Progress*
+
+* Better `bench` genotype reporting with `summary.txt` having a `gt_matrix` of Base GT x Comp GT for all Base calls' best, TP match.
+
 # Truvari 3.1
 *Dec 22, 2021*
 
