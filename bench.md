@@ -39,6 +39,7 @@ The following stats are generated for benchmarking your call set and written to 
 <tr><td>TP-base_TP-gt</td>  <td>TP-base with genotype match</td></tr>
 <tr><td>TP-base_FP-gt</td>  <td>TP-base without genotype match</td></tr>
 <tr><td>gt_concordance</td> <td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
+<tr><td>gt_matrix</td>      <td>Base GT x Comp GT Matrix of all Base calls' best, TP match</td></tr>
 </table>
 
 Matching Parameters
