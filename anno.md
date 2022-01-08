@@ -1,6 +1,6 @@
 
 Truvari annotations:
-        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh, svinfo
+        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh, svinfo, bpovl
 
 # truvari anno gcpct
 
@@ -290,4 +290,86 @@ optional arguments:
                         Minimum variant size to consider for annotation (50)
   --passonly            Only count calls with FILTER == PASS
   --debug               Verbose logging
+```
+
+# truvari anno bpovl
+
+After turning a tab-delimited annotation file into an IntervalTree, intersect the start/end and overlap of SVs.
+The output is a light-weight pandas DataFrame saved with joblib. The columns in the output are:
+
+```
+vcf_key : Variant key from `truvari.entry_to_key`
+intersection : Type of intersection between the SV and the annotation
+    start_bp - SV's start breakpoints hits the annotation
+    end_bp - SV's end breakpoint hits the annotation
+    overlap - SV's start/end boundaries completely overlap the annotation
+anno_key : Annotation file's line index
+```
+The idea with this tool is to annotate a variants against tab-delimited files, especially when there's a 1-to-N variants to annotations. This is useful when used in conjunction with `truvari vcf2df` and pandas DataFrames.
+
+For example, if we have a VCF of SVs and a GTF of genes/gene features from Ensmbl. Any SV may intersect multiple features, which doesn't lend itself well to directly annotating the VCF's INFO. After using `bpovl`, we'll use Truvari to convert the SVs to a DataFrame.
+
+```bash
+truvari anno bpovl -i variants.vcf.gz -a genes.gtf.gz -o anno.jl -p gff
+truvari vcf2df variants.vcf.gz variants.jl
+```
+
+We can then treat the files similar to a database and do joins to report which variants intersect which annotations.
+
+```python
+import joblib
+from gtfparse import read_gtf
+variants = joblib.load("tvariants.jl")
+genes = read_gtf("genes.gtf.gz")
+annos = joblib.load("tanno_bpovl.jl")
+to_check = annos.iloc[0]
+
+print(to_check)
+# vcf_key         chr20:958486-958487.A
+# intersection                start_bnd
+# anno_key                           11
+
+print(variants.loc[to_check['vcf_key']])
+# id                        None
+# svtype                     INS
+# ... etc
+
+print(annos.loc[to_check['anno_key']])
+# seqname                               chr20
+# source                       ensembl_havana
+# feature                                exon
+# start                                958452
+# ... etc
+```
+
+Similar to tabix, `bpovl` has presets for known file types like bed and gff. But any tab-delimited file with sequence/chromosome, start position, and end position can be parsed. Just set the "Annotation File Arguments" to the 0-based column indexs. For example, a bed file 
+has arguments `-s 0 -b 1 -e 2  -c #`.
+
+```
+usage: bpovl [-h] [-i INPUT] -a ANNO -o OUTPUT [--spanmin SPANMIN] [--spanmax SPANMAX] [-p {bed,gff}] [-c COMMENT] [-s SEQUENCE] [-b BEGIN]
+             [-e END] [-1]
+
+Creates intersection of features in an annotation file with SVs' breakpoints and overlap
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate (stdin)
+  -a ANNO, --anno ANNO  Tab-delimited annotation file
+  -o OUTPUT, --output OUTPUT
+                        Output joblib DataFrame
+  --spanmin SPANMIN     Minimum span of SVs to annotate (50)
+  --spanmax SPANMAX     Maximum span of SVs to annotate (50000)
+
+Annotation File Arguments:
+  -p {bed,gff}, --preset {bed,gff}
+                        Annotation format. This option overwrites -s, -b, -e, -c and -1 (None)
+  -c COMMENT, --comment COMMENT
+                        Skip lines started with character. (#)
+  -s SEQUENCE, --sequence SEQUENCE
+                        Column of sequence/chromosome name. (0)
+  -b BEGIN, --begin BEGIN
+                        Column of start chromosomal position. (1)
+  -e END, --end END     Column of end chromosomal position. (2)
+  -1, --one-based       The position in the anno file is 1-based rather than 0-based. (False)
 ```
