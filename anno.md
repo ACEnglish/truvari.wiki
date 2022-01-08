@@ -297,14 +297,13 @@ optional arguments:
 After turning a tab-delimited annotation file into an IntervalTree, intersect the start/end and overlap of SVs.
 The output is a light-weight pandas DataFrame saved with joblib. The columns in the output are:
 
-```
-vcf_key : Variant key from `truvari.entry_to_key`
-intersection : Type of intersection between the SV and the annotation
-    start_bnd - SV's start breakpoints hits the annotation
-    end_bnd - SV's end breakpoint hits the annotation
-    overlap - SV's start/end boundaries completely overlap the annotation
-anno_key : Annotation file's line index
-```
+- vcf_key : Variant key from `truvari.entry_to_key`
+- intersection : Type of intersection between the SV and the annotation
+    - start_bnd - SV's start breakpoints hits the annotation
+    - end_bnd - SV's end breakpoint hits the annotation
+    - overlap - SV's start/end boundaries completely overlap the annotation
+- anno_key : Annotation file's line index
+
 The idea with this tool is to annotate variants against tab-delimited files, especially when there's a 1-to-N variant to annotations. This tool is useful when used in conjunction with `truvari vcf2df` and pandas DataFrames.
 
 For example, if we have a VCF of SVs and a GTF of genes/gene features from Ensmbl. Any SV may intersect multiple features, which doesn't lend itself well to directly annotating the VCF's INFO. After using `bpovl`, we'll use Truvari to convert the SVs to a DataFrame.
