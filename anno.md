@@ -300,8 +300,8 @@ The output is a light-weight pandas DataFrame saved with joblib. The columns in 
 ```
 vcf_key : Variant key from `truvari.entry_to_key`
 intersection : Type of intersection between the SV and the annotation
-    start_bp - SV's start breakpoints hits the annotation
-    end_bp - SV's end breakpoint hits the annotation
+    start_bnd - SV's start breakpoints hits the annotation
+    end_bnd - SV's end breakpoint hits the annotation
     overlap - SV's start/end boundaries completely overlap the annotation
 anno_key : Annotation file's line index
 ```
@@ -319,9 +319,9 @@ We can then treat the files similar to a database and do joins to report which v
 ```python
 import joblib
 from gtfparse import read_gtf
-variants = joblib.load("tvariants.jl")
+variants = joblib.load("variants.jl")
 genes = read_gtf("genes.gtf.gz")
-annos = joblib.load("tanno_bpovl.jl")
+annos = joblib.load("anno.jl")
 to_check = annos.iloc[0]
 
 print(to_check)
