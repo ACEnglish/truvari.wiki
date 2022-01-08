@@ -305,7 +305,7 @@ intersection : Type of intersection between the SV and the annotation
     overlap - SV's start/end boundaries completely overlap the annotation
 anno_key : Annotation file's line index
 ```
-The idea with this tool is to annotate a variants against tab-delimited files, especially when there's a 1-to-N variants to annotations. This is useful when used in conjunction with `truvari vcf2df` and pandas DataFrames.
+The idea with this tool is to annotate variants against tab-delimited files, especially when there's a 1-to-N variant to annotations. This tool is useful when used in conjunction with `truvari vcf2df` and pandas DataFrames.
 
 For example, if we have a VCF of SVs and a GTF of genes/gene features from Ensmbl. Any SV may intersect multiple features, which doesn't lend itself well to directly annotating the VCF's INFO. After using `bpovl`, we'll use Truvari to convert the SVs to a DataFrame.
 
@@ -314,7 +314,7 @@ truvari anno bpovl -i variants.vcf.gz -a genes.gtf.gz -o anno.jl -p gff
 truvari vcf2df variants.vcf.gz variants.jl
 ```
 
-We can then treat the files similar to a database and do joins to report which variants intersect which annotations.
+We can then treat the files similar to a database and do queries and joins to report which variants intersect which annotations.
 
 ```python
 import joblib
@@ -342,7 +342,7 @@ print(annos.loc[to_check['anno_key']])
 # ... etc
 ```
 
-Similar to tabix, `bpovl` has presets for known file types like bed and gff. But any tab-delimited file with sequence/chromosome, start position, and end position can be parsed. Just set the "Annotation File Arguments" to the 0-based column indexs. For example, a bed file 
+Similar to tabix, `bpovl` has presets for known file types like bed and gff. But any tab-delimited file with sequence/chromosome, start position, and end position can be parsed. Just set the "Annotation File Arguments" to the 0-based column indexes. For example, a bed file 
 has arguments `-s 0 -b 1 -e 2  -c #`.
 
 ```
