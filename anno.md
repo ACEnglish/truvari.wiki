@@ -301,7 +301,8 @@ The output is a light-weight pandas DataFrame saved with joblib. The columns in 
 - intersection : Type of intersection between the SV and the annotation
     - start_bnd - SV's start breakpoints hits the annotation
     - end_bnd - SV's end breakpoint hits the annotation
-    - overlap - SV's start/end boundaries completely overlap the annotation
+    - overlaps - Annotation's start/end boundaries are completely within the SV
+    - contains - Annotation's start/end boundaries span the entire SV
 - anno_key : Annotation file's line index
 
 The idea with this tool is to annotate variants against tab-delimited files, especially when there's a 1-to-N variant to annotations. This tool is useful when used in conjunction with `truvari vcf2df` and pandas DataFrames.
