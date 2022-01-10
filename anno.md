@@ -346,8 +346,8 @@ Similar to tabix, `bpovl` has presets for known file types like bed and gff. But
 has arguments `-s 0 -b 1 -e 2  -c #`.
 
 ```
-usage: bpovl [-h] [-i INPUT] -a ANNO -o OUTPUT [--spanmin SPANMIN] [--spanmax SPANMAX] [-p {bed,gff}] [-c COMMENT] [-s SEQUENCE] [-b BEGIN]
-             [-e END] [-1]
+usage: bpovl [-h] [-i INPUT] -a ANNO -o OUTPUT [--spanmin SPANMIN] [--spanmax SPANMAX]
+             [-p {bed,gff}] [-c COMMENT] [-s SEQUENCE] [-b BEGIN] [-e END] [-1]
 
 Creates intersection of features in an annotation file with SVs' breakpoints and overlap
 
