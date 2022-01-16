@@ -373,3 +373,28 @@ Annotation File Arguments:
   -e END, --end END     Column of end chromosomal position. (2)
   -1, --one-based       The position in the anno file is 1-based rather than 0-based. (False)
 ```
+# truvari anno density
+Partitions a `--genome` into `--windowsize` regions and count how many variants overlap. Annotate
+regions with no variants as 'sparse' and with greater than or equal to (mean + `--threshold` * standard
+deviation) number of variants as 'dense'. Outputs a joblib DataFrame with columns 
+`chrom, start, end, count, anno`.
+
+```
+usage: density [-h] -g GENOME [-i INPUT] -o OUTPUT [-m MASK] [-w WINDOWSIZE] [-t THRESHOLD]
+
+Identify 'dense' and 'sparse' variant windows of the genome
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -g GENOME, --genome GENOME
+                        Genome bed file
+  -i INPUT, --input INPUT
+                        Input VCF (/dev/stdin)
+  -o OUTPUT, --output OUTPUT
+                        Output joblib DataFrame
+  -m MASK, --mask MASK  Mask bed file
+  -w WINDOWSIZE, --windowsize WINDOWSIZE
+                        Window size (10000)
+  -t THRESHOLD, --threshold THRESHOLD
+                        std for identifying 'dense' regions (3)
+```
