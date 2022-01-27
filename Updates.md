@@ -4,6 +4,7 @@
 * New `truvari anno density` for identifying regions with 'sparse' and 'dense' overlapping SVs ([details](https://github.com/spiralgenetics/truvari/wiki/anno#truvari-anno-density))
 * Better `bench` genotype reporting with `summary.txt` having a `gt_matrix` of Base GT x Comp GT for all Base calls' best, TP match.
 * New `truvari anno bpovl` for intersecting against tab-delimited files ([details](https://github.com/spiralgenetics/truvari/wiki/anno#truvari-anno-bpovl))
+* Bugfix - `truvari anno trf` no longer duplicates entries spanning multple parallelization regions
 
 # Truvari 3.1
 *Dec 22, 2021*
