@@ -1,7 +1,9 @@
 # Citing Truvari
-Manuscript in Progress
 
-For now, pointing to the GitHub repository should be sufficient [https://github.com/spiralgenetics/truvari](https://github.com/spiralgenetics/truvari)
+Pre-print on Biorxiv while in submission:
+
+Truvari: Refined Structural Variant Comparison Preserves Allelic Diversity  
+doi: https://doi.org/10.1101/2022.02.21.481353
 
 # Citations
 
