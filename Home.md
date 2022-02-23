@@ -1,5 +1,8 @@
 The wiki holds documentation most relevant for develop. For information on a specific version of Truvari, see [`docs/`](https://github.com/spiralgenetics/truvari/tree/develop/docs)
 
+Truvari: Refined Structural Variant Comparison Preserves Allelic Diversity  
+doi: https://doi.org/10.1101/2022.02.21.481353
+
 # Before you start
 VCFs aren't always created with a strong adherence to the format's specification. 
 
