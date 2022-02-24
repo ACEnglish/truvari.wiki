@@ -24,4 +24,4 @@ tp-base     3.0.0
 tp-call     3.0.0
 tp-call     3.0.1
 ```
-Here, the 0th base/comp call match to one another. Additionally, the 1st comp call `1.0.1` also matches to the 0th base call `tp-base 1.0.0`.
+Here, the 0th base/comp call match to one another. Additionally, the 1st comp call `3.0.1` also matches to the 0th base call `tp-base 3.0.0`.
