@@ -14,7 +14,7 @@ MatchIds with `_` for the baseid or compid are calls that were in a chunk withou
 first comparison call from the fifth chunk, which had no base calls.)
 
 Tieing a false positives/negatives to their closest matching counter part is a little tricker.
-For example, a false negative with MatchId `3.1.0`, we'll need to look in both the `fn.vcf` and `tp-call.vcf` for
+For example, a false negative with MatchId `3.1.0`, we'll need to look in both the `fp.vcf` and `tp-call.vcf` for
 `3.*.0`.
 
 When using `--multimatch` there can be instances such as:
