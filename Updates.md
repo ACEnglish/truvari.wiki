@@ -2,6 +2,7 @@
 *In Progress*
 
 * Removed `truvari.copy_entry` for `pysam.VariantRecord.translate` a 10x faster operation
+* Fater `truvari collapse`  ([@c8b319b](https://github.com/ACEnglish/truvari/commit/c8b319b0e717a9e342f52e4a5e927f154eeb0e4a))
 * When building `MatchResult` between variants with shared start/end positions, we save processing work by skipping haplotype creation and just compare REFs/ALTs directly.
 * Updated documentation to reference the paper https://doi.org/10.1101/2022.02.21.481353
 * New `truvari anno density` for identifying regions with 'sparse' and 'dense' overlapping SVs ([details](https://github.com/spiralgenetics/truvari/wiki/anno#truvari-anno-density))
