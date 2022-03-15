@@ -117,16 +117,16 @@ sequence comparison. The `--reference` does not need to be set when not using se
 Difference between --sizemin and --sizefilt
 ===========================================
 
-`--sizemin` is the minimum size of a base call or comparison call to be considered.  
+`--sizemin` is the minimum size of a base call to be considered.  
 
-`--sizefilt` is the minimum size of a call that will be matched to other calls. It should
+`--sizefilt` is the minimum size of a comparison call that will be matched to base calls. It should
 be less than `sizemin` for edge case variants.
 
-For example: `sizemin` is 50 and `sizefilt` is 30. A 50bp base call is 98% similar to a 49bp call at 
-the same position.
+For example: `sizemin` is 50 and `sizefilt` is 30. A 50bp base call is 98% similar to a 49bp comparison
+call at the same position.
 
-These two calls should be considered matching. If we instead removed calls less than `sizemin`, we'd
-incorrectly classify the 50bp base call as a false negative.
+These two calls should be considered matching. If we instead removed comparison calls less than `sizemin`, 
+we'd incorrectly classify the 50bp base call as a false negative.
 
 This does have the side effect of artificially inflating specificity. If that same 49bp call in the
 above were below the similarity threshold, it would not be classified as a FP due to the `sizemin`
