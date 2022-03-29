@@ -13,6 +13,7 @@
 * Bugfix - `truvari anno trf` no longer duplicates entries spanning multple parallelization regions
 * Bugfix - `collapse` MatchId/CollapseId annotation wasn't working
 * Bugfixes - from [wwliao](https://github.com/wwliao) ([@4dd9968](https://github.com/ACEnglish/truvari/commit/4dd99683912236f433166889bb0b5667e9fa936d) [@ef2cfb3](https://github.com/ACEnglish/truvari/commit/ef2cfb366b60a5af4671d65d3ed987b08da72227))
+* Bugfixes - Issues [#107](https://github.com/ACEnglish/truvari/issues/107), [#108](https://github.com/ACEnglish/truvari/issues/108)
 
 # Truvari 3.1
 *Dec 22, 2021*
