@@ -1,5 +1,5 @@
 # Truvari 3.2
-*In Progress*
+*Apr 1, 2022*
 
 * Removed `truvari.copy_entry` for `pysam.VariantRecord.translate` a 10x faster operation
 * Faster `truvari collapse`  ([@c8b319b](https://github.com/ACEnglish/truvari/commit/c8b319b0e717a9e342f52e4a5e927f154eeb0e4a))
