@@ -1,3 +1,8 @@
+# Truvari 3.3
+*In Progress*
+
+* New utilities `vcf_ranges` and `make_temp_filename`
+
 # Truvari 3.2
 *Apr 1, 2022*
 
