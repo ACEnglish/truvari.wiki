@@ -2,6 +2,7 @@
 *In Progress*
 
 * New utilities `vcf_ranges` and `make_temp_filename`
+* New annotations `dpcnt` and `lcr`
 
 # Truvari 3.2
 *Apr 1, 2022*
