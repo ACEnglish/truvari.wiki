@@ -1,6 +1,6 @@
 
 Truvari annotations:
-        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh, svinfo, bpovl, density
+        gcpct, gtcnt, trf, grm, repmask, remap, hompct, numneigh, svinfo, bpovl, density, dpcnt, lcr
 
 # truvari anno gcpct
 
@@ -397,4 +397,38 @@ optional arguments:
                         Window size (10000)
   -t THRESHOLD, --threshold THRESHOLD
                         std for identifying 'dense' regions (3)
+```
+
+# truvari anno dpcnt
+
+For multi-sample VCFs, it is often useful to have summarized depth (DP) information across samples per-variant. This adds a `INFO/DPCNT` with counts of how many samples have `FORMAT/DP` for each of the user-defined bins. Bins are incremented using `bisect` e.g. `pos = bisect.bisect(bins, dp); bins[pos] += 1;
+
+```
+usage: dpcnt [-h] [-i INPUT] [-b BINS] [-o OUTPUT]
+
+Quick utility to count how many samples have >= Nx coverage per-variant
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate (stdin)
+  -b BINS, --bins BINS  Coverage bins to bisect left the counts (0,5,10,15)
+  -o OUTPUT, --output OUTPUT
+                        Output filename (stdout)
+```
+
+# truvari anno lcr
+
+```
+usage: lcr [-h] [-i INPUT] [-o OUTPUT]
+
+Annotate low complexity region entropy score for variants
+Credit: https://jszym.com/blog/dna_protein_complexity/
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate (stdin)
+  -o OUTPUT, --output OUTPUT
+                        Output filename (stdout)
 ```
