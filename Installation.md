@@ -28,6 +28,16 @@ git pull
 git fetch --all --tags
 ```
 
+Mamba
+=====
+Users can follow instructions here (https://mamba.readthedocs.io/en/latest/installation.html) to install mamba. (A faster alternative conda compatible package manager.)
+
+Creating an environment with Truvari and its dependencies.
+```
+mamba create -c conda-forge -c bioconda -n truvari truvari
+```
+Note: as of May 4, 2022 mamba is up to date with Truvari's v3.2.0 release. Until we implement an auto-deployment to our github actions, mamba official releases may lag behind.
+
 Building from develop
 =====================
 The default branch is `develop`, which holds in-development changes. This is for developers or those wishing to try experimental features and is not recommended for production. Development is versioned higher than the most recent stable release with an added suffix (e.g. Current stable release is `3.0.0`, develop holds `3.1.0-dev`). If you'd like to install develop, repeat the steps above but without `git checkout tags/v3.0.0`. See [wiki](https://github.com/spiralgenetics/truvari/wiki/Development#git-flow) for details on how branching is handled.
