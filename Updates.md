@@ -3,6 +3,9 @@
 
 * New utilities `vcf_ranges` and `make_temp_filename`
 * New annotations `dpcnt` and `lcr`
+* Fixed a bug in `truvari collapse --keep` that prevented the `maxqual` or `common` options from working
+* Increased determinism for `truvari collapse` so that in cases of tied variant position the longer allele is returned. If the alleles also have the same length, they are sorted alphabetically by the REF
+* New `truvari bench --extend` functionality. See [discussion](https://github.com/ACEnglish/truvari/discussions/99) for details
 
 # Truvari 3.2
 *Apr 1, 2022*
