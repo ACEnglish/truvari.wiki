@@ -182,6 +182,12 @@ If an `--includebed` is not provided, the comparison is restricted to only the c
 header. Therefore, any comparison calls on contigs not in the base calls will not be counted toward summary 
 statistics and will not be present in any output vcfs.
 
+Extending an Include Bed
+========================
+
+The option `--extend` extends the regions of interest (set in `--includebed` argument) by the given number of bases on each side, allowing truth set variants to match call set variants that are just outside of the original region. If a call set variant is in the extended regions it can potentially match a truth set variant that is in the original regions turning it to TP, but call set variants in the extended regions that don't have a match are not counted as FP. This strategy is similar to the one implemented for size matching - only the truth set variants longer than sizemin (equal to 50 by default) are considered, but they are allowed to match shorter comparison set variants of size sizefilt (30 by default) or longer.
+
+See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for details.
 
 Comparing Haplotype Sequences of Variants
 =========================================
