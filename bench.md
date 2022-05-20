@@ -133,7 +133,7 @@ above were below the similarity threshold, it would not be classified as a FP du
 threshold. So we're giving the call a better chance to be useful and less chance to be detrimental
 to final statistics.
 
-Definition of annotations added to TP vcfs
+Definition of annotations added to vcfs
 ==========================================
 <table>
 <tr><th>Anno                   </th><th>Definition</th></tr>
