@@ -141,7 +141,7 @@ Definition of annotations added to vcfs
 <tr><td>PctSeqSimilarity       </td><td>Pct sequence similarity between this variant and its closest match</td></tr>
 <tr><td>PctSizeSimilarity      </td><td>Pct size similarity between this variant and its closest match</td></tr>
 <tr><td>PctRecOverlap          </td><td>Percent reciprocal overlap percent of the two calls</td></tr>
-<tr><td>StartDistance          </td><td>Distance of the base call's end from comparison call's start</td></tr>
+<tr><td>StartDistance          </td><td>Distance of the base call's start from comparison call's start</td></tr>
 <tr><td>EndDistance            </td><td>Distance of the base call's end from comparison call's end</td></tr>
 <tr><td>SizeDiff               </td><td>Difference in size of base and comp calls</td></tr>
 <tr><td>GTMatch                </td><td>Base/comp calls' Genotypes match</td></tr>
