@@ -1,3 +1,12 @@
+# Truvari 3.4
+*In Progress*
+
+* Improved performance of `consistency` (see #127)
+* Allow GT to be missing, which is allowed by VCF format specification
+* TRF now uses `truvari.entry_variant_type` instead of trying to use `pysam.VariantRecord.info["SVLEN"]`
+directly which allows greater flexibility.
+* vcf2df now parses fields with `Number=\d` (e.g. 2+), which is a valid description
+
 # Truvari 3.3
 *May 25, 2022*
 
