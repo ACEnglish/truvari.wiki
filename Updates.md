@@ -6,6 +6,7 @@
 * TRF now uses `truvari.entry_variant_type` instead of trying to use `pysam.VariantRecord.info["SVLEN"]`
 directly which allows greater flexibility.
 * vcf2df now parses fields with `Number=\d` (e.g. 2+), which is a valid description
+* `truvari.seqsim` is now case insensitive (see #128)
 
 # Truvari 3.3
 *May 25, 2022*
