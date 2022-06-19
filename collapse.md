@@ -66,8 +66,7 @@ will become:
 
 --chain mode
 ============
-When using `--chain` mode, instead of collapsing all variants which the first variant, 
-we'll collapse all variants in a matching set together.
+Normally, every variant in a set of variants that are collapsed together matches every other variant in the set. However, when using `--chain` mode, we allow 'transitive matching'. This means that all variants match to only at least one other variant in the set. In situations where a 'middle' variant has two matches that don't match each other, without `--chain` the locus will produce two variants whereas using `--chain` will produce one.
 For example, if we have
 
     chr1 5 ..
