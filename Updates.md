@@ -8,6 +8,9 @@
 directly which allows greater flexibility.
 * vcf2df now parses fields with `Number=\d` (e.g. 2+), which is a valid description
 * `truvari.seqsim` is now case insensitive (see #128)
+* Collapse option to skip consolidation of genotype information so kept alleles are unaltered
+* `truvari anno dpcnt --present` will only count the depths of non ./. variants
+* New collapse annotation `NumConsolidate` records how many FORMATs were consolidated
 
 # Truvari 3.3
 *May 25, 2022*
