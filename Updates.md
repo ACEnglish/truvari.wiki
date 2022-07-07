@@ -1,7 +1,7 @@
 # Truvari 3.4
 *In Progress*
 
-* Improved performance of `consistency` (see #127)
+* Improved performance of `consistency` (see [#127](https://github.com/ACEnglish/truvari/pull/127))
 * Added optional json output of `consistency` report
 * Allow GT to be missing, which is allowed by VCF format specification
 * TRF now uses `truvari.entry_variant_type` instead of trying to use `pysam.VariantRecord.info["SVLEN"]`
@@ -11,6 +11,7 @@ directly which allows greater flexibility.
 * Collapse option to skip consolidation of genotype information so kept alleles are unaltered
 * `truvari anno dpcnt --present` will only count the depths of non ./. variants
 * New collapse annotation `NumConsolidate` records how many FORMATs were consolidated
+* Official [conda](https://anaconda.org/bioconda/truvari) support
 
 # Truvari 3.3
 *May 25, 2022*
