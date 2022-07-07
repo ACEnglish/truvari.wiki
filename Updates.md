@@ -1,5 +1,5 @@
 # Truvari 3.4
-*In Progress*
+*July 7, 2022*
 
 * Improved performance of `consistency` (see [#127](https://github.com/ACEnglish/truvari/pull/127))
 * Added optional json output of `consistency` report
