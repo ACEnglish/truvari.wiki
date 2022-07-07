@@ -28,15 +28,19 @@ git pull
 git fetch --all --tags
 ```
 
-Mamba
-=====
-Users can follow instructions here (https://mamba.readthedocs.io/en/latest/installation.html) to install mamba. (A faster alternative conda compatible package manager.)
+Conda / Mamba
+=============
+Truvari releases are automatically deployed to bioconda. See the [conda page](https://anaconda.org/bioconda/truvari) for details
+```
+conda install -c bioconda truvari
+```
+
+Alternatively, users can follow instructions here (https://mamba.readthedocs.io/en/latest/installation.html) to install mamba. (A faster alternative conda compatible package manager.)
 
 Creating an environment with Truvari and its dependencies.
 ```
 mamba create -c conda-forge -c bioconda -n truvari truvari
 ```
-Note: as of May 4, 2022 mamba is up to date with Truvari's v3.2.0 release. Until we implement an auto-deployment to our github actions, mamba official releases may lag behind.
 
 Building from develop
 =====================
