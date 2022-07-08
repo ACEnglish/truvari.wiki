@@ -237,3 +237,8 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 ** return the second use of each call with state=False and set Multi=True
 ```
 ![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/TruvariBenchMethod.png)
+
+--dup-to-ins
+============
+
+Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctsim 0`
