@@ -1,3 +1,8 @@
+# Truvari 3.5
+*in progress*
+
+* New `bench --dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps some programs compare
+
 # Truvari 3.4
 *July 7, 2022*
 
