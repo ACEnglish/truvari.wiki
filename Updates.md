@@ -2,6 +2,8 @@
 *in progress*
 
 * New `bench --dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps some programs compare
+* `anno trf` annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
+* `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
 
 # Truvari 3.4
 *July 7, 2022*
