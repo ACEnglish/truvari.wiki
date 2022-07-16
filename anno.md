@@ -432,3 +432,25 @@ optional arguments:
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
 ```
+
+# truvari anno grpaf
+
+Add INFO tags of allele frequency annotations for groups of samples. For every group in `--labels` tab-delimited file, calculate the AF,MAF,ExcHet,HWE,MAC,AC for the samples in the group. Adds INFO tags with suffix of the group identifier (e.g. `AF_EAS`). `--strict` will hard fail if there are samples in the `--labels` not present in the vcf header.
+
+```
+usage: grpaf [-h] -i INPUT [-o OUTPUT] -l LABELS [-t TAGS] [--strict] [--debug]
+
+Add allele frequency annotations for subsets of samples
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate
+  -o OUTPUT, --output OUTPUT
+                        Output filename (stdout)
+  -l LABELS, --labels LABELS
+                        Tab-delimited file of sample and group
+  -t TAGS, --tags TAGS  Comma-separated list of tags to add from AF,MAF,ExcHet,HWE,MAC,AC (all)
+  --strict              Exit if sample listed in labels is not present in VCF (False)
+  --debug               Verbose logging
+```
