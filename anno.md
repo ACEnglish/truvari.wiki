@@ -1,19 +1,19 @@
 
 Truvari annotations:
-* [gcpct](anno/truvari-anno-gcpct)
-* [gtcnt](anno/truvari-anno-gtcnt)
-* [trf](anno/truvari-anno-trf)
-* [grm](anno/truvari-anno-grm)
-* [repmask](anno/truvari-anno-repmask)
-* [remap](anno/truvari-anno-remap)
-* [hompct](anno/truvari-anno-hompct)
-* [numneigh](anno/truvari-anno-numneigh)
-* [svinfo](anno/truvari-anno-svinfo)
-* [bpovl](anno/truvari-anno-bpovl)
-* [density](anno/truvari-anno-density)
-* [dpcnt](anno/truvari-anno-dpcnt)
-* [lcr](anno/truvari-anno-lcr)
-* [grpaf](anno/truvari-anno-grpaf)
+* [gcpct](anno#truvari-anno-gcpct)
+* [gtcnt](anno#truvari-anno-gtcnt)
+* [trf](anno#truvari-anno-trf)
+* [grm](anno#truvari-anno-grm)
+* [repmask](anno#truvari-anno-repmask)
+* [remap](anno#truvari-anno-remap)
+* [hompct](anno#truvari-anno-hompct)
+* [numneigh](anno#truvari-anno-numneigh)
+* [svinfo](anno#truvari-anno-svinfo)
+* [bpovl](anno#truvari-anno-bpovl)
+* [density](anno#truvari-anno-density)
+* [dpcnt](anno#truvari-anno-dpcnt)
+* [lcr](anno#truvari-anno-lcr)
+* [grpaf](anno#truvari-anno-grpaf)
 
 # truvari anno gcpct
 
