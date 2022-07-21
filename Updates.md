@@ -7,6 +7,8 @@
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
 * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
 * Float metrics written to the VCF (e.g. PctSizeSimilarity) are now rounded to precision of 4
+* New key utility for `truvari.build_anno_trees`
+* `divide` output shards are now more easily sorted (i.e. `ls divide_result/*.vcf.gz` will return the shards in the order they were made)
 
 # Truvari 3.4
 *July 7, 2022*
