@@ -30,6 +30,8 @@ git fetch --all --tags
 
 Conda / Mamba
 =============
+NOTE!! There is a very old version of Truvari on bioconda that - for unknown reasons - supersedes the newer, supported versions. Users may need to specify to conda which release to build. See [this ticket](https://github.com/ACEnglish/truvari/issues/130#issuecomment-1196607866) for details.
+
 Truvari releases are automatically deployed to bioconda. See the [conda page](https://anaconda.org/bioconda/truvari) for details
 ```
 conda install -c bioconda truvari
