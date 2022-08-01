@@ -16,6 +16,15 @@ Generate the Truvari report for Asvs and Bsvs
 truvari bench -b Gsvs.vcf.gz -c Asvs.vcf.gz -o cmp_A/ ...
 truvari bench -b Gsvs.vcf.gz -c Bsvs.vcf.gz -o cmp_B/ ...
 ```
+Consistency
+===========
+The simplest way to compare the programs is to get the intersection of TPbase calls from the two reports.
+```bash
+truvari consistency cmp_A/tp-base.vcf cmp_B/tp-base.vcf
+```
+See [consistency wiki](../consistency) for details on the report created.
+
+Below are older notes to manually create a similar report to what one can make using `truvari consistency`
 
 Combine the TPs within each report
 ==================================
