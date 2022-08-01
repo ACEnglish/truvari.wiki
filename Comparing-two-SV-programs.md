@@ -55,18 +55,13 @@ To look at the base-calls that Bsvs found, but Asvs didn't, run `cut -f1-12 miss
 
 To look at the Asvs that Bsvs didn't find, run `cut -f13- missed_by_B.txt`.
 
-Calculate the overlap
-=====================
-
-One may wish for summary numbers of how many calls are shared/unique between the two programs.
-Truvari has a program to help. See [[Consistency-report|consistency]] for details.
-
 Shared FPs between the programs
 ===============================
 
 All of the work above has been about how to analyze the TruePositives. If you'd like to see which calls are shared between Asvs and Bsvs that aren't in Gsvs, simply run Truvari again.
 
 ```bash
+bgzip cmp_A/fp.vcf && tabix -p vcf cmp_A/fp.vcf.gz
 bgzip cmp_B/fp.vcf && tabix -p vcf cmp_B/fp.vcf.gz
-truvari bench -b cmp_A/fp.vcf -c cmp_B/fp.vcf.gz -o shared_fps ...
+truvari bench -b cmp_A/fp.vcf.gz -c cmp_B/fp.vcf.gz -o shared_fps ...
 ```
