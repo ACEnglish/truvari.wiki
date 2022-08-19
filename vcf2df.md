@@ -51,7 +51,7 @@ joblib.dump(df, "results.jl")
 ```
 
 ```
-usage: vcf2df [-h] [-b] [-i] [-f] [-s SAMPLE] [-m] [-S] [--debug] VCF JL
+usage: vcf2df [-h] [-b] [-i] [-f] [-s SAMPLE] [-m] [-S] [-c {0,1,2,3,4,5,6,7,8}] [--debug] VCF JL
 
 Takes a vcf and creates a data frame. Can parse a bench output directory
 
@@ -69,5 +69,7 @@ optional arguments:
   -m, --multisample     Parse multiple samples. Splits -s by comma. Sample column names will be flattened
   -S, --skip-compression
                         Skip the attempt to optimize the dataframe's size
+  -c LVL, --compress LVL
+                        Compression level for joblib 0-9 (3)
   --debug               Verbose logging
 ```
