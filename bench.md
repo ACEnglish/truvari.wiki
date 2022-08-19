@@ -55,7 +55,8 @@ If you're still having trouble picking thresholds, it may be beneficial to do a 
 Here is a rundown of each matching parameter.
 <table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
 <tr><td>refdist</td>         <td>500</td>    <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
-<tr><td>pctsim</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Haplotype Sequences of Variants" below.</td></tr>
+<tr><td>pctsim</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Sequences of Variants" below.</td></tr>
+<tr><td>unroll</td>          <td>False</td>  <td>Use the unroll technique for sequence comparison. See "Comparing Sequences of Variants" below.</td></tr>
 <tr><td>pctsize</td>         <td>0.7</td>    <td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
 <tr><td>pctovl</td>          <td>0.0</td>    <td>Ratio of two calls' (overlapping bases)/(longest span)</td></tr>
 <tr><td>typeignore</td>      <td>False</td>  <td>Types don't need to match to compare calls.</td></tr>
@@ -189,14 +190,16 @@ The option `--extend` extends the regions of interest (set in `--includebed` arg
 
 See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for details.
 
-Comparing Haplotype Sequences of Variants
+Comparing Sequences of Variants
 =========================================
 
 While many SV overlapping approaches match changes within regions with metrics such as reciprocal overlap and
 start/end distances, few account for the possibility to represent the same sequence change in multiple ways.
 
-For example, consider a tandem repeat expansion of the reference sequence 'AB'. Here, we'll represent the 'insertion'
-sequence as lower-case 'ab', though it should be considered equivalent to 'AB'. Three equally valid descriptions of this 
+Truvari has implemented two approaches to compare variant sequences. The original method is to use the reference context of a pair of variants . The new method is called 'unroll'.
+
+## Reference context
+For the reference context method, consider a hypothetical tandem repeat expansion of the reference sequence 'AB'. Here, we'll represent the 'insertion' sequence as lower-case 'ab', though it should be considered equivalent to 'AB'. Three equally valid descriptions of this 
 variant would be:
 
 ```text
@@ -218,6 +221,20 @@ Where `a1_seq1` is the longer of the REF or ALT allele.
 
 Future versions of Truvari may take this concept further to reconstruct haplotypes based on phasing information
 between variants in order to allow for more flexibility in complex multi-allelic representations.
+
+
+## Unroll
+The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
+
+The main idea is that in order to move variants upstream/downstream, the reference sequence will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and place append it to the end. So in our 'ab' example above, we only need to unroll the insertion at a position by the distance getween it to another variant e.g. the INS `ab` at pos 2 becomes identical to the INS `ba` and pos 1 by rolling `2-1 = 1` bases from the start to the end.
+
+This unroll method has a number of benefits and a couple of considerations.
+* Unroll does not need a `--reference` for comparison, which saves I/O time.
+* In the limited testing performed so far, unroll increase the number of matching SVs
+* Unroll seems to decrease the number of 'suspect' matches in smaller size regimes
+* The pattern between PctSizeSimilarity and PctSeqSimilarity is 'simpler'
+* When the PctSeqSimilarity of variant pairs is different when using the reference context vs the unroll method, the PctSeqSimilarity is lower. This is mainly due to reference context 'inflating' the similarity (i.e. adding identical sequence to both variants in the pair naturally increases their identity). 
+
 
 Methodology
 ===========
