@@ -2,8 +2,10 @@
 *in progress*
 
 * New `bench --dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps some programs compare
-* `anno trf` annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
-* `anno trf` allows 'denovo' annotation by applying any TRF annotations found, not just those with corresponding simple-repeats annotations
+* New `bench --unroll` sequence comparison technique (TODO write docs)
+* Major `anno trf` refactor (TODO write docs) including:
+  * `anno trf` annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
+  * `anno trf` allows 'denovo' annotation by applying any TRF annotations found, not just those with corresponding simple-repeats annotations
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
 * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
 * Float metrics written to the VCF (e.g. PctSizeSimilarity) are now rounded to precision of 4
