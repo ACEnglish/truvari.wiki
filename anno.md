@@ -68,37 +68,37 @@ INFO fields added
 * TRFrepeat - TRF Repeat found on entry
 
 ```
-usage: trf [-h] [-i INPUT] [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS]
-           [-s SIMPLE_REPEATS] [-f REFERENCE] [-m MIN_LENGTH] [-M MAX_LENGTH]
-           [-t THREADS] [-C CHUNK_SIZE] [--debug]
+usage: trf [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS] -r REPEATS -f REFERENCE [-s MOTIF_SIMILARITY]
+           [-m MIN_LENGTH] [-R] [--no-estimate] [-C CHUNK_SIZE] [-t THREADS] [--debug]
 
-Intersect vcf with reference simple repeats and report
-how the an alternate allele affects the copies using TRF
+Intersect vcf with reference tandem repeats and annotate
+variants with the best fitting repeat motif and its copy number
+relative to the reference
 
 optional arguments:
   -h, --help            show this help message and exit
   -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
+                        VCF to annotate
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
   -e EXECUTABLE, --executable EXECUTABLE
                         Path to tandem repeat finder (trf409.linux64)
   -T TRF_PARAMS, --trf-params TRF_PARAMS
-                        Default parameters to send to trf (3 7 7 80 5 40 500
-                        -h -ngs)
-  -s SIMPLE_REPEATS, --simple-repeats SIMPLE_REPEATS
-                        Simple repeats bed
+                        Default parameters to send to trf (3 7 7 80 5 40 500 -h -ngs)
+  -r REPEATS, --repeats REPEATS
+                        Reference repeat annotations
   -f REFERENCE, --reference REFERENCE
                         Reference fasta file
+  -s MOTIF_SIMILARITY, --motif-similarity MOTIF_SIMILARITY
+                        Motif similarity threshold (0.9)
   -m MIN_LENGTH, --min-length MIN_LENGTH
                         Minimum size of entry to annotate (50)
-  -M MAX_LENGTH, --max-length MAX_LENGTH
-                        Maximum size of sequence to run through trf (10000)
-  -t THREADS, --threads THREADS
-                        Number of threads to use (48)
+  -R, --regions-only    Only write variants within --repeats regions (False)
+  --no-estimate         Skip INS estimation procedure and run everything through TRF. (False)
   -C CHUNK_SIZE, --chunk-size CHUNK_SIZE
-                        Size (in mbs) of reference chunks for parallelization
-                        (1)
+                        Size (in mbs) of reference chunks for parallelization (5)
+  -t THREADS, --threads THREADS
+                        Number of threads to use (4)
   --debug               Verbose logging
 ```
 
