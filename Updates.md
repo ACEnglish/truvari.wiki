@@ -11,7 +11,7 @@
 * Float metrics written to the VCF (e.g. PctSizeSimilarity) are now rounded to precision of 4
 * New key utility for `truvari.build_anno_trees`
 * `divide` output shards are now more easily sorted (i.e. `ls divide_result/*.vcf.gz` will return the shards in the order they were made)
-
+* Monomorphic reference ALT alleles no longer throw an error in `bench` (see [#131](https://github.com/ACEnglish/truvari/issues/131))
 # Truvari 3.4
 *July 7, 2022*
 
