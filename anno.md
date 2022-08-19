@@ -189,21 +189,20 @@ Taking the Allele’s sequence, remap it to the reference and annotate based on 
 ![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/remap_example.png)
 
 ```
-usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH]
-             [-t THRESHOLD] [-d DIST] [--debug]
+usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH] [-t THRESHOLD] [-d DIST] [-H HITS] [--debug]
 
 Remap VCF'S alleles sequence to the reference to annotate REMAP
 
-novel - Allele has no hits in reference
-tandem - Allele's closest hit is within len(allele) bp of the SV's position
-interspersed - Allele's closest hit is not tandem
-partial - Allele only has partial hit(s) less than --threshold
+- novel : Allele has no hits in reference
+- tandem : Allele's closest hit is within len(allele) bp of the SV's position
+- interspersed : Allele's closest hit is not tandem
+- partial : Allele only has partial hit(s) less than --threshold
 
 Which alleles and alignments to consider can be altered with:
---minlength - minimum SV length to considred (50)
---dist - For deletion SVs, do not consider alignments that hit within Nbp of the SV's position
-        (a.k.a. alignments back to the source sequence) (10)
---threshold - Minimum percent of allele's sequence used by alignment to be considered (.8)
+- --minlength : minimum SV length to considred (50)
+- --dist : For deletion SVs, do not consider alignments that hit within Nbp of the SV's position
+(a.k.a. alignments back to the source sequence) (10)
+- --threshold : Minimum percent of allele's sequence used by alignment to be considered (.8)
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -216,17 +215,15 @@ optional arguments:
   -m MINLENGTH, --minlength MINLENGTH
                         Smallest length of allele to remap (50)
   -t THRESHOLD, --threshold THRESHOLD
-                        Threshold for pct of allele covered to consider hit
-                        (0.8)
-  -d DIST, --dist DIST  Minimum distance an alignment must be from a DEL's
-                        position to be considered (10))
+                        Threshold for pct of allele covered to consider hit (0.8)
+  -d DIST, --dist DIST  Minimum distance an alignment must be from a DEL's position to be considered (10))
+  -H HITS, --hits HITS  Report top hits as chr:start-end.pct (max 0)
   --debug               Verbose logging
 ```
 # truvari anno hompct
 
 ```
-usage: hompct [-h] -i INPUT [-o OUTPUT] [-b BUFFER] [-m MINANNO] [-M MAXGT]
-              [--debug]
+usage: hompct [-h] -i INPUT [-o OUTPUT] [-b BUFFER] [-m MINANNO] [-M MAXGT] [-c MINCOUNT] [--debug]
 
 Calcluate the the Hom / (Het + Hom) of variants in the region of SVs
 Requires the VCF to contain SVs beside SNPs/Indels
@@ -240,26 +237,28 @@ optional arguments:
   -b BUFFER, --buffer BUFFER
                         Number of base-pairs up/dn-stream to query (5000)
   -m MINANNO, --minanno MINANNO
-                        Minimum size of event to annotate
+                        Minimum size of event to annotate (50)
   -M MAXGT, --maxgt MAXGT
                         Largest event size to count for genotyping (1)
+  -c MINCOUNT, --mincount MINCOUNT
+                        Minimum number of genotyping events to report HOMPCT (0)
   --debug               Verbose logging
 ```
 
 # truvari anno numneigh
 
 ```
-usage: numneigh [-h] [-i INPUT] [-o OUTPUT] [-r REFDIST] [-s SIZEMIN]
-                [--passonly] [--debug]
+usage: numneigh [-h] [-i INPUT] [-o OUTPUT] [-r REFDIST] [-s SIZEMIN] [--passonly] [--debug]
 
 For every call within size boundaries,
 Add NumNeighbors info field of how many calls are within the distance
 Add NeighId clustering field in the same chained neighborhood
 For example,
--- is a call, refdist is 2
-     - - -   -    - -
-nn:  1 2 1   0    1 1
-id:  0 0 0   1    2 2
+::
+    -- is a call, refdist is 2
+         - - -   -    - -
+    nn:  1 2 1   0    1 1
+    id:  0 0 0   1    2 2
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -269,6 +268,10 @@ optional arguments:
                         Output vcf (stdout)
   -r REFDIST, --refdist REFDIST
                         Max reference location distance (1000)
+  -s SIZEMIN, --sizemin SIZEMIN
+                        Minimum variant size to consider for annotation (50)
+  --passonly            Only count calls with FILTER == PASS
+  --debug               Verbose logging
 ```
 
 # truvari anno svinfo
@@ -417,7 +420,7 @@ optional arguments:
 For multi-sample VCFs, it is often useful to have summarized depth (DP) information across samples per-variant. This adds a `INFO/DPCNT` with counts of how many samples have `FORMAT/DP` for each of the user-defined bins. Bins are incremented using `bisect` e.g. `pos = bisect.bisect(bins, dp); bins[pos] += 1;
 
 ```
-usage: dpcnt [-h] [-i INPUT] [-b BINS] [-o OUTPUT]
+usage: dpcnt [-h] [-i INPUT] [-b BINS] [--no-ad] [-p] [-o OUTPUT]
 
 Quick utility to count how many samples have >= Nx coverage per-variant
 
@@ -426,6 +429,8 @@ optional arguments:
   -i INPUT, --input INPUT
                         VCF to annotate (stdin)
   -b BINS, --bins BINS  Coverage bins to bisect left the counts (0,5,10,15)
+  --no-ad               Skip adding ADCNT bins
+  -p, --present         Only count sites with present (non ./.) genotypes
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
 ```
