@@ -1,19 +1,19 @@
 
 Truvari annotations:
-* [gcpct](anno#truvari-anno-gcpct)
-* [gtcnt](anno#truvari-anno-gtcnt)
-* [trf](anno#truvari-anno-trf)
-* [grm](anno#truvari-anno-grm)
-* [repmask](anno#truvari-anno-repmask)
-* [remap](anno#truvari-anno-remap)
-* [hompct](anno#truvari-anno-hompct)
-* [numneigh](anno#truvari-anno-numneigh)
-* [svinfo](anno#truvari-anno-svinfo)
-* [bpovl](anno#truvari-anno-bpovl)
-* [density](anno#truvari-anno-density)
-* [dpcnt](anno#truvari-anno-dpcnt)
-* [lcr](anno#truvari-anno-lcr)
-* [grpaf](anno#truvari-anno-grpaf)
+* [gcpct](anno#truvari-anno-gcpct) - GC Percent
+* [gtcnt](anno#truvari-anno-gtcnt) - Genotype Counts
+* [trf](anno#truvari-anno-trf) - Tandem Repeats
+* [grm](anno#truvari-anno-grm) - Mappability
+* [repmask](anno#truvari-anno-repmask) - Repeats
+* [remap](anno#truvari-anno-remap) - Allele Remapping
+* [hompct](anno#truvari-anno-hompct) - Homozygous Percent
+* [numneigh](anno#truvari-anno-numneigh) - Number of Neighbors
+* [svinfo](anno#truvari-anno-svinfo) - SVINFO Fields
+* [bpovl](anno#truvari-anno-bpovl) - Annotation Intersection
+* [density](anno#truvari-anno-density) - Call Density
+* [dpcnt](anno#truvari-anno-dpcnt) - Depth (DP) and Alt-Depth (AD) Counts
+* [lcr](anno#truvari-anno-lcr) - Low-complexity Regions
+* [grpaf](anno#truvari-anno-grpaf) - Sample Group Allele-Frequency Annotations
 
 # truvari anno gcpct
 
