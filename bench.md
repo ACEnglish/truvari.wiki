@@ -226,13 +226,13 @@ between variants in order to allow for more flexibility in complex multi-allelic
 ## Unroll
 The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
 
-The main idea is that in order to move variants upstream/downstream, the reference sequence will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and place append it to the end. So in our 'ab' example above, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at pos 2 becomes identical to the INS `ba` and pos 1 by rolling `2-1 = 1` bases from the start to the end.
+The main idea is that in order to move variants upstream/downstream, the reference sequence flanking the variant will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and append it to the end. So in our 'ab' example above, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at POS 2 becomes identical to the INS `ba` at POS 1 by rolling `2-1 = 1` bases from the start to the end.
 
 This unroll method has a number of benefits and a couple of considerations.
 * Unroll does not need a `--reference` for comparison, which saves I/O time.
 * In the limited testing performed so far, unroll increase the number of matching SVs
 * Unroll seems to decrease the number of 'suspect' matches in smaller size regimes
-* The pattern between PctSizeSimilarity and PctSeqSimilarity is 'simpler'
+* The pattern between PctSizeSimilarity and PctSeqSimilarity is simpler
 * The PctSeqSimilarity of variant pairs reported by the reference context method is higher than the unroll method. This is mainly due to reference context 'inflating' the similarity (i.e. adding identical sequence to both variants in the pair naturally increases their identity).  However, a majority of pairs seem to have identical similarity reported by either method. 
 
 
