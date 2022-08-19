@@ -5,7 +5,7 @@ Running
 =======
 
 ```
-usage: consistency [-h] VCFs [VCFs ...]
+usage: consistency [-h] [-j] VCFs [VCFs ...]
 
 Over multiple vcfs, calculate their intersection/consistency.
 
@@ -17,6 +17,7 @@ positional arguments:
 
 optional arguments:
   -h, --help  show this help message and exit
+  -j, --json  Output report in json format
 ```
 Example
 =======
