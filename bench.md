@@ -193,7 +193,7 @@ See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for de
 Comparing Sequences of Variants
 =========================================
 
-While many SV overlapping approaches match changes within regions with metrics such as reciprocal overlap and
+While many SV overlapping approaches match variants with metrics such as reciprocal overlap and
 start/end distances, few account for the possibility to represent the same sequence change in multiple ways.
 
 Truvari has implemented two approaches to compare variant sequences. The original method is to use the reference context of a pair of variants . The new method is called 'unroll'.
