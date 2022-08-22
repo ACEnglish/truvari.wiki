@@ -1,17 +1,20 @@
 # Truvari 3.5
 *in progress*
 
-* New `bench --dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps some programs compare
-* New `--unroll` sequence comparison method for `bench` and `collapse` (See [details](wiki/bench#unroll))
+* New `bench --dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps compare some programs/benchmarks
+* New `--unroll` sequence comparison method for `bench` and `collapse` ([details](wiki/bench#unroll))
 * Major `anno trf` refactor (TODO write docs) including:
   * `anno trf` annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
-  * `anno trf` allows 'denovo' annotation by applying any TRF annotations found, not just those with corresponding simple-repeats annotations
+  * `anno trf` allows 'denovo' annotation by applying any TRF annotations found, not just those with corresponding annotations
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
 * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
-* Float metrics written to the VCF (e.g. PctSizeSimilarity) are now rounded to precision of 4
+* Float metrics written to the VCF (e.g. PctSizeSimilarity) are rounded to precision of 4
 * New key utility for `truvari.build_anno_trees`
 * `divide` output shards are now more easily sorted (i.e. `ls divide_result/*.vcf.gz` will return the shards in the order they were made)
-* Monomorphic reference ALT alleles no longer throw an error in `bench` (see [#131](https://github.com/ACEnglish/truvari/issues/131))
+* Monomorphic reference ALT alleles no longer throw an error in `bench` ([#131](https://github.com/ACEnglish/truvari/issues/131))
+* `SVLEN Number=A` fix ([#132](../issues/132))
+* Nice colors in some `--help` with [rich](https://github.com/Textualize/rich/)
+
 # Truvari 3.4
 *July 7, 2022*
 
@@ -21,7 +24,7 @@
 * TRF now uses `truvari.entry_variant_type` instead of trying to use `pysam.VariantRecord.info["SVLEN"]`
 directly which allows greater flexibility.
 * vcf2df now parses fields with `Number=\d` (e.g. 2+), which is a valid description
-* `truvari.seqsim` is now case insensitive (see [#128](https://github.com/ACEnglish/truvari/issues/128))
+* `truvari.seqsim` is now case insensitive (see [#128](../issues/128))
 * Collapse option to skip consolidation of genotype information so kept alleles are unaltered
 * `truvari anno dpcnt --present` will only count the depths of non ./. variants
 * New collapse annotation `NumConsolidate` records how many FORMATs were consolidated
