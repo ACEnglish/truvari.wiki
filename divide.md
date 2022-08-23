@@ -37,3 +37,22 @@ done
 ```
 
 Obviously the logs and `while` loop are tricks for running on a single machine. If you have access to a cluster, I'm sure you can imagine how to create/submit the commands.
+
+```
+usage: divide [-h] [-b BUFFER] [-m MIN] [--no-compress] [-T THREADS] VCF DIR
+
+Divide a VCF into independent parts
+
+positional arguments:
+  VCF                   VCF to split
+  DIR                   Output directory to save parts
+
+options:
+  -h, --help            show this help message and exit
+  -b BUFFER, --buffer BUFFER
+                        Buffer to make mini-clusters (1000)
+  -m MIN, --min MIN     Minimum number of entries per-vcf (100)
+  --no-compress         Don't attempt to compress/index sub-VCFs
+  -T THREADS, --threads THREADS
+                        Number of threads for compressing/indexing sub-VCFs (1)
+```
