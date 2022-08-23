@@ -1,20 +1,25 @@
 # Truvari 3.5
 *in progress*
 
-* New `bench --dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps compare some programs/benchmarks
-* New `--unroll` sequence comparison method for `bench` and `collapse` ([details](wiki/bench#unroll))
+* `bench`
+  * `--dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps compare some programs/benchmarks
+  * New `--unroll` sequence comparison method for `bench` and `collapse` ([details](wiki/bench#unroll))
 * Major `anno trf` refactor (TODO write docs) including:
-  * `anno trf` annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
-  * `anno trf` allows 'denovo' annotation by applying any TRF annotations found, not just those with corresponding annotations
+  * annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
+  * allow 'denovo' annotation by applying any TRF annotations found, not just those with corresponding annotations
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
-* `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
-* Float metrics written to the VCF (e.g. PctSizeSimilarity) are rounded to precision of 4
-* New key utility for `truvari.build_anno_trees`
-* `divide` output shards are now more easily sorted (i.e. `ls divide_result/*.vcf.gz` will return the shards in the order they were made)
-* `divide` now performs compression/indexing of sub-VCFs in separate threads, reducing runtime
-* Monomorphic reference ALT alleles no longer throw an error in `bench` ([#131](https://github.com/ACEnglish/truvari/issues/131))
-* `SVLEN Number=A` fix ([#132](../issues/132))
-* Nice colors in some `--help` with [rich](https://github.com/Textualize/rich/)
+* backend
+  * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
+  * New key utility for `truvari.build_anno_trees`
+* general
+  * Float metrics written to the VCF (e.g. PctSizeSimilarity) are rounded to precision of 4
+  * Nice colors in some `--help` with [rich](https://github.com/Textualize/rich/)
+* `divide` 
+  * output shards are now more easily sorted (i.e. `ls divide_result/*.vcf.gz` will return the shards in the order they were made)
+  * compression/indexing of sub-VCFs in separate threads, reducing runtime
+* user issues
+  * Monomorphic reference ALT alleles no longer throw an error in `bench` ([#131](https://github.com/ACEnglish/truvari/issues/131))
+  * `SVLEN Number=A` fix ([#132](../issues/132))
 
 # Truvari 3.4
 *July 7, 2022*
