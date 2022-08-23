@@ -10,7 +10,7 @@ For example, let's say we want to run `truvari collapse` on a very large VCF wit
 truvari divide big_input.vcf.gz sub_vcfs_directory/
 ```
 
-Inside of `sub_vcfs_directory/` we'll have multiple VCFs, which we can process with a simple script
+Inside of `sub_vcfs_directory/` we'll have multiple VCFs, which we can process with a simple bash script
 
 ```bash
 NJOBS=$(nproc) # use all processors by default
