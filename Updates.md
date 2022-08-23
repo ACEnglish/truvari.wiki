@@ -11,6 +11,7 @@
 * Float metrics written to the VCF (e.g. PctSizeSimilarity) are rounded to precision of 4
 * New key utility for `truvari.build_anno_trees`
 * `divide` output shards are now more easily sorted (i.e. `ls divide_result/*.vcf.gz` will return the shards in the order they were made)
+* `divide` now performs compression/indexing of sub-VCFs in separate threads, reducing runtime
 * Monomorphic reference ALT alleles no longer throw an error in `bench` ([#131](https://github.com/ACEnglish/truvari/issues/131))
 * `SVLEN Number=A` fix ([#132](../issues/132))
 * Nice colors in some `--help` with [rich](https://github.com/Textualize/rich/)
