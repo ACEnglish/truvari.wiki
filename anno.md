@@ -54,53 +54,7 @@ optional arguments:
 # truvari anno trf
 Adds a tandem-repeat annotation to each entry in your VCF.
 
-This requires the [trf executable](http://tandem.bu.edu/trf/trf.download.html), which can either be in your environment `$PATH` or can be directly pointed to through the command line parameters. This also uses SimpleRepeat tracks over the reference genome (e.g. [`resources/`](https://github.com/spiralgenetics/truvari/tree/develop/resources)).
-
-First, every SV is parsed and intersected with the SimpleRepeat track. If the SV hits a SimpleRepeat region, the SV will be annotated. Furthermore, we build the haplotype sequence of the alternate allele and the SimpleRepeat region and feed that sequence into tandem repeat finder. We then intersect the repeats TRF found with the repeats found in the SimpleRepeat track intersection. If the same repeat is found in both, we annotate with the TRF information as well as reporting the difference in the number of copies in alternate allele's haplotype sequence via TRFDiff.
-
-INFO fields added
-* TRF - Entry hits a simple repeat region
-* TRFDiff - Simple repeat copy difference
-* TRFperiod - Period size of the repeat
-* TRFcopies - Number of copies aligned with the consensus pattern.
-* TRFscore - TRF Alignment score
-* TRFentropy - TRF Entropy measure
-* TRFrepeat - TRF Repeat found on entry
-
-```
-usage: trf [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS] -r REPEATS -f REFERENCE [-s MOTIF_SIMILARITY]
-           [-m MIN_LENGTH] [-R] [--no-estimate] [-C CHUNK_SIZE] [-t THREADS] [--debug]
-
-Intersect vcf with reference tandem repeats and annotate
-variants with the best fitting repeat motif and its copy number
-relative to the reference
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate
-  -o OUTPUT, --output OUTPUT
-                        Output filename (stdout)
-  -e EXECUTABLE, --executable EXECUTABLE
-                        Path to tandem repeat finder (trf409.linux64)
-  -T TRF_PARAMS, --trf-params TRF_PARAMS
-                        Default parameters to send to trf (3 7 7 80 5 40 500 -h -ngs)
-  -r REPEATS, --repeats REPEATS
-                        Reference repeat annotations
-  -f REFERENCE, --reference REFERENCE
-                        Reference fasta file
-  -s MOTIF_SIMILARITY, --motif-similarity MOTIF_SIMILARITY
-                        Motif similarity threshold (0.9)
-  -m MIN_LENGTH, --min-length MIN_LENGTH
-                        Minimum size of entry to annotate (50)
-  -R, --regions-only    Only write variants within --repeats regions (False)
-  --no-estimate         Skip INS estimation procedure and run everything through TRF. (False)
-  -C CHUNK_SIZE, --chunk-size CHUNK_SIZE
-                        Size (in mbs) of reference chunks for parallelization (5)
-  -t THREADS, --threads THREADS
-                        Number of threads to use (4)
-  --debug               Verbose logging
-```
+Recently refactored in v3.5-dev. Documentation in progress
 
 # truvari anno grm
 
