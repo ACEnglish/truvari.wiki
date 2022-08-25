@@ -93,16 +93,16 @@ Looking at `harmonized_bench/summary.txt` shows:
     "f1": 1.0,
 }
 ```
+Now there is no difference between our two sets of variants in this region.
 
-Now there is no difference between our two sets of variants. 
-For this variant call-set, `truvri phab` makes `truvari bench` overkill since the variants create identical haplotypes. We can benchmark simply by counting the genotypes.
+For this variant call-set, `truvri phab` makes `truvari bench` overkill since the variants create identical haplotypes. In fact, we can benchmark simply by counting the genotypes.
 ```bash
 $ bcftools query -f "[%GT ]\n" phab_result/output.vcf.gz | sort | uniq -c
       1 0/1 1/0
       1 1/0 0/1
       6 1/1 1/1
 ```
-(We can ignore the phasing differences ((0/1 vs. 1/0). These pipelines reported the parental alleles in a different order)
+(We can ignore the phasing differences (`0/1` vs. `1/0`). These pipelines reported the parental alleles in a different order)
 
 MSA
 ---
