@@ -124,20 +124,21 @@ The `160` original variants given to `phab` became just `60`.
 
 Better yet, these fewer variants occur on fewer positions:
 ```bash
-bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
-bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
+
+bcftools query -r chr1:700-900 -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
+bcftools query -r chr1:700-900 -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
 ```
 This returns that the variants were over `98` positions but now sit at just `16`
 
 We can also observe changes in the allele frequency after running `phab`:
 ```bash
-bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
-bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
+bcftools +fill-tags -r chr1:700-900 phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c
+bcftools +fill-tags -r chr1:700-900 msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c
 ```
 The allele-count (AC) shows a 15% reduction in singletons and removal of all variants with an AF > 0.50 which would have suggested the reference holds a minor allele.
 ```txt
   original  phab
-   #  AC    #  AC
+    # AC     # AC
    39 1     33 1
    18 2      4 2
     3 3      2 3
