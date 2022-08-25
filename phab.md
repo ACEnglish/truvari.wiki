@@ -21,7 +21,7 @@ Since `truvari phab` uses existing tools, it expects them to be found in the env
 - samtools 1.10
 - mafft v7.505
 
-You can install each of these or you can can build a Truvari [Docker container](../Development#docker)
+You can install each of these or you can can build a Truvari [Docker container](Development#docker)
 
 Example
 -------
