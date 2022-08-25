@@ -1,9 +1,9 @@
 Truvari phab
 -----------
 
-Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many more unidentical alleles to be falsely matched. 
+Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many variants unidentical alleles to be falsely matched. 
 
-This problem is easiest to conceptualize in the case of 'split' variants: for example a single 100bp DEL could be represented as two 50bp DELs. To match these variants, we'd need to lower our thresholds to at most `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
+This problem is easiest to conceptualize in the case of 'split' variants: imagine a single 100bp DEL that can be represented as two 50bp DELs. To match these variants, we'd need to loosen our thresholds to `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
 
 To address these limitations, we need a way to harmonize our variants' representations. A simple approach would be to reconstruct haplotypes from the variants, remap the haplotype, and call variants. By putting the sequences through a harmonized pipeline, we'd expect to remove much of the noise of different variant representations.
 
@@ -27,7 +27,7 @@ truvari bench --base repo_utils/test_files/phab_base.vcf.gz \
 	--no-ref a \
 	--output initial_bench
 ```
-This will compare all variants greater than 1bp ( `-S 1 -s 1`) from the `HG002` sample to the `syndip` sample, with the `--unroll` approach and exculding any uncalled or reference homozygous sites with `--no-ref a`. The report in `initial_bench/summary.txt` shows:
+This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNPs) from the `HG002` sample to the `syndip` sample, with the `--unroll` approach to calculating sequence similarity. We're also excluding any uncalled or reference homozygous sites with `--no-ref a`. The report in `initial_bench/summary.txt` shows:
 ```json
 {
     "TP-base": 5,
@@ -51,7 +51,7 @@ truvari phab --base phab_base.vcf.gz \
 	-o phab_result/
 ```
  
-  Note that we specify the `--region` as 700bp-900bp because our test files are subsetted to the smaller region. The main file we're concerned with is the `phab_result/output.vcf.gz`.  In it we can see there are now only 9 variants. Let's run `truvari bench` again on the output to see how well the variants match up after `phab`.
+  Note that we specify the `--region` as 700bp-900bp because our test files are subsetted to the smaller region. The main output file we're concerned with is the `phab_result/output.vcf.gz`.  In it we can see there are now only 9 variants. Let's run `truvari bench` again on the output to see how well the variants match up after `phab`.
 
 ```bash
 truvari bench -b phab_result/output.vcf.gz \
@@ -76,8 +76,8 @@ The `harmonized_bench/summary.txt` now shows:
 }
 ```
 
-Now there is only one difference between our two sets of variants. Manual inspection shows that it is a SNP missing from `HG002` that's present in `syndip`.
-For this variant callset, `truvri phab`  makes `truvari bench` nearly obsolete. The variants match so well that we could simply just count the genotypes.
+Now there is only one difference between our two sets of variants. Looking at `harmonized_bench/fp.vcf` shows that the `syndip` sample produces a SNP which is missing from `HG002`.
+For this variant call-set, `truvri phab` makes `truvari bench` nearly obsolete. The variants match so well that we could simply just count the genotypes.
 ```bash
 $ bcftools query -f "[%GT ]\n" phab_output/output.vcf.gz | sort | uniq -c
       1 0/0 1/1
@@ -85,12 +85,12 @@ $ bcftools query -f "[%GT ]\n" phab_output/output.vcf.gz | sort | uniq -c
       1 1/0 0/1
       6 1/1 1/1
 ```
-(We can ignore the phasing (0/1 - 1/0) differences since these variants' phasing have the parents order mixed up)
+(We can ignore the phasing (0/1 - 1/0) differences since these variants report the parental alleles in a different order)
 
 MSA
 ---
 
-If you read the `truvari phab --help` , you may have noticed that the `--comp` VCF is optional. This is by design so that we can harmonize the variants inside a single VCF. By performing a multiple-sequence alignment across multiple samples, we can better represent variation across a population. To see this in action, let's run `phab` on the `repo_utils/test_files/phab_base.vcf.gz`
+If you read the `truvari phab --help` , you may have noticed that the `--comp` VCF is optional. This is by design so that we can also harmonize the variants inside a single VCF. By performing a multiple-sequence alignment across samples, we can better represent variation across a population. To see this in action, let's run `phab` on the `repo_utils/test_files/phab_base.vcf.gz`
 ```bash
 truvari phab -b phab_base.vcf.gz \
 	-f phab_ref.fa \
@@ -111,7 +111,7 @@ $ bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
 $ bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
 17
 ```
-We can also observe a reduction in the number of singletons `phab`:
+We can also observe a reduction in the number of singletons after running `phab`:
 ```bash
 $ bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
      80 1
@@ -127,18 +127,11 @@ $ bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | s
       2 5
 ```
 
-(TODO: pull the adotto TR region annotations and run this example through TRF. I bet we'll get a nice spectrum of copy-diff and the motif in the `phab` calls.)
+(TODO: pull the adotto TR region annotations and run this example through `truvari anno trf`. I bet we'll get a nice spectrum of copy-diff of the same motif in the `phab` calls.)
 
 Limitations
 -----------
-- MAFFT, while very fast, is impractical for sequences as long as human chromosomes. Therefore, `truvari phab` is recommended to only be run on sub-regions.
-- By giving the variants new representations, it becomes harder to count how many TP/FP calls the original pipeline created. 
-* Early testing on `phab` is on phased variants. While it can run on unphased variants, we can't yet recommend it. If regions contain unphased Hets it becomes more difficult to build a consensus sequence, especially when the variants overlap. So proceed with caution.
-
- 
-Future versions
- ---------------
- 
-* Maybe we'll figure out how to run on very large genomes
-* Currently this just produces a 'regularized' VCF and then separately running `truvari bench` again. We could eventually join these functionality so that `phab` hooks directly into `bench` as a single command.
+* MAFFT, while very fast, is impractical for very long sequences and maybe impossible for entire human chromosomes. Therefore, `truvari phab` is recommended to only be run on sub-regions.
+* By giving the variants new representations, it becomes harder to count how many TP/FP calls the original pipeline created. 
+* Early testing on `phab` is on phased variants. While it can run on unphased variants, we can't yet recommend it. If regions contain unphased Hets it becomes more difficult to build a consensus sequence, especially if the variants overlap. So proceed with caution.
 
