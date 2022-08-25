@@ -32,7 +32,7 @@ As an example, we'll use Truvari's test files in `repo_utils/test_files/phab*` w
 * `phab_comp.vcf.gz` - a single sample's VCF
 * `phab_ref.fa` - a subset of the GRCh38 reference
 
-This dataset is interesting because the `HG002` sample in `phab_base.vcf.gz` uses the same sequencing experiment ([HPRC](https://github.com/human-pangenomics/HPP_Year1_Assemblies)) as the sample `syndip` in `phab_comp.vcf.gz`, but with a different pipeline. And as we will see, the pipeline can make all the difference.
+This dataset is interesting because the `HG002` sample in `phab_base.vcf.gz` uses the same sequencing experiment ([HPRC](https://github.com/human-pangenomics/HPP_Year1_Assemblies)) as the sample `syndip` in `phab_comp.vcf.gz`, but processed with a different pipeline. And as we will see, the pipeline can make all the difference.
 
 To start, let's use `truvari bench` to see how similar the variant calls are in this region.
 ```bash
