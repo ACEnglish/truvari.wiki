@@ -3,7 +3,7 @@ Truvari phab
 
 Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many variants from unidentical alleles to be falsely matched. 
 
-This problem is easiest to conceptualize in the case of 'split' variants: imagine a single 100bp DEL that can be represented as two 50bp DELs. To match these variants, we'd need to loosen our thresholds to `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
+This problem is easiest to conceptualize in the case of 'split' variants: imagine a single 100bp DEL that can be represented as two 50bp DELs. To match these variants, we would need to loosen our thresholds to `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
 
 So how do we deal with inconsistent representations? Perhaps we could build [dynamic-thresholds](https://github.com/ACEnglish/truvari/discussions/94) that would raise or lower depending on measurements (e.g. variant distance, sequence context), but building a reliable model would require an expansive training dataset. Instead, a simpler approach would be to get rid of inconsistent representations. 
 
@@ -27,8 +27,10 @@ Example
 -------
 As an example, we'll use Truvari's test files in `repo_utils/test_files/phab*` which were created from real data over GRCh38 chr1:26399065-26401053.
 * `phab_base.vcf.gz` - an 86 sample squared-off pVCF
-* `phab_comp.vcf.gz` - a single sample VCF created from the same sequencing experiment as `HG002` in the `phab_base.vcf.gz` but with a different pipeline.
-* `phab_ref.fa` - a subset of GRCh38 reference
+* `phab_comp.vcf.gz` - a single sample's VCF
+* `phab_ref.fa` - a subset of the GRCh38 reference
+
+This dataset is interesting because the `HG002` sample in `phab_base.vcf.gz` uses the same sequencing experiment ([HPRC](https://github.com/human-pangenomics/HPP_Year1_Assemblies)) as the sample `syndip` in `phab_comp.vcf.gz`, but with a different pipeline. And as we will see, the pipeline can make all the difference.
 
 To start, let's use `truvari bench` to see how similar the variant calls are in this region.
 ```bash
