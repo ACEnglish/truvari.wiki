@@ -69,7 +69,7 @@ The main file `phab` produces we're concerned with is the `phab_result/output.vc
 
 ```bash
 truvari bench -b phab_result/output.vcf.gz \
-	-c phab_output/output.vcf.gz \
+	-c phab_result/output.vcf.gz \
 	-S 1 -s 1 \
 	--unroll  \
 	--no-ref a \
