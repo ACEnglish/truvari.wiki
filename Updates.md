@@ -1,4 +1,4 @@
-# Truvari 3.5
+# Truvari 3.5 (4.0?)
 *in progress*
 
 * `bench`
@@ -8,6 +8,7 @@
   * annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
   * allow 'denovo' annotation by applying any TRF annotations found, not just those with corresponding annotations
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
+* New `phab` for variant harmonization [docs](../phab)
 * backend
   * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
   * New key utility for `truvari.build_anno_trees`
