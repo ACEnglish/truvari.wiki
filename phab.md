@@ -1,4 +1,4 @@
-Truvari phab
+Introduction
 ------------
 
 Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many variants from unidentical alleles to be falsely matched. 
@@ -43,7 +43,7 @@ truvari bench --base phab_base.vcf.gz \
 	--no-ref a \
 	--output initial_bench
 ```
-This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNPs) from the `HG002` sample to the `syndip` sample, with the [`--unroll`](../bench#unroll) approach to calculating sequence similarity. We're also excluding any uncalled or reference homozygous sites with `--no-ref a`. The report in `initial_bench/summary.txt` shows:
+This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNPs) from the `HG002` sample to the `syndip` sample with the [`--unroll`](../bench#unroll) method of calculating sequence similarity. We're also excluding any uncalled or reference homozygous sites with `--no-ref a`. The report in `initial_bench/summary.txt` shows:
 ```json
 {
     "TP-base": 5,
@@ -69,7 +69,7 @@ truvari phab --base phab_base.vcf.gz \
  
 Note that we specify the `--region` as 700bp-900bp because our test files are subsetted to the smaller region. 
 
-The main file `phab` produces we're concerned with is the `phab_result/output.vcf.gz`.  In it we can see there are now only 9 variants. Let's run `truvari bench` again on the output to see how well the variants match up after running `phab`.
+The main file `phab` produces is the `phab_result/output.vcf.gz` which holds our harmonized variants.  In it we can see there are now only 9 variants. Let's run `truvari bench` again on the output to see how well the variants match after running `phab`.
 
 ```bash
 truvari bench -b phab_result/output.vcf.gz \
@@ -120,7 +120,7 @@ As a simple check, we can count the number of variants before/after `phab`:
 zgrep -vc "#" phab_base.vcf.gz
 zgrep -vc "#" msa_example/output.vcf.gz
 ```
-The `278` original variants inputted into `phab` became just `68`.
+The `278` original variants given to `phab` became just `68`.
 
 Better yet, these fewer variants occur on fewer positions:
 ```bash
