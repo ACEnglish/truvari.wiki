@@ -63,7 +63,9 @@ truvari phab --base phab_base.vcf.gz \
 	-o phab_result/
 ```
  
-  Note that we specify the `--region` as 700bp-900bp because our test files are subsetted to the smaller region. The main output file we're concerned with is the `phab_result/output.vcf.gz`.  In it we can see there are now only 9 variants. Let's run `truvari bench` again on the output to see how well the variants match up after `phab`.
+Note that we specify the `--region` as 700bp-900bp because our test files are subsetted to the smaller region. 
+
+The main file `phab` produces we're concerned with is the `phab_result/output.vcf.gz`.  In it we can see there are now only 9 variants. Let's run `truvari bench` again on the output to see how well the variants match up after running `phab`.
 
 ```bash
 truvari bench -b phab_result/output.vcf.gz \
