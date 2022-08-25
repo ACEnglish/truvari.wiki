@@ -82,24 +82,23 @@ The `harmonized_bench/summary.txt` now shows:
 {
     "TP-base": 8,
     "TP-call": 8,
-    "FP": 1,
+    "FP": 0,
     "FN": 0,
-    "precision": 0.8888888888888888,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9411764705882353
+    "f1": 1.0,
 }
 ```
 
-Now there is only one difference between our two sets of variants. Looking at `harmonized_bench/fp.vcf` shows that the `syndip` sample produces a SNP which is missing from `HG002`.
-For this variant call-set, `truvri phab` makes `truvari bench` nearly obsolete. The variants match so well that we could simply just count the genotypes.
+Now there is no difference between our two sets of variants. 
+For this variant call-set, `truvri phab` makes `truvari bench` overkill since the variants create identical haplotypes. We can benchmark simply by counting the genotypes.
 ```bash
-$ bcftools query -f "[%GT ]\n" phab_output/output.vcf.gz | sort | uniq -c
-      1 0/0 1/1
+$ bcftools query -f "[%GT ]\n" phab_result/output.vcf.gz | sort | uniq -c
       1 0/1 1/0
       1 1/0 0/1
       6 1/1 1/1
 ```
-(We can ignore the phasing (0/1 - 1/0) differences since these variants report the parental alleles in a different order)
+(We can ignore the phasing differences ((0/1 vs. 1/0) since these variants report the parental alleles in a different order)
 
 MSA
 ---
