@@ -156,5 +156,5 @@ Limitations
 -----------
 * MAFFT, while very fast, is impractical for very long sequences and maybe impossible for entire human chromosomes. Therefore, `truvari phab` is recommended to only be run on sub-regions.
 * By giving the variants new representations, it becomes harder to count how many TP/FP calls the original pipeline created. 
-* Early testing on `phab` is on phased variants. While it can run on unphased variants, we can't yet recommend it. If regions contain unphased Hets it becomes more difficult to build a consensus sequence, especially if the variants overlap. So proceed with caution.
+* Early testing on `phab` is on phased variants. While it can run on unphased variants, we can't yet recommend it. If regions contain unphased Hets or overlapping variants, it becomes more difficult to build a consensus sequence. So you can try unphased variants out, but proceed with caution.
 
