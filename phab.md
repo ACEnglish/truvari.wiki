@@ -113,31 +113,30 @@ truvari phab -b phab_base.vcf.gz \
 
 As a simple check, we can count the number of variants before/after `phab`:
 ```bash
-zgrep -vc "#" phab_base.vcf.gz; zgrep -vc "#" msa_example/output.vcf.gz
-278
-68
+zgrep -vc "#" phab_base.vcf.gz
+zgrep -vc "#" msa_example/output.vcf.gz
 ```
+This returns `278` original variants became just `68`.
+
 Better yet, these fewer variants are on fewer POS:
 ```bash
-$ bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
-197
-$ bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
-17
+bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
+bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
 ```
+This returns that variants over `197` positions now sit at just `17`
 We can also observe a reduction in the number of singletons after running `phab`:
 ```bash
-$ bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
-     80 1
-     24 2
-      7 3
-     11 4
-      5 5
-$ bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
-     36 1
-      5 2
-      2 3
-      3 4
-      2 5
+bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
+bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
+```
+Which returns shows a 55% reduction in singletons.
+```txt
+ original   phab
+   80 1     36 1
+   24 2      5 2
+    7 3      2 3
+   11 4      3 4
+    5 5      2 5
 ```
 
 (TODO: pull the adotto TR region annotations and run this example through `truvari anno trf`. I bet we'll get a nice spectrum of copy-diff of the same motif in the `phab` calls.)
