@@ -1,16 +1,18 @@
 Truvari phab
 -----------
 
-Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many more unidentical alleles to be falsely matched. This problem is easiest to conceptualize in the case of 'split' variants: a single 100bp DEL could be represented as two 50bp DELs. To match these variants, we'd need  to lower our thresholds to at most `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erronously deleted an extra base to make a 101bp DEL) we would have we'd have to lower our thresholds even further.
+Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many more unidentical alleles to be falsely matched. 
 
-To address these limitations, we need a way to harmonize our variants representations. A simple approach would be to reconstruct haplotypes variants, remap the haplotype, and call variants. By putting the sequences through a harmonized pipeline, we'd expect to remove much of the noise of different variant representations.
+This problem is easiest to conceptualize in the case of 'split' variants: for example a single 100bp DEL could be represented as two 50bp DELs. To match these variants, we'd need to lower our thresholds to at most `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
+
+To address these limitations, we need a way to harmonize our variants' representations. A simple approach would be to reconstruct haplotypes from the variants, remap the haplotype, and call variants. By putting the sequences through a harmonized pipeline, we'd expect to remove much of the noise of different variant representations.
 
 `truvari phab` is designed to accomplish this task by wrapping a number of existing tools. Haplotypes from a region are reconstructed from VCFs using `bcftools consensus`. The sequences are then aligned using [MAFFT](https://mafft.cbrc.jp/alignment/software/) - a fast multiple-sequence alignment software. Truvari parses the resultant MSA and calls variants to reproduce the region's VCF. 
 
 Example
 -------
 As an example, we'll use Truvari's test files in `repo_utils/test_files/phab*` which were created from real data over GRCh38 chr1:26399065-26401053.
-* `phab_base.vcf.gz` - an 86 sample squared-off pVCF 
+* `phab_base.vcf.gz` - an 86 sample squared-off pVCF
 * `phab_comp.vcf.gz` - a single sample VCF created from the same sequencing experiment as `HG002` in the `phab_base.vcf.gz` but with a different pipeline.
 * `phab_ref.fa` - a subset of GRCh38 reference
 
@@ -124,6 +126,8 @@ $ bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | s
       3 4
       2 5
 ```
+
+(TODO: pull the adotto TR region annotations and run this example through TRF. I bet we'll get a nice spectrum of copy-diff and the motif in the `phab` calls.)
 
 Limitations
 -----------
