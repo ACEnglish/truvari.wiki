@@ -107,7 +107,7 @@ $ bcftools query -f "[%GT ]\n" phab_result/output.vcf.gz | sort | uniq -c
 MSA
 ---
 
-If you read the `truvari phab --help` , you may have noticed that the `--comp` VCF is optional. This is by design so that we can also harmonize the variants inside a single VCF. By performing a multiple-sequence alignment across samples, we can better represent variation across a population. To see this in action, let's run `phab` on the `repo_utils/test_files/phab_base.vcf.gz`
+If you read the `truvari phab --help` , you may have noticed that the `--comp` VCF is optional. This is by design so that we can also harmonize the variants inside a single VCF. By performing a multiple-sequence alignment across samples, we can better represent variation across a population. To see this in action, let's run `phab` on all 86 samples in the `repo_utils/test_files/phab_base.vcf.gz`
 ```bash
 truvari phab -b phab_base.vcf.gz \
 	-f phab_ref.fa \
@@ -117,37 +117,38 @@ truvari phab -b phab_base.vcf.gz \
 
 As a simple check, we can count the number of variants before/after `phab`:
 ```bash
-zgrep -vc "#" phab_base.vcf.gz
-zgrep -vc "#" msa_example/output.vcf.gz
+bcftools view -r chr1:700-900 phab_base.vcf.gz | grep -vc "#"
+bcftools view -r chr1:700-900 msa_example/output.vcf.gz | grep -vc "#"
 ```
-The `278` original variants given to `phab` became just `68`.
+The `160` original variants given to `phab` became just `60`.
 
 Better yet, these fewer variants occur on fewer positions:
 ```bash
 bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
 bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
 ```
-This returns that the variants were over `197` positions but now sit at just `17`
+This returns that the variants were over `98` positions but now sit at just `16`
 
 We can also observe changes in the allele frequency after running `phab`:
 ```bash
 bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 ```
-The allele-count (AC) shows a 55% reduction in singletons and removal of all variants with an AF > 0.50 which would have suggested the reference holds a minor allele.
+The allele-count (AC) shows a 15% reduction in singletons and removal of all variants with an AF > 0.50 which would have suggested the reference holds a minor allele.
 ```txt
- original   phab
-   80 1     36 1
-   24 2      5 2
-    7 3      2 3
-   11 4      3 4
-    5 5      2 5
+  original  phab
+   #  AC    #  AC
+   39 1     33 1
+   18 2      4 2
+    3 3      2 3
+    3 4      2 4
+    2 5      1 5
          ...
-    1 114    1 35
-    1 132    1 40
-    1 150    1 53
-    1 163    1 56
-    1 164    1 81
+    3 69     1 35
+    1 89     1 40
+    8 109    1 53
+    1 132    1 56
+    1 150    1 81
 ```
 
 (TODO: pull the adotto TR region annotations and run this example through `truvari anno trf`. I bet we'll get a nice spectrum of copy-diff of the same motif in the `phab` calls.)
