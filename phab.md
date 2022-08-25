@@ -30,8 +30,8 @@ As an example, we'll use Truvari's test files in `repo_utils/test_files/phab*` w
 
 To start, let's use `truvari bench` to see how similar the variant calls are in this region.
 ```bash
-truvari bench --base repo_utils/test_files/phab_base.vcf.gz \
-	--comp repo_utils/test_files/phab_comp.vcf.gz \
+truvari bench --base phab_base.vcf.gz \
+	--comp phab_comp.vcf.gz \
 	--sizemin 1 --sizefilt 1 \
 	--bSample HG002 \
 	--cSample syndip \
