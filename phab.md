@@ -7,7 +7,7 @@ This problem is easiest to conceptualize in the case of 'split' variants: imagin
 
 So how do we deal with inconsistent representations? Perhaps we could build [dynamic-thresholds](https://github.com/ACEnglish/truvari/discussions/94) that would raise or lower depending on measurements (e.g. variant distance, sequence context), but building a reliable model would require an expansive training dataset. Instead, a simpler approach would be to get rid of inconsistent representations. 
 
-`truvari phab` is designed to accomplish remove variant representation inconsistencies by reconstructing haplotypes from variants, remapping the haplotype, and calling variants. By putting the sequences through a harmonized pipeline, we expect to remove discordance between variant representations which would simplify variant comparison.
+`truvari phab` is designed to remove variant representation inconsistencies by reconstructing haplotypes from variants, remapping the haplotype, and recalling variants. By putting the sequences through a harmonized pipeline, we expect to remove discordance between variant representations and simplify the work needed to perform variant comparison.
 
 `truvari phab` works by wrapping a number of existing, trusted bioinformatics tools. Haplotypes from a region are reconstructed from VCFs using `bcftools consensus`. The sequences are then aligned using [MAFFT](https://mafft.cbrc.jp/alignment/software/) - a fast multiple-sequence alignment software. Truvari parses the resultant MSA and calls variants to reproduce the region's VCF. 
 
