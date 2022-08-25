@@ -1,13 +1,25 @@
 Truvari phab
------------
+------------
 
-Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many variants unidentical alleles to be falsely matched. 
+Truvari's comparison engine can match variants using a wide range of thresholds. However, some alleles can give rise to identical haplotypes through radically different variant representations. We could dramtically lower our thresholds to identify the match, but this would cause many variants from unidentical alleles to be falsely matched. 
 
 This problem is easiest to conceptualize in the case of 'split' variants: imagine a single 100bp DEL that can be represented as two 50bp DELs. To match these variants, we'd need to loosen our thresholds to `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
 
-To address these limitations, we need a way to harmonize our variants' representations. A simple approach would be to reconstruct haplotypes from the variants, remap the haplotype, and call variants. By putting the sequences through a harmonized pipeline, we'd expect to remove much of the noise of different variant representations.
+To address this, we need a way to harmonize our variants' representations. A simple approach would be to reconstruct haplotypes from the variants, remap the haplotype, and call variants. By putting the sequences through a harmonized pipeline, we expect to remove much of the noise of different variant representations.
 
 `truvari phab` is designed to accomplish this task by wrapping a number of existing tools. Haplotypes from a region are reconstructed from VCFs using `bcftools consensus`. The sequences are then aligned using [MAFFT](https://mafft.cbrc.jp/alignment/software/) - a fast multiple-sequence alignment software. Truvari parses the resultant MSA and calls variants to reproduce the region's VCF. 
+
+Requirements
+------------
+Since `truvari phab` uses existing tools, it expects them to be found in the environment path. The list of tools `phab` will call are:
+
+- bcftools 1.10.2
+- vcf-sort 0.1.16
+- tabix / bgzip - 1.10.2-3
+- samtools 1.10
+- mafft v7.505
+
+You can install each of these or you can can build a Truvari [Docker container](../Development#docker)
 
 Example
 -------
