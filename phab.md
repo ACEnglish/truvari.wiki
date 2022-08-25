@@ -129,7 +129,7 @@ We can also observe a reduction in the number of singletons after running `phab`
 bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 ```
-Which returns shows a 55% reduction in singletons.
+Which shows a 55% reduction in singletons.
 ```txt
  original   phab
    80 1     36 1
