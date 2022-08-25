@@ -56,7 +56,7 @@ This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNP
 }
 ```
 
-These variants are pretty poorly matched, especially considering the `HG002` and `syndip` samples are using the same sequencing experiment. We can also inspect the `initial_bench/fn.vcf.gz` and see a lot of these discordant calls are happening in a cluster 200bp window. Let's use `truvari phab` to harmonize the variants in this region.
+These variants are pretty poorly matched, especially considering the `HG002` and `syndip` samples are using the same sequencing experiment. We can also inspect the `initial_bench/fn.vcf.gz` and see a lot of these discordant calls are concentrated in a 200bp window. Let's use `truvari phab` to harmonize the variants in this region.
 ```bash
 truvari phab --base phab_base.vcf.gz \
 	--comp phab_comp.vcf.gz \
