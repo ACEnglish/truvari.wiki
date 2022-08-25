@@ -5,9 +5,11 @@ Truvari's comparison engine can match variants using a wide range of thresholds.
 
 This problem is easiest to conceptualize in the case of 'split' variants: imagine a single 100bp DEL that can be represented as two 50bp DELs. To match these variants, we'd need to loosen our thresholds to `--multimatch --pctsim 0.50 --pctsize 0.50`. And if the variants weren't describing 100% identical alleles (say a caller erroneously deleted an extra base to make a 101bp DEL) we would have to lower our thresholds even further.
 
-To address this, we need a way to harmonize our variants' representations. A simple approach would be to reconstruct haplotypes from the variants, remap the haplotype, and call variants. By putting the sequences through a harmonized pipeline, we expect to remove much of the noise of different variant representations.
+So how do we deal with inconsistent representations? Perhaps we could build [dynamic-thresholds](https://github.com/ACEnglish/truvari/discussions/94) that would raise or lower depending on measurements (e.g. variant distance, sequence context), but building a reliable model would require an expansive training dataset. Instead, a simpler approach would be to get rid of inconsistent representations. 
 
-`truvari phab` is designed to accomplish this task by wrapping a number of existing tools. Haplotypes from a region are reconstructed from VCFs using `bcftools consensus`. The sequences are then aligned using [MAFFT](https://mafft.cbrc.jp/alignment/software/) - a fast multiple-sequence alignment software. Truvari parses the resultant MSA and calls variants to reproduce the region's VCF. 
+`truvari phab` is designed to accomplish this task by reconstructing haplotypes from variants, remapping the haplotype, and calling variants. By putting the sequences through a harmonized pipeline, we expect to remove much of the noise of different variant representations.
+
+`truvari phab` works by wrapping a number of existing, trusted bioinformatics tools. Haplotypes from a region are reconstructed from VCFs using `bcftools consensus`. The sequences are then aligned using [MAFFT](https://mafft.cbrc.jp/alignment/software/) - a fast multiple-sequence alignment software. Truvari parses the resultant MSA and calls variants to reproduce the region's VCF. 
 
 Requirements
 ------------
