@@ -124,12 +124,13 @@ bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
 bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
 ```
 This returns that variants over `197` positions now sit at just `17`
-We can also observe a reduction in the number of singletons after running `phab`:
+
+We can also observe a changes in the allele frequency after running `phab`:
 ```bash
 bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 ```
-Which shows a 55% reduction in singletons.
+The allele-count (AC) shows a 55% reduction in singletons and removal of all variants with an AF > 0.50 which would have suggested the reference holds a minor allele.
 ```txt
  original   phab
    80 1     36 1
@@ -137,6 +138,12 @@ Which shows a 55% reduction in singletons.
     7 3      2 3
    11 4      3 4
     5 5      2 5
+         ...
+    1 114    1 35
+    1 132    1 40
+    1 150    1 53
+    1 163    1 56
+    1 164    1 81
 ```
 
 (TODO: pull the adotto TR region annotations and run this example through `truvari anno trf`. I bet we'll get a nice spectrum of copy-diff of the same motif in the `phab` calls.)
