@@ -120,16 +120,16 @@ As a simple check, we can count the number of variants before/after `phab`:
 zgrep -vc "#" phab_base.vcf.gz
 zgrep -vc "#" msa_example/output.vcf.gz
 ```
-This returns `278` original variants became just `68`.
+The `278` original variants inputted into `phab` became just `68`.
 
-Better yet, these fewer variants are on fewer POS:
+Better yet, these fewer variants occur on fewer positions:
 ```bash
 bcftools query -f "%POS\n" phab_base.vcf.gz | sort | uniq | wc -l
 bcftools query -f "%POS\n" msa_example/output.vcf.gz | sort | uniq | wc -l
 ```
-This returns that variants over `197` positions now sit at just `17`
+This returns that the variants were over `197` positions but now sit at just `17`
 
-We can also observe a changes in the allele frequency after running `phab`:
+We can also observe changes in the allele frequency after running `phab`:
 ```bash
 bcftools +fill-tags  phab_base.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
 bcftools +fill-tags  msa_example/output.vcf.gz | bcftools query -f "%AC\n" | sort -n | uniq -c | head -n5
