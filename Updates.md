@@ -3,12 +3,12 @@
 
 * `bench`
   * `--dup-to-ins` flag automatically treats SVTYPE==DUP as INS, which helps compare some programs/benchmarks
-  * New `--unroll` sequence comparison method for `bench` and `collapse` ([details](wiki/bench#unroll))
+  * New `--unroll` sequence comparison method for `bench` and `collapse` ([details](bench#unroll))
 * Major `anno trf` refactor (TODO write docs) including:
   * annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
   * allow 'denovo' annotation by applying any TRF annotations found, not just those with corresponding annotations
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
-* New `phab` for variant harmonization ([details](../phab))
+* New `phab` for variant harmonization ([details](phab))
 * backend
   * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
   * New key utility for `truvari.build_anno_trees`
