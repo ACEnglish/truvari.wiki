@@ -27,7 +27,8 @@ You can install each of these or you can can build a Truvari [Docker container](
 
 Example
 -------
-As an example, we'll use Truvari's test files in `repo_utils/test_files/phab*` which were created from real data over GRCh38 chr1:26399065-26401053.
+As an example, we'll use Truvari's test files in `repo_utils/test_files/phab*` which were created from real data over a tandem repeat at GRCh38 chr1:26399065-26401053 and translated to a small test genome with coordinates chr1:1-1988.
+
 * `phab_base.vcf.gz` - an 86 sample squared-off pVCF
 * `phab_comp.vcf.gz` - a single sample's VCF
 * `phab_ref.fa` - a subset of the GRCh38 reference
