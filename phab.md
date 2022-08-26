@@ -9,7 +9,7 @@ So how do we deal with inconsistent representations? Perhaps we could build [dyn
 
 In an ideal world, we would simply get rid of inconsistent variant representations. 
 
-`truvari phab` is designed to remove variant representation inconsistencies through harmonization. By reconstructing haplotypes from variants, remapping the haplotype, and recalling variants, we expect to remove discordance between variant representations and simplify the work needed to perform variant comparison.
+`truvari phab` is designed to remove variant representation inconsistencies through harmonization. By reconstructing haplotypes from variants, running multiple-sequence alignment of the haplotypes along with the reference, and then recalling variants, we expect to remove discordance between variant representations and simplify the work required to perform variant comparison.
 
 `truvari phab` works by wrapping a number of trusted bioinformatics tools. Haplotypes from a region are reconstructed from VCFs using `bcftools consensus`. The sequences are then aligned using [MAFFT](https://mafft.cbrc.jp/alignment/software/) - a fast multiple-sequence alignment software. Truvari parses the resultant MSA and calls variants to reproduce the region's VCF. 
 
