@@ -1,3 +1,8 @@
+# Truvari 4.0
+*In Progress*
+
+* More granular sizebins for `[0,50)` including better handling of SNPs
+
 # Truvari 3.5
 *August 27, 2022*
 
