@@ -1,4 +1,4 @@
-# Truvari 3.5 (4.0?)
+# Truvari 3.5
 *in progress*
 
 * `bench`
