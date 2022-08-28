@@ -1,6 +1,7 @@
 # Truvari 4.0
 *In Progress*
 
+* [Unroll](bench#unroll) is now the default comparison approach. 
 * More granular sizebins for `[0,50)` including better handling of SNPs
 
 # Truvari 3.5
