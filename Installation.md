@@ -6,7 +6,7 @@ python3 -m pip install truvari
 ```
 Specific versions can be installed via
 ```
-python3 -m pip install truvari==3.0.0
+python3 -m pip install truvari==3.2.0
 ```
 See [pypi](https://pypi.org/project/Truvari/#history) for a history of all distributed releases.
 
@@ -28,20 +28,21 @@ git pull
 git fetch --all --tags
 ```
 
-Conda / Mamba
+Mamba / Conda
 =============
 NOTE!! There is a very old version of Truvari on bioconda that - for unknown reasons - supersedes the newer, supported versions. Users may need to specify to conda which release to build. See [this ticket](https://github.com/ACEnglish/truvari/issues/130#issuecomment-1196607866) for details.
 
-Truvari releases are automatically deployed to bioconda. See the [conda page](https://anaconda.org/bioconda/truvari) for details
-```
-conda install -c bioconda truvari
-```
-
-Alternatively, users can follow instructions here (https://mamba.readthedocs.io/en/latest/installation.html) to install mamba. (A faster alternative conda compatible package manager.)
+Truvari releases are automatically deployed to bioconda. 
+Users can follow instructions here (https://mamba.readthedocs.io/en/latest/installation.html) to install mamba. (A faster alternative conda compatible package manager.)
 
 Creating an environment with Truvari and its dependencies.
 ```
 mamba create -c conda-forge -c bioconda -n truvari truvari
+```
+
+Alternatively, see the [conda page](https://anaconda.org/bioconda/truvari) for details
+```
+conda install -c bioconda truvari
 ```
 
 Building from develop
