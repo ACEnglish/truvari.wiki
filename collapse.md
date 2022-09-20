@@ -4,7 +4,7 @@ Example
 =======
 To start, we merge multiple VCFs (each with their own sample) via: 
 ```bash
-bcftools merge -m none one.vcf two.vcf | bgzip > merge.vcf
+bcftools merge -m none one.vcf.gz two.vcf.gz | bgzip > merge.vcf.gz
 ```
 
 This will `paste` SAMPLE information between vcfs when calls have the exact same chrom, pos, ref, and alt.
