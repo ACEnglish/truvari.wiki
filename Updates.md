@@ -3,6 +3,8 @@
 
 * [Unroll](bench#unroll) is now the default comparison approach. 
 * More granular sizebins for `[0,50)` including better handling of SNPs
+* `vcf2df --multisample` is removed. Now automatically add all samples with `--format`
+* Functional tests reorganization
 
 # Truvari 3.5
 *August 27, 2022*
