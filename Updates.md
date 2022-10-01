@@ -5,6 +5,7 @@
 * More granular sizebins for `[0,50)` including better handling of SNPs
 * `vcf2df --multisample` is removed. Now automatically add all samples with `--format`
 * Functional tests reorganization
+* Simplified `truvari anno` ui. Commands that work on a single VCF and can stream (stdin/stdout) no longer use `--input` but a single positional argument.
 
 # Truvari 3.5
 *August 27, 2022*
