@@ -8,6 +8,8 @@
 * Simplified `truvari anno` ui. Commands that work on a single VCF and can stream (stdin/stdout) no longer use `--input` but a single positional argument.
 * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
 * Fix for off-by-one errors on `--includebed` end positions
+* `bench` output `summary.txt` now `summary.json`
+* `bench` now outputs parameters to `params.json`
 
 # Truvari 3.5
 *August 27, 2022*
