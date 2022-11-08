@@ -14,15 +14,16 @@ Truvari bench creates an output directory with the following files.
 <tr><td>tp-base.vcf</td><td>Annotated true positive calls form the base VCF</td></tr>
 <tr><td>fp.vcf</td><td>False positive calls from comparison</td></tr>
 <tr><td>fn.vcf</td><td>False negative calls from base</td></tr>
-<tr><td>summary.txt</td><td>Json output of performance stats</td></tr>
+<tr><td>summary.json</td><td>Json output of performance stats</td></tr>
+<tr><td>params.json</td><td>Json output of parameters used</td></tr>
 <tr><td>log.txt</td><td>Run's logging output</td></tr>
 <tr><td>giab_report.txt</td><td>(optional) Summary of GIAB benchmark calls. See "Using the GIAB Report" below.</td></tr>
 <tr><td>giab.jl</td><td>(optional) DataFrame of benchmark results.</td></tr>
 </table>
 
-summary.txt
-===========
-The following stats are generated for benchmarking your call set and written to summary.txt as a json dump.
+summary.json
+============
+The following stats are generated for benchmarking your call set and written to summary.json as a json dump.
 
 <table><tr><th>Metric</th>  <th>Definition</th>
 <tr><td>TP-base</td>        <td>Number of matching calls from the base vcf</td></tr>
