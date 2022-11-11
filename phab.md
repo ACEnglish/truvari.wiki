@@ -42,11 +42,10 @@ truvari bench --base phab_base.vcf.gz \
 	--sizemin 1 --sizefilt 1 \
 	--bSample HG002 \
 	--cSample syndip \
-	--unroll \
 	--no-ref a \
 	--output initial_bench
 ```
-This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNPs) from the `HG002` sample to the `syndip` sample with the [`--unroll`](bench#unroll) method of calculating sequence similarity. We're also excluding any uncalled or reference homozygous sites with `--no-ref a`. The report in `initial_bench/summary.txt` shows:
+This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNPs) from the `HG002` sample to the `syndip` sample. We're also excluding any uncalled or reference homozygous sites with `--no-ref a`. The report in `initial_bench/summary.txt` shows:
 ```json
 {
     "TP-base": 5,
@@ -76,7 +75,6 @@ The main file `phab` produces is the `phab_result/output.vcf.gz` which holds our
 truvari bench -b phab_result/output.vcf.gz \
 	-c phab_result/output.vcf.gz \
 	-S 1 -s 1 \
-	--unroll  \
 	--no-ref a \
 	--bSample HG002 \
 	--cSample syndip \
