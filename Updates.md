@@ -1,7 +1,8 @@
 # Truvari 4.0
 *In Progress*
 
-* [Unroll](bench#unroll) is now the default comparison approach. 
+* [Unroll](../bench#unroll) is now the default comparison approach. 
+* New [rebench](../rebench) command for refining benchmarking results
 * More granular sizebins for `[0,50)` including better handling of SNPs
 * `vcf2df --multisample` is removed. Now automatically add all samples with `--format`
 * Functional tests reorganization
