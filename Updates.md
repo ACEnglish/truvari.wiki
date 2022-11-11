@@ -1,16 +1,23 @@
 # Truvari 4.0
 *In Progress*
 
-* [Unroll](../bench#unroll) is now the default comparison approach. 
-* New [rebench](../rebench) command for refining benchmarking results
-* More granular sizebins for `[0,50)` including better handling of SNPs
-* `vcf2df --multisample` is removed. Now automatically add all samples with `--format`
-* Functional tests reorganization
-* Simplified `truvari anno` ui. Commands that work on a single VCF and can stream (stdin/stdout) no longer use `--input` but a single positional argument.
-* Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
-* Fix for off-by-one errors on `--includebed` end positions
-* `bench` output `summary.txt` now `summary.json`
-* `bench` now outputs parameters to `params.json`
+In order to keep Truvari user friendly we have made changes to the UI. Namely, we've updated some default parameters and some command-line arguments. There are also new tools and how a couple of tools work has changed. Therefore, we decided to bump to a new major release instead of calling this v3.6. If you're using Truvari in any kind of production capacity, be sure to test your pipeline before moving to v4.0.
+
+* `bench`
+  * [Unroll](../bench#unroll) is now the default comparison approach. 
+  * The `summary.txt` is now named `summary.json`
+  * Outputs parameters to `params.json`
+* New [rebench](../rebench) command for refining benchmarking results.
+* `vcf2df`
+  * More granular sizebins for `[0,50)` including better handling of SNPs
+  * `--multisample` is removed. Now automatically add all samples with `--format`
+* `anno`
+  * Simplified ui. Commands that work on a single VCF and can stream (stdin/stdout) no longer use `--input` but a positional argument.
+* backend
+  * Functional tests reorganization
+  * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
+* general
+  * Fix for off-by-one errors when using pyintervaltree. See [ticket](https://github.com/ACEnglish/truvari/issues/137)
 
 # Truvari 3.5
 *August 27, 2022*
@@ -22,7 +29,7 @@
   * annotation of DEL is fixed (was reporting the ALT copy numbers, not the sample's copy numbers after incorporating the ALT
   * allow 'denovo' annotation by applying any TRF annotations found, not just those with corresponding annotations
 * New `anno grpaf` annotates vcf with allele frequency info for groups of samples
-* New `phab` for variant harmonization ([details](phab))
+* New `phab` for variant harmonization ([details](../phab))
 * backend
   * `truvari.entry_size` returns the length of the event in the cases where len(REF) == len(ALT) (e.g. SNPs entry_size is 1)
   * New key utility for `truvari.build_anno_trees`
@@ -34,7 +41,7 @@
   * compression/indexing of sub-VCFs in separate threads, reducing runtime
 * user issues
   * Monomorphic reference ALT alleles no longer throw an error in `bench` ([#131](https://github.com/ACEnglish/truvari/issues/131))
-  * `SVLEN Number=A` fix ([#132](../issues/132))
+  * `SVLEN Number=A` fix ([#132](https://github.com/ACEnglish/truvari/issues/132))
 
 # Truvari 3.4
 *July 7, 2022*
@@ -45,7 +52,7 @@
 * TRF now uses `truvari.entry_variant_type` instead of trying to use `pysam.VariantRecord.info["SVLEN"]`
 directly which allows greater flexibility.
 * vcf2df now parses fields with `Number=\d` (e.g. 2+), which is a valid description
-* `truvari.seqsim` is now case insensitive (see [#128](../issues/128))
+* `truvari.seqsim` is now case insensitive (see [#128](https://github.com/ACEnglish/truvari/issues/128))
 * Collapse option to skip consolidation of genotype information so kept alleles are unaltered
 * `truvari anno dpcnt --present` will only count the depths of non ./. variants
 * New collapse annotation `NumConsolidate` records how many FORMATs were consolidated
