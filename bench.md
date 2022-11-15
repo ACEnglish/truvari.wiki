@@ -3,7 +3,7 @@ Quick start
 ===========
 Run this command where base is your 'truth set' SVs and comp is the comparison set of SVs.
 ```bash
-truvari bench -b base_calls.vcf -c comp_calls.vcf -f reference.fa -o output_dir/
+truvari bench -b base_calls.vcf -c comp_calls.vcf -o output_dir/
 ```
 
 Outputs
@@ -57,7 +57,6 @@ Here is a rundown of each matching parameter.
 <table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
 <tr><td>refdist</td>         <td>500</td>    <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
 <tr><td>pctsim</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Sequences of Variants" below.</td></tr>
-<tr><td>unroll</td>          <td>False</td>  <td>Use the unroll technique for sequence comparison. See "Comparing Sequences of Variants" below.</td></tr>
 <tr><td>pctsize</td>         <td>0.7</td>    <td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
 <tr><td>pctovl</td>          <td>0.0</td>    <td>Ratio of two calls' (overlapping bases)/(longest span)</td></tr>
 <tr><td>typeignore</td>      <td>False</td>  <td>Types don't need to match to compare calls.</td></tr>
