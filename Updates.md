@@ -1,13 +1,14 @@
 # Truvari 4.0
 *In Progress*
 
-In order to keep Truvari user friendly we have made changes to the UI. Namely, we've updated some default parameters and some command-line arguments. There are also new tools and how a couple of tools work has changed. Therefore, we decided to bump to a new major release instead of calling this v3.6. If you're using Truvari in any kind of production capacity, be sure to test your pipeline before moving to v4.0.
+In order to keep Truvari user friendly we have made changes to the UI. Namely, we've updated some default parameters, some command-line arguments, and some outputs. There are also a few new tools and how a couple of tools work has changed. Therefore, we decided to bump to a new major release instead of calling this v3.6. If you're using Truvari in any kind of production capacity, be sure to test your pipeline before moving to v4.0.
 
 * `bench`
   * [Unroll](../bench#unroll) is now the default comparison approach. 
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
   * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again.
+  * Output VCFs are sorted/compressed/indexed
 * New `refine` command for refining benchmarking results. [Details](../refine)
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
