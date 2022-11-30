@@ -7,7 +7,8 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * [Unroll](../bench#unroll) is now the default comparison approach. 
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
-* New [rebench](../rebench) command for refining benchmarking results.
+  * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again.
+* New `refine` command for refining benchmarking results. [Details](../refine)
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
   * `--multisample` is removed. Now automatically add all samples with `--format`
