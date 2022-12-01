@@ -243,3 +243,14 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 ============
 
 Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctsim 0`
+
+Controlling the number of matches
+=================================
+
+There are multiple ways to control how many matches variants are allowed: defaults, `--multimatch`, and `--gtcomp`. To help understand what these options mean, let's imagine we have three variants: baseA, compB, and compC. Our baseA matches to both compB and compC over the provided thresholds, but its similarity to compB is higher.  
+
+By default, Truvari allows each variant to match up-to 1 other variant. So in our example, compC will be considered a false-positive since its mate (baseA) is already paired with compB.
+
+When using the `--multimatch` parameter, each variant can match any other variant any number of times. So compC will be considered a true-positive since its similarity to baseA is over the thresholds.
+
+When using the `--gtcomp` parameter, the genotypes are considered when checking if a call can match multiple variants. Essentially a variant is allowed to participate in as many matches as its allele count (AC). Therefore a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. If you're using `--gtcomp` and don't want to be penalized for homozygous reference calls always being false positive/negative, you can simply exclude them with the `--no-ref` parameter. 
