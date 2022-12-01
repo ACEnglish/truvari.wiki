@@ -17,8 +17,6 @@ Truvari bench creates an output directory with the following files.
 <tr><td>summary.json</td><td>Json output of performance stats</td></tr>
 <tr><td>params.json</td><td>Json output of parameters used</td></tr>
 <tr><td>log.txt</td><td>Run's logging output</td></tr>
-<tr><td>giab_report.txt</td><td>(optional) Summary of GIAB benchmark calls. See "Using the GIAB Report" below.</td></tr>
-<tr><td>giab.jl</td><td>(optional) DataFrame of benchmark results.</td></tr>
 </table>
 
 summary.json
@@ -151,20 +149,6 @@ Definition of annotations added to vcfs
 </table>
 
 See [[MatchIds wiki|MatchIds]] for details.
-
-Using the GIAB Report
-=====================
-
-When running against the GIAB SV benchmark (link below), you can automatically add a text `giab_report.txt` to the output directory containing calls summarized by the GIAB VCF's SVTYPE, SVLEN, Technology, and Repeat annotations. This also adds a DataFrame `giab.jl` (similar to running `truvari vcf2df --bench-dir`).
-
-See the [Recipes Discussions](https://github.com/spiralgenetics/truvari/discussions/categories/vcf2df-recipes) on how make interesting summaries and plots.
-
-While Truvari can use other benchmark sets, this formatted report currently only works with GIAB SV v0.5 and v0.6. Work
-will need to be done to ensure Truvari can parse future GIAB SV releases.
-
-[GIAB v0.6 Download Link](https://bit.ly/2SlWYbB)
-
-ftp://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/analysis/NIST_SVs_Integration_v0.6/
 
 Include Bed & VCF Header Contigs 
 ================================
