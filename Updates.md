@@ -7,8 +7,9 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * [Unroll](../bench#unroll) is now the default comparison approach. 
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
-  * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again.
+  * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again
   * Output VCFs are sorted/compressed/indexed
+  * `--gtcomp` no longer enforces exact genotype matches but allows homozygous variants to find two het matches [details](../bench#gtcomp)
 * New `refine` command for refining benchmarking results. [Details](../refine)
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
