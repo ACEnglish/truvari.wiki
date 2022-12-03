@@ -16,13 +16,15 @@ To build Truvari directly, clone the repository and switch to a specific tag.
 ```
 git clone https://github.com/spiralgenetics/truvari.git
 git checkout tags/v3.0.0
-python3 setup.py install
+python3 -m pip install .
 ```
+
 To see a list of all available tags, run:
 ```
 git tag -l
 ```
-If you have an older clone of the repository, but don't see the version you're looking for in tags, make sure to pull the latest changes:
+
+If you have an older clone of the repository and don't see the version you're looking for in tags, make sure to pull the latest changes:
 ```
 git pull
 git fetch --all --tags
