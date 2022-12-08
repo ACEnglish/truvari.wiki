@@ -14,6 +14,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
   * `--multisample` is removed. Now automatically add all samples with `--format`
+  * key index column removed and replaced by chrom, start, end. Makes rows easier to read and easier to work with e.g. pyranges
 * `anno`
   * Simplified ui. Commands that work on a single VCF and can stream (stdin/stdout) no longer use `--input` but a positional argument.
 * backend
