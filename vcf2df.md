@@ -1,4 +1,7 @@
 We enjoy using [pandas](https://pandas.pydata.org/)/[seaborn](https://seaborn.pydata.org/) for python plotting, so we've made the command `truvari vcf2df`. This will turn a VCF into a pandas DataFrame and save it to a file using joblib. The resulting DataFrame will always have the columns:
+* chrom: variant chromosome
+* start: 0-based start from pysam.VariantRecord.start
+* end: 0-based end from pysam.VariantRecord.stop
 * id : VCF column ID
 * svtype : SVTYPE as determined by `truvari.entry_variant_type`
 * svlen : SVLEN as determined by `truvari.entry_size`
@@ -6,8 +9,6 @@ We enjoy using [pandas](https://pandas.pydata.org/)/[seaborn](https://seaborn.py
 * qual : VCF column QUAL
 * filter : VCF column FILTER
 * is_pass : boolean of if the filter is empty or PASS
-
-Additionally, the DataFrame is assigned an index of a description of the variant `CHROM:START-STOP.ALT`. This enables operations such as `pandas.DataFrame.join` to assist set operations on variants.
 
 Optionally, `vcf2df` can attempt to pull `INFO` and `FORMAT` fields from the VCF and put each field into the DataFrame as a new column. For FORMAT fields, the VCF header definition's `Number` is considered and multiple columns may be added. For example, the `AD` field, typically holding Allele Depth has `Number=A`, indicating that there will be one value for each allele. Truvari assumes that all VCFs hold one allele per-line, so there are only 2 alleles described per-line, the reference and alternate allele. Therefore, two columns are added to the DataFrame, `AD_ref` and `AD_alt` corresponding to the 0th and 1st values from the AD field's list of values. Similarity, for PL (genotype likelihood) with `Number=G`, there's three values and columns are created named `PL_ref`, `PL_het`, `PL_hom`. 
 
@@ -50,8 +51,13 @@ df = pd.concat(dfs)
 joblib.dump(df, "results.jl")
 ```
 
+To facilitate range queries, PyRanges is helpful. `vcf2df` results can be parsed quickly by pyranges with the command:
+```python
+result = pyranges.PyRanges(df.rename(columns={'chrom':"Chromosome", "start":"Start", "end":"End"}))
 ```
-usage: vcf2df [-h] [-b] [-i] [-f] [-s SAMPLE] [-m] [-S] [-c {0,1,2,3,4,5,6,7,8}] [--debug] VCF JL
+
+```
+usage: vcf2df [-h] [-b] [-i] [-f] [-s SAMPLE] [-n] [-S] [-c LVL] [--debug] VCF JL
 
 Takes a vcf and creates a data frame. Can parse a bench output directory
 
@@ -66,7 +72,7 @@ optional arguments:
   -f, --format          Attempt to put the FORMAT fileds into the dataframe
   -s SAMPLE, --sample SAMPLE
                         SAMPLE name to parse when building columns for --format
-  -m, --multisample     Parse multiple samples. Splits -s by comma. Sample column names will be flattened
+  -n, --no-prefix       Don't prepend sample name to format columns
   -S, --skip-compression
                         Skip the attempt to optimize the dataframe's size
   -c LVL, --compress LVL
