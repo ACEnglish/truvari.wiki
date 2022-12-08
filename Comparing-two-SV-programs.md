@@ -22,7 +22,7 @@ The simplest way to compare the programs is to get the intersection of TPbase ca
 ```bash
 truvari consistency cmp_A/tp-base.vcf cmp_B/tp-base.vcf
 ```
-See [consistency wiki](../consistency) for details on the report created.
+See [[consistency wiki|consistency]] for details on the report created.
 
 Below are older notes to manually create a similar report to what one can make using `truvari consistency`
 
