@@ -21,14 +21,15 @@ This will add an INFO tag `GCPCT` to each element in a VCF of the GC percent of 
 
 For deletions, this is the GC percent of the reference range of the call. For insertions, the ALT sequence is analyzed.
 ```
-usage: gcpct [-h] [-i INPUT] [-o OUTPUT] -r REFERENCE
+usage: gcpct [-h] [-o OUTPUT] -r REFERENCE [input]
 
 Annotates GC content of SVs
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate (stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
   -r REFERENCE, --reference REFERENCE
@@ -39,14 +40,15 @@ optional arguments:
 This will add an INFO tag `GTCNT` to each element in a VCF with the count of genotypes found across all samples. The value is a list of Counts of genotypes for the allele across all samples (UNK, REF, HET, HOM). This is most useful for pVCFs.
 
 ```
-usage: gtcnt [-h] [-i INPUT] [-o OUTPUT]
+usage: gtcnt [-h] [-o OUTPUT] [input]
 
 Annotates GTCounts of alleles
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate (stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
 ```
@@ -55,6 +57,40 @@ optional arguments:
 Adds a tandem-repeat annotation to each entry in your VCF.
 
 Recently refactored in v3.5-dev. Documentation in progress
+```
+usage: trf [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS] -r REPEATS -f REFERENCE [-s MOTIF_SIMILARITY]
+           [-m MIN_LENGTH] [-R] [--no-estimate] [-C CHUNK_SIZE] [-t THREADS] [--debug]
+
+Intersect vcf with reference tandem repeats and annotate
+variants with the best fitting repeat motif and its copy number
+relative to the reference
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        VCF to annotate
+  -o OUTPUT, --output OUTPUT
+                        Output filename (stdout)
+  -e EXECUTABLE, --executable EXECUTABLE
+                        Path to tandem repeat finder (trf409.linux64)
+  -T TRF_PARAMS, --trf-params TRF_PARAMS
+                        Default parameters to send to trf (3 7 7 80 5 40 500 -h -ngs)
+  -r REPEATS, --repeats REPEATS
+                        Reference repeat annotations
+  -f REFERENCE, --reference REFERENCE
+                        Reference fasta file
+  -s MOTIF_SIMILARITY, --motif-similarity MOTIF_SIMILARITY
+                        Motif similarity threshold (0.9)
+  -m MIN_LENGTH, --min-length MIN_LENGTH
+                        Minimum size of entry to annotate (50)
+  -R, --regions-only    Only write variants within --repeats regions (False)
+  --no-estimate         Skip INS estimation procedure and run everything through TRF. (False)
+  -C CHUNK_SIZE, --chunk-size CHUNK_SIZE
+                        Size (in mbs) of reference chunks for parallelization (5)
+  -t THREADS, --threads THREADS
+                        Number of threads to use (1)
+  --debug               Verbose logging
+```
 
 # truvari anno grm
 
@@ -82,17 +118,18 @@ The suffixes are:
 For example, "aup_avg_q", is the alternate's upstream breakend kmer's average mapping quality score.
 
 ```
-usage: grm [-h] -i INPUT -r REFERENCE [-o OUTPUT] [-k KMERSIZE] [-m MIN_SIZE]
-           [-t THREADS] [--debug]
+usage: grm [-h] -i INPUT -r REFERENCE [-R REGIONS] [-o OUTPUT] [-k KMERSIZE] [-m MIN_SIZE] [-t THREADS] [--debug]
 
 Maps graph edge kmers with BWA to assess Graph Reference Mappability
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -i INPUT, --input INPUT
                         Input VCF
   -r REFERENCE, --reference REFERENCE
                         BWA indexed reference
+  -R REGIONS, --regions REGIONS
+                        Bed file of regions to parse (None)
   -o OUTPUT, --output OUTPUT
                         Output dataframe (results.jl)
   -k KMERSIZE, --kmersize KMERSIZE
@@ -100,20 +137,19 @@ optional arguments:
   -m MIN_SIZE, --min-size MIN_SIZE
                         Minimum size of variants to map (25)
   -t THREADS, --threads THREADS
-                        Number of threads (48)
+                        Number of threads (1)
   --debug               Verbose logging
 ```
 
 # truvari anno repmask
 
 ```
-usage: repmask [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-m MIN_LENGTH]
-               [-M MAX_LENGTH] [-t THRESHOLD] [-p PARAMS] [-T THREADS]
+usage: repmask [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-m MIN_LENGTH] [-M MAX_LENGTH] [-t THRESHOLD] [-p PARAMS] [-T THREADS]
                [--debug]
 
  Wrapper around RepeatMasker to annotate insertion sequences in a VCF
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -i INPUT, --input INPUT
                         VCF to annotate (None)
@@ -128,11 +164,10 @@ optional arguments:
   -t THRESHOLD, --threshold THRESHOLD
                         Threshold for pct of allele covered (0.8)
   -p PARAMS, --params PARAMS
-                        Default parameter string to send to RepeatMasker (-pa
-                        {threads} -e hmmer -species human -lcambig -nocut -div
-                        50 -no_id -s {fasta})
+                        Default parameter string to send to RepeatMasker (-pa {threads} -qq -e hmmer -species human -lcambig
+                        -nocut -div 50 -no_id -s {fasta})
   -T THREADS, --threads THREADS
-                        Number of threads to use (48)
+                        Number of threads to use (1)
   --debug               Verbose logging
 ```
 
@@ -143,7 +178,7 @@ Taking the Allele’s sequence, remap it to the reference and annotate based on 
 ![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/remap_example.png)
 
 ```
-usage: remap [-h] [-i INPUT] -r REFERENCE [-o OUTPUT] [-m MINLENGTH] [-t THRESHOLD] [-d DIST] [-H HITS] [--debug]
+usage: remap [-h] -r REFERENCE [-o OUTPUT] [-m MINLENGTH] [-t THRESHOLD] [-d DIST] [-H HITS] [--debug] [input]
 
 Remap VCF'S alleles sequence to the reference to annotate REMAP
 
@@ -158,10 +193,11 @@ Which alleles and alignments to consider can be altered with:
 (a.k.a. alignments back to the source sequence) (10)
 - --threshold : Minimum percent of allele's sequence used by alignment to be considered (.8)
 
-optional arguments:
+positional arguments:
+  input                 Input VCF (/dev/stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        Input VCF (/dev/stdin)
   -r REFERENCE, --reference REFERENCE
                         BWA indexed reference
   -o OUTPUT, --output OUTPUT
@@ -182,7 +218,7 @@ usage: hompct [-h] -i INPUT [-o OUTPUT] [-b BUFFER] [-m MINANNO] [-M MAXGT] [-c 
 Calcluate the the Hom / (Het + Hom) of variants in the region of SVs
 Requires the VCF to contain SVs beside SNPs/Indels
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   -i INPUT, --input INPUT
                         Compressed, indexed VCF to annotate
@@ -202,7 +238,7 @@ optional arguments:
 # truvari anno numneigh
 
 ```
-usage: numneigh [-h] [-i INPUT] [-o OUTPUT] [-r REFDIST] [-s SIZEMIN] [--passonly] [--debug]
+usage: numneigh [-h] [-o OUTPUT] [-r REFDIST] [-s SIZEMIN] [--passonly] [--debug] [input]
 
 For every call within size boundaries,
 Add NumNeighbors info field of how many calls are within the distance
@@ -214,10 +250,11 @@ For example,
     nn:  1 2 1   0    1 1
     id:  0 0 0   1    2 2
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate
   -o OUTPUT, --output OUTPUT
                         Output vcf (stdout)
   -r REFDIST, --refdist REFDIST
@@ -244,22 +281,19 @@ How SVTYPE is determined:
 - Otherwise, assume 'UNK'
 
 ```
-usage: svinfo [-h] [-i INPUT] [-o OUTPUT] [-m MINSIZE]
+usage: svinfo [-h] [-o OUTPUT] [-m MINSIZE] [input]
 
 Adds SVTYPE and SVLEN INFO fields
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate (stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
   -m MINSIZE, --minsize MINSIZE
                         Minimum size of entry to annotate (50)
-  -s SIZEMIN, --sizemin SIZEMIN
-                        Minimum variant size to consider for annotation (50)
-  --passonly            Only count calls with FILTER == PASS
-  --debug               Verbose logging
 ```
 
 # truvari anno bpovl
@@ -316,19 +350,21 @@ Similar to tabix, `bpovl` has presets for known file types like bed and gff. But
 has arguments `-s 0 -b 1 -e 2  -c #`.
 
 ```
-usage: bpovl [-h] [-i INPUT] -a ANNO -o OUTPUT [--spanmin SPANMIN] [--spanmax SPANMAX]
-             [-p {bed,gff}] [-c COMMENT] [-s SEQUENCE] [-b BEGIN] [-e END] [-1]
+usage: bpovl [-h] -a ANNO -o OUTPUT [--sizemin SIZEMIN] [--spanmax SPANMAX] [-p {bed,gff}] [-c COMMENT] [-s SEQUENCE] [-b BEGIN]
+             [-e END] [-1]
+             [input]
 
 Creates intersection of features in an annotation file with SVs' breakpoints and overlap
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate (stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
   -a ANNO, --anno ANNO  Tab-delimited annotation file
   -o OUTPUT, --output OUTPUT
                         Output joblib DataFrame
-  --spanmin SPANMIN     Minimum span of SVs to annotate (50)
+  --sizemin SIZEMIN     Minimum size of variant to annotate (50)
   --spanmax SPANMAX     Maximum span of SVs to annotate (50000)
 
 Annotation File Arguments:
@@ -350,16 +386,17 @@ deviation) number of variants as 'dense'. Outputs a joblib DataFrame with column
 `chrom, start, end, count, anno`.
 
 ```
-usage: density [-h] -g GENOME [-i INPUT] -o OUTPUT [-m MASK] [-w WINDOWSIZE] [-t THRESHOLD]
+usage: density [-h] -g GENOME -o OUTPUT [-m MASK] [-w WINDOWSIZE] [-t THRESHOLD] [input]
 
 Identify 'dense' and 'sparse' variant windows of the genome
 
-optional arguments:
+positional arguments:
+  input                 Input VCF (/dev/stdin)
+
+options:
   -h, --help            show this help message and exit
   -g GENOME, --genome GENOME
                         Genome bed file
-  -i INPUT, --input INPUT
-                        Input VCF (/dev/stdin)
   -o OUTPUT, --output OUTPUT
                         Output joblib DataFrame
   -m MASK, --mask MASK  Mask bed file
@@ -374,14 +411,15 @@ optional arguments:
 For multi-sample VCFs, it is often useful to have summarized depth (DP) information across samples per-variant. This adds a `INFO/DPCNT` with counts of how many samples have `FORMAT/DP` for each of the user-defined bins. Bins are incremented using `bisect` e.g. `pos = bisect.bisect(bins, dp); bins[pos] += 1;
 
 ```
-usage: dpcnt [-h] [-i INPUT] [-b BINS] [--no-ad] [-p] [-o OUTPUT]
+usage: dpcnt [-h] [-b BINS] [--no-ad] [-p] [-o OUTPUT] [input]
 
 Quick utility to count how many samples have >= Nx coverage per-variant
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate (stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
   -b BINS, --bins BINS  Coverage bins to bisect left the counts (0,5,10,15)
   --no-ad               Skip adding ADCNT bins
   -p, --present         Only count sites with present (non ./.) genotypes
@@ -392,15 +430,16 @@ optional arguments:
 # truvari anno lcr
 
 ```
-usage: lcr [-h] [-i INPUT] [-o OUTPUT]
+usage: lcr [-h] [-o OUTPUT] [input]
 
 Annotate low complexity region entropy score for variants
 Credit: https://jszym.com/blog/dna_protein_complexity/
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate (stdin)
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate (stdin)
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
 ```
@@ -410,19 +449,20 @@ optional arguments:
 Add INFO tags of allele frequency annotations for groups of samples. For every group in `--labels` tab-delimited file, calculate the AF,MAF,ExcHet,HWE,MAC,AC for the samples in the group. Adds INFO tags with suffix of the group identifier (e.g. `AF_EAS`). `--strict` will hard fail if there are samples in the `--labels` not present in the vcf header.
 
 ```
-usage: grpaf [-h] -i INPUT [-o OUTPUT] -l LABELS [-t TAGS] [--strict] [--debug]
+usage: grpaf [-h] [-o OUTPUT] -l LABELS [-t TAGS] [--strict] [--debug] [input]
 
 Add allele frequency annotations for subsets of samples
 
-optional arguments:
+positional arguments:
+  input                 VCF to annotate
+
+options:
   -h, --help            show this help message and exit
-  -i INPUT, --input INPUT
-                        VCF to annotate
   -o OUTPUT, --output OUTPUT
                         Output filename (stdout)
   -l LABELS, --labels LABELS
                         Tab-delimited file of sample and group
-  -t TAGS, --tags TAGS  Comma-separated list of tags to add from AF,MAF,ExcHet,HWE,MAC,AC (all)
+  -t TAGS, --tags TAGS  Comma-separated list of tags to add from AF,MAF,ExcHet,HWE,MAC,AC,AN (all)
   --strict              Exit if sample listed in labels is not present in VCF (False)
   --debug               Verbose logging
 ```
