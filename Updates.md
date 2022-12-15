@@ -19,6 +19,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Simplified ui. Commands that work on a single VCF and can stream (stdin/stdout) no longer use `--input` but a positional argument.
 * `consistency`
   * Slight speed improvement
+  * Better json output format
 * backend
   * Functional tests reorganization
   * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
