@@ -1,9 +1,6 @@
 # Citing Truvari
 
-Pre-print on Biorxiv while in submission:
-
-Truvari: Refined Structural Variant Comparison Preserves Allelic Diversity  
-doi: https://doi.org/10.1101/2022.02.21.481353
+English, A.C., Menon, V.K., Gibbs, R.A. et al. Truvari: refined structural variant comparison preserves allelic diversity. Genome Biol 23, 271 (2022). https://doi.org/10.1186/s13059-022-02840-6
 
 # Citations
 
