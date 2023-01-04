@@ -10,7 +10,7 @@ Outputs
 =======
 Truvari bench creates an output directory with the following files.
 <table><tr><th>File</th><th>Description</th>
-<tr><td>tp-call.vcf</td><td>Annotated true positive calls from the comparison VCF</td></tr>
+<tr><td>tp-comp.vcf</td><td>Annotated true positive calls from the comparison VCF</td></tr>
 <tr><td>tp-base.vcf</td><td>Annotated true positive calls form the base VCF</td></tr>
 <tr><td>fp.vcf</td><td>False positive calls from comparison</td></tr>
 <tr><td>fn.vcf</td><td>False negative calls from base</td></tr>
@@ -25,16 +25,16 @@ The following stats are generated for benchmarking your call set and written to 
 
 <table><tr><th>Metric</th>  <th>Definition</th>
 <tr><td>TP-base</td>        <td>Number of matching calls from the base vcf</td></tr>
-<tr><td>TP-call</td>        <td>Number of matching calls from the comp vcf</td></tr>
+<tr><td>TP-comp</td>        <td>Number of matching calls from the comp vcf</td></tr>
 <tr><td>FP</td>             <td>Number of non-matching calls from the comp vcf</td></tr>
 <tr><td>FN</td>             <td>Number of non-matching calls from the base vcf</td></tr>
 <tr><td>precision</td>      <td>TP-call / (TP-call + FP)</td></tr>
 <tr><td>recall</td>         <td>TP-base / (TP-base + FN)</td></tr>
 <tr><td>f1</td>             <td>2 * ((recall * precision) / (recall + precision))</td></tr>
 <tr><td>base cnt</td>       <td>Number of calls in the base vcf</td></tr>
-<tr><td>call cnt</td>       <td>Number of calls in the comp vcf</td></tr>
-<tr><td>TP-call_TP-gt</td>  <td>TP-call with genotype match</td></tr>
-<tr><td>TP-call_FP-gt</td>  <td>TP-call without genotype match</td></tr>
+<tr><td>comp cnt</td>       <td>Number of calls in the comp vcf</td></tr>
+<tr><td>TP-comp_TP-gt</td>  <td>TP-call with genotype match</td></tr>
+<tr><td>TP-comp_FP-gt</td>  <td>TP-call without genotype match</td></tr>
 <tr><td>TP-base_TP-gt</td>  <td>TP-base with genotype match</td></tr>
 <tr><td>TP-base_FP-gt</td>  <td>TP-base without genotype match</td></tr>
 <tr><td>gt_concordance</td> <td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
