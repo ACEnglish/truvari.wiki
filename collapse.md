@@ -2,7 +2,7 @@
 
 Example
 =======
-To start, we merge multiple VCFs (each with their own sample) via: 
+To start, we merge multiple VCFs (each with their own sample) and ensure there are no multi-allelic entries via: 
 ```bash
 bcftools merge -m none one.vcf.gz two.vcf.gz | bgzip > merge.vcf.gz
 ```
