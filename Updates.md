@@ -13,6 +13,8 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
 * New `refine` command for refining benchmarking results. [Details](../refine)
+* `collapse`
+  * Renamed `--pctsim` parameter to `--pctseq`
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
   * `--multisample` is removed. Now automatically add all samples with `--format`
