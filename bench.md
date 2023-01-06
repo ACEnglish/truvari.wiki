@@ -45,7 +45,7 @@ Matching Parameters
 ===================
 Picking matching parameters can be more of an art than a science. It really depends on the precision of your callers and the tolerance you wish to allow them such that it is a fair comparison.
 
-For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy' boundaries, and don't report the exact deleted sequence but only varying regions. So thresholds of `pctsim=0`, `pctsize=.5`, `pctovl=.5`, `refdist=1000` may seem fair.
+For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy' boundaries, and don't report the exact deleted sequence but only varying regions. So thresholds of `pctseq=0`, `pctsize=.5`, `pctovl=.5`, `refdist=1000` may seem fair.
 
 [BioGraph](https://github.com/spiralgenetics/biograph) and many long-read callers report precise breakpoints and full alternate allele sequences. When benchmarking those results, we want to ensure our accuracy by using the stricter default thresholds.
 
@@ -54,7 +54,7 @@ If you're still having trouble picking thresholds, it may be beneficial to do a 
 Here is a rundown of each matching parameter.
 <table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
 <tr><td>refdist</td>         <td>500</td>    <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
-<tr><td>pctsim</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Sequences of Variants" below.</td></tr>
+<tr><td>pctseq</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Sequences of Variants" below.</td></tr>
 <tr><td>pctsize</td>         <td>0.7</td>    <td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
 <tr><td>pctovl</td>          <td>0.0</td>    <td>Ratio of two calls' (overlapping bases)/(longest span)</td></tr>
 <tr><td>typeignore</td>      <td>False</td>  <td>Types don't need to match to compare calls.</td></tr>
@@ -96,7 +96,7 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
   variants have 0.6 reciprocial overlap
 
 
---pctsim PCTSIM (0.7)
+--pctseq PCTSEQ (0.7)
   Min percent allele sequence similarity
 
     A-CTG-ACTG
@@ -110,7 +110,7 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
 Comparing VCFs without sequence resolved calls
 ==============================================
 
-If the base or comp vcfs do not have sequence resolved calls, simply set `--pctsim=0` to turn off
+If the base or comp vcfs do not have sequence resolved calls, simply set `--pctseq=0` to turn off
 sequence comparison. The `--reference` does not need to be set when not using sequence comparison.
 
 Difference between --sizemin and --sizefilt
@@ -136,7 +136,7 @@ Definition of annotations added to vcfs
 ==========================================
 <table>
 <tr><th>Anno                   </th><th>Definition</th></tr>
-<tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((pctsim + pctsize + pctovl) / 3 * 100)`</td></tr>
+<tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((pctseq + pctsize + pctovl) / 3 * 100)`</td></tr>
 <tr><td>PctSeqSimilarity       </td><td>Pct sequence similarity between this variant and its closest match</td></tr>
 <tr><td>PctSizeSimilarity      </td><td>Pct size similarity between this variant and its closest match</td></tr>
 <tr><td>PctRecOverlap          </td><td>Percent reciprocal overlap percent of the two calls</td></tr>
@@ -242,7 +242,7 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 --dup-to-ins
 ============
 
-Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctsim 0`
+Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctseq 0`
 
 Controlling the number of matches
 =================================
