@@ -31,9 +31,9 @@ Combine the TPs within each report
 
 ```bash
 cd cmp_A/
-paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-call.vcf) > combined_tps.txt
+paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-comp.vcf) > combined_tps.txt
 cd ../cmp_B/
-paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-call.vcf) > combined_tps.txt
+paste <(grep -v "#" tp-base.vcf) <(grep -v "#" tp-comp.vcf) > combined_tps.txt
 ```
 
 Grab the FNs missed by only one program
