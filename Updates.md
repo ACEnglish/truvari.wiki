@@ -11,6 +11,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Output VCFs are sorted/compressed/indexed
   * `--gtcomp` no longer enforces exact genotype matching but allows homozygous variants to find two het matches [details](../bench#controlling-the-number-of-matches)
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
+  * Renamed `--pctsim` parameter to `--pctseq`
 * New `refine` command for refining benchmarking results. [Details](../refine)
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
@@ -26,6 +27,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
 * general
   * Fix for off-by-one errors when using pyintervaltree. See [ticket](https://github.com/ACEnglish/truvari/issues/137)
+  * Improved developer documentation. See [readthedocs](https://truvari.readthedocs.io/)
 
 # Truvari 3.5
 *August 27, 2022*
