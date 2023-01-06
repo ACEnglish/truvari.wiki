@@ -1,7 +1,7 @@
 # Truvari 4.0
 *In Progress*
 
-In order to keep Truvari user friendly we have made changes to the UI. Namely, we've updated some default parameters, some command-line arguments, and some outputs. There are also a few new tools and how a couple of tools work has changed. Therefore, we decided to bump to a new major release instead of calling this v3.6. If you're using Truvari in any kind of production capacity, be sure to test your pipeline before moving to v4.0.
+In order to keep Truvari user friendly we have made changes to the UI. Namely, we've updated some default parameters, some command-line arguments, and some outputs. There are also a few new tools and how a couple of tools work has changed. Therefore, we decided to bump to a new major release. If you're using Truvari in any kind of production capacity, be sure to test your pipeline before moving to v4.0.
 
 * `bench`
   * [Unroll](../bench#unroll) is now the default comparison approach. 
