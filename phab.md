@@ -49,7 +49,7 @@ This will compare all variants greater than 1bp ( `-S 1 -s 1` which includes SNP
 ```json
 {
     "TP-base": 5,
-    "TP-call": 5,
+    "TP-comp": 5,
     "FP": 2,
     "FN": 22,
     "precision": 0.7142857142857143,
@@ -84,7 +84,7 @@ Looking at `harmonized_bench/summary.txt` shows:
 ```json
 {
     "TP-base": 8,
-    "TP-call": 8,
+    "TP-comp": 8,
     "FP": 0,
     "FN": 0,
     "precision": 1.0,
