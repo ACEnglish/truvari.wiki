@@ -28,16 +28,16 @@ The following stats are generated for benchmarking your call set and written to 
 <tr><td>TP-comp</td>        <td>Number of matching calls from the comp vcf</td></tr>
 <tr><td>FP</td>             <td>Number of non-matching calls from the comp vcf</td></tr>
 <tr><td>FN</td>             <td>Number of non-matching calls from the base vcf</td></tr>
-<tr><td>precision</td>      <td>TP-call / (TP-call + FP)</td></tr>
+<tr><td>precision</td>      <td>TP-comp / (TP-comp + FP)</td></tr>
 <tr><td>recall</td>         <td>TP-base / (TP-base + FN)</td></tr>
 <tr><td>f1</td>             <td>2 * ((recall * precision) / (recall + precision))</td></tr>
 <tr><td>base cnt</td>       <td>Number of calls in the base vcf</td></tr>
 <tr><td>comp cnt</td>       <td>Number of calls in the comp vcf</td></tr>
-<tr><td>TP-comp_TP-gt</td>  <td>TP-call with genotype match</td></tr>
-<tr><td>TP-comp_FP-gt</td>  <td>TP-call without genotype match</td></tr>
+<tr><td>TP-comp_TP-gt</td>  <td>TP-comp with genotype match</td></tr>
+<tr><td>TP-comp_FP-gt</td>  <td>TP-comp without genotype match</td></tr>
 <tr><td>TP-base_TP-gt</td>  <td>TP-base with genotype match</td></tr>
 <tr><td>TP-base_FP-gt</td>  <td>TP-base without genotype match</td></tr>
-<tr><td>gt_concordance</td> <td>TP-call_TP-gt / (TP-call_TP-gt + TP-call_FP-gt)</td></tr>
+<tr><td>gt_concordance</td> <td>TP-comp_TP-gt / (TP-comp_TP-gt + TP-comp_FP-gt)</td></tr>
 <tr><td>gt_matrix</td>      <td>Base GT x Comp GT Matrix of all Base calls' best, TP match</td></tr>
 </table>
 
