@@ -15,7 +15,7 @@ Optionally, `vcf2df` can attempt to pull `INFO` and `FORMAT` fields from the VCF
 After you've created your benchmarking results with `truvari bench`, you'll often want to plot different views of your results. `vcf2df --bench-dir` can parse a truvari output directory's multiple VCF files and add a 'state' column 
 * state : The truvari state assigned to the variant 
     * tpbase : Parsed from the tp-base.vcf
-    * tp : Parsed from the tp-call.vcf
+    * tp : Parsed from the tp-comp.vcf
     * fp : Parsed from the fp.vcf
     * fn : Parsed from the fn.vcf
 
