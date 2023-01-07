@@ -9,7 +9,8 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Outputs parameters to `params.json`
   * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again
   * Output VCFs are sorted/compressed/indexed
-  * `--gtcomp` no longer enforces exact genotype matching but allows homozygous variants to find two het matches [details](../bench#controlling-the-number-of-matches)
+  * Removed `--gtcomp` and `--multimatch` parameters
+  * New `--pick` parameter to control the number of matches a variant can participate in [details](../bench#controlling-the-number-of-matches)
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
 * New `refine` command for refining benchmarking results. [Details](../refine)
