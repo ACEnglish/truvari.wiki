@@ -145,7 +145,6 @@ Definition of annotations added to vcfs
 <tr><td>SizeDiff               </td><td>Difference in size of base and comp calls</td></tr>
 <tr><td>GTMatch                </td><td>Base/comp calls' Genotypes match</td></tr>
 <tr><td>MatchId                </td><td>Id to help tie base/comp calls together {chunkid}.{baseid}.{compid}</td></tr>
-<tr><td>Multi                  </td><td>Call is false due to non-multimatching</td></tr>
 </table>
 
 See [[MatchIds wiki|MatchIds]] for details.
@@ -247,10 +246,24 @@ Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will
 Controlling the number of matches
 =================================
 
-There are multiple ways to control how many matches variants are allowed: defaults, `--multimatch`, and `--gtcomp`. To help understand what these options mean, let's imagine we have three variants: baseA, compB, and compC. Our baseA matches to both compB and compC over the provided thresholds, but its similarity to compB is higher.  
+How many matches a variant is allowed to participate in is controlled by the `--pick` parameter. The available pickers are `single`, `gtcomp`, and `multi`. 
 
-By default, Truvari allows each variant to match up-to 1 other variant. So in our example, compC will be considered a false-positive since its mate (baseA) is already paired with compB.
+* `single` (the default option) allows each variant to participate in up to one match.  
+* `gtcomp` uses the genotype allele count to control how many matches a variant can have. This means a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. GT ./1 = AC 1.
+* `multi` variants can participate in as many matches as they want.
 
-When using the `--multimatch` parameter, each variant can match any other variant any number of times. So compC will be considered a true-positive since its similarity to baseA is over the thresholds.
+As an example, imagine we have three variants in a pVCF with two samples we want to compare. 
 
-When using the `--gtcomp` parameter, the genotypes are considered when checking if a call can match multiple variants. Essentially a variant is allowed to participate in as many matches as its allele count (AC). Therefore a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. GT ./1 = AC 1. If you're using `--gtcomp` and don't want to be penalized for homozygous reference calls always being false positive/negative, you can simply exclude them with the `--no-ref` parameter. 
+```
+CHROM POS      ID  REF ALT           base comp
+chr20 17785968 ID1 A   ACGCGCGCGCG   1/1  1/0
+chr20 17785968 ID2 A   ACGCGCGCGCGCG 0/0  0/1
+chr20 17785969 ID3 C   CGCGCGCGCGCGC 0/0  1/1
+```
+
+To compare samples inside the same vcf, we'd use the command:
+```bash
+truvari bench -b input.vcf.gz -c input.vcf.gz -o output/ --bSample base --cSample comp --no-ref a
+```
+
+With `single`, ID1 from base would match to ID1 from comp, and ID2 and ID3 would be false positives. With `gtcomp` ID1 is a TP for both base and comp while ID2 would become a true positive. With `multi`, all variants have a corresponding true positive match.
