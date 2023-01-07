@@ -249,7 +249,7 @@ Controlling the number of matches
 How many matches a variant is allowed to participate in is controlled by the `--pick` parameter. The available pickers are `single`, `gtcomp`, and `multi`. 
 
 * `single` (the default option) allows each variant to participate in up to one match.  
-* `gtcomp` uses the genotype allele count to control how many matches a variant can have. This means a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. GT ./1 = AC 1.
+* `ac` uses the genotype allele count to control how many matches a variant can have. This means a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. GT ./1 = AC 1.
 * `multi` variants can participate in as many matches as they want.
 
 As an example, imagine we have three variants in a pVCF with two samples we want to compare. 
@@ -266,4 +266,4 @@ To compare samples inside the same vcf, we'd use the command:
 truvari bench -b input.vcf.gz -c input.vcf.gz -o output/ --bSample base --cSample comp --no-ref a
 ```
 
-With `single`, ID1 from base would match to ID1 from comp, and ID2 and ID3 would be false positives. With `gtcomp` ID1 is a TP for both base and comp while ID2 would become a true positive. With `multi`, all variants have a corresponding true positive match.
+With `single`, ID1 from base would match to ID1 from comp, and ID2 and ID3 would be false positives. With `ac` ID1 is a TP for both base and comp while ID2 would become a true positive. With `multi`, all variants have a corresponding true positive match.
