@@ -24,6 +24,9 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * `consistency`
   * Slight speed improvement
   * Better json output format
+* API
+  * Began a focused effort on improving re-usability of Truvari code.
+  * Entry point to run benchmarking programmatically with [Bench object](https://truvari.readthedocs.io/en/latest/truvari.html#bench).
 * backend
   * Functional tests reorganization
   * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
