@@ -9,37 +9,37 @@ truvari bench -b base_calls.vcf -c comp_calls.vcf -o output_dir/
 Outputs
 =======
 Truvari bench creates an output directory with the following files.
-<table><tr><th>File</th><th>Description</th>
-<tr><td>tp-comp.vcf</td><td>Annotated true positive calls from the comparison VCF</td></tr>
-<tr><td>tp-base.vcf</td><td>Annotated true positive calls form the base VCF</td></tr>
-<tr><td>fp.vcf</td><td>False positive calls from comparison</td></tr>
-<tr><td>fn.vcf</td><td>False negative calls from base</td></tr>
-<tr><td>summary.json</td><td>Json output of performance stats</td></tr>
-<tr><td>params.json</td><td>Json output of parameters used</td></tr>
-<tr><td>log.txt</td><td>Run's logging output</td></tr>
-</table>
+| File         | Description                                           |
+|--------------|-------------------------------------------------------|
+| tp-base.vcf  | Annotated true positive calls form the base VCF       |
+| tp-comp.vcf  | Annotated true positive calls from the comparison VCF |
+| fp.vcf       | False positive calls from comparison                  |
+| fn.vcf       | False negative calls from base                        |
+| summary.json | Json output of performance stats                      |
+| params.json  | Json output of parameters used                        |
+| log.txt      | Run's logging output                                  |
 
 summary.json
 ============
 The following stats are generated for benchmarking your call set and written to summary.json as a json dump.
 
-<table><tr><th>Metric</th>  <th>Definition</th>
-<tr><td>TP-base</td>        <td>Number of matching calls from the base vcf</td></tr>
-<tr><td>TP-comp</td>        <td>Number of matching calls from the comp vcf</td></tr>
-<tr><td>FP</td>             <td>Number of non-matching calls from the comp vcf</td></tr>
-<tr><td>FN</td>             <td>Number of non-matching calls from the base vcf</td></tr>
-<tr><td>precision</td>      <td>TP-comp / (TP-comp + FP)</td></tr>
-<tr><td>recall</td>         <td>TP-base / (TP-base + FN)</td></tr>
-<tr><td>f1</td>             <td>2 * ((recall * precision) / (recall + precision))</td></tr>
-<tr><td>base cnt</td>       <td>Number of calls in the base vcf</td></tr>
-<tr><td>comp cnt</td>       <td>Number of calls in the comp vcf</td></tr>
-<tr><td>TP-comp_TP-gt</td>  <td>TP-comp with genotype match</td></tr>
-<tr><td>TP-comp_FP-gt</td>  <td>TP-comp without genotype match</td></tr>
-<tr><td>TP-base_TP-gt</td>  <td>TP-base with genotype match</td></tr>
-<tr><td>TP-base_FP-gt</td>  <td>TP-base without genotype match</td></tr>
-<tr><td>gt_concordance</td> <td>TP-comp_TP-gt / (TP-comp_TP-gt + TP-comp_FP-gt)</td></tr>
-<tr><td>gt_matrix</td>      <td>Base GT x Comp GT Matrix of all Base calls' best, TP match</td></tr>
-</table>
+| Metric         | Definition                                                 |
+|----------------|------------------------------------------------------------|
+| TP-base        | Number of matching calls from the base vcf                 |
+| TP-comp        | Number of matching calls from the comp vcf                 |
+| FP             | Number of non-matching calls from the comp vcf             |
+| FN             | Number of non-matching calls from the base vcf             |
+| precision      | TP-comp / (TP-comp + FP)                                   |
+| recall         | TP-base / (TP-base + FN)                                   |
+| f1             | 2 * ((recall * precision) / (recall + precision))          |
+| base cnt       | Number of calls in the base vcf                            |
+| comp cnt       | Number of calls in the comp vcf                            |
+| TP-comp_TP-gt  | TP-comp with genotype match                                |
+| TP-comp_FP-gt  | TP-comp without genotype match                             |
+| TP-base_TP-gt  | TP-base with genotype match                                |
+| TP-base_FP-gt  | TP-base without genotype match                             |
+| gt_concordance | TP-comp_TP-gt / (TP-comp_TP-gt + TP-comp_FP-gt)            |
+| gt_matrix      | Base GT x Comp GT Matrix of all Base calls' best, TP match |
 
 Matching Parameters
 ===================
@@ -52,13 +52,14 @@ For example, depth of coverage callers (such as CNVnator) will have very 'fuzzy'
 If you're still having trouble picking thresholds, it may be beneficial to do a few runs of Truvari bench over different values. Start with the strict defaults and gradually increase the leniency. From there, you can look at the performance metrics and manually inspect differences between the runs to find out what level you find acceptable. Truvari is meant to be flexible for comparison. More importantly, Truvari helps one clearly report the thresholds used for reproducibility (see the json at the top of your log.txt).
 
 Here is a rundown of each matching parameter.
-<table><tr><th>Parameter</th><th>Default</th><th>Definition</th>
-<tr><td>refdist</td>         <td>500</td>    <td>Maximum distance comparison calls must be within from base call's start/end</td></tr>
-<tr><td>pctseq</td>          <td>0.7</td>    <td>Edit distance ratio between the REF/ALT haplotype sequences of base and comparison call. See "Comparing Sequences of Variants" below.</td></tr>
-<tr><td>pctsize</td>         <td>0.7</td>    <td>Ratio of min(base_size, comp_size)/max(base_size, comp_size)</td></tr>
-<tr><td>pctovl</td>          <td>0.0</td>    <td>Ratio of two calls' (overlapping bases)/(longest span)</td></tr>
-<tr><td>typeignore</td>      <td>False</td>  <td>Types don't need to match to compare calls.</td></tr>
-</table>
+| Parameter  | Default | Definition |
+|------------|---------|------------|
+| refdist    | 500     | Maximum distance comparison calls must be within from base call's start/end |
+| pctseq     | 0.7     | Edit distance ratio between the REF/ALT haplotype sequences of base and<br>comparison call. See "Comparing Sequences of Variants" below. |
+| pctsize    | 0.7     | Ratio of min(base_size, comp_size)/max(base_size, comp_size) |
+| pctovl     | 0.0     | Ratio of two calls' (overlapping bases)/(longest span) |
+| typeignore | False   | Types don't need to match to compare calls. |
+
 
 Matching Parameter Diagrams
 ===========================
