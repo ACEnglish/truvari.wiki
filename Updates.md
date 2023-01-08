@@ -8,7 +8,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * [Unroll](../bench#unroll) is now the default sequence comparison approach. 
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
-  * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again
+  * Removed `--giabreport`.
   * Output VCFs are sorted/compressed/indexed
   * Removed `--gtcomp` and `--multimatch` parameters
   * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
