@@ -134,20 +134,19 @@ to final statistics.
 
 Definition of annotations added to vcfs
 ==========================================
-<table>
-<tr><th>Anno                   </th><th>Definition</th></tr>
-<tr><td>TruScore	       </td><td>Truvari score for similarity of match. `((pctseq + pctsize + pctovl) / 3 * 100)`</td></tr>
-<tr><td>PctSeqSimilarity       </td><td>Pct sequence similarity between this variant and its closest match</td></tr>
-<tr><td>PctSizeSimilarity      </td><td>Pct size similarity between this variant and its closest match</td></tr>
-<tr><td>PctRecOverlap          </td><td>Percent reciprocal overlap percent of the two calls</td></tr>
-<tr><td>StartDistance          </td><td>Distance of the base call's start from comparison call's start</td></tr>
-<tr><td>EndDistance            </td><td>Distance of the base call's end from comparison call's end</td></tr>
-<tr><td>SizeDiff               </td><td>Difference in size of base and comp calls</td></tr>
-<tr><td>GTMatch                </td><td>Base/comp calls' Genotypes match</td></tr>
-<tr><td>MatchId                </td><td>Id to help tie base/comp calls together {chunkid}.{baseid}.{compid}</td></tr>
-</table>
+| Anno              | Definition |
+|-------------------|-----------------------------------------------------------------------------------------------------------------|
+| TruScore	    | Truvari score for similarity of match. `((pctseq + pctsize + pctovl) / 3 * 100)`                                |
+| PctSeqSimilarity  | Pct sequence similarity between this variant and its closest match                                              |
+| PctSizeSimilarity | Pct size similarity between this variant and its closest match                                                  |
+| PctRecOverlap     | Percent reciprocal overlap percent of the two calls                                                             |
+| StartDistance     | Distance of the base call's start from comparison call's start                                                  |
+| EndDistance       | Distance of the base call's end from comparison call's end                                                      |
+| SizeDiff          | Difference in size of base and comp calls                                                                       |
+| GTMatch           | Base/comp calls' Genotypes match                                                                                |
+| MatchId           | Id to help tie base/comp calls together {chunkid}.{baseid}.{compid} See [[MatchIds wiki|MatchIds]] for details. |
 
-See [[MatchIds wiki|MatchIds]] for details.
+
 
 Include Bed & VCF Header Contigs 
 ================================
