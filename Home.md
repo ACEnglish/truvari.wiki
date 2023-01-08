@@ -27,6 +27,7 @@ Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpre
   - [[phab|phab]]
   - [[refine|refine]]
   - [[segment|segment]]
+  - [[stratify|stratify]]
   - [[vcf2df|vcf2df]]
 - [[Development|Development]]
 - [[Citations|Citations]]
