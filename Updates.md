@@ -5,7 +5,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 
 * New `refine` command for refining benchmarking results. [Details](refine)
 * `bench`
-  * [Unroll](../bench#unroll) is now the default comparison approach. 
+  * [Unroll](../bench#unroll) is now the default sequence comparison approach. 
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
   * Removing `--giabreport`. See _discussion_ or point to _stratify_ to do this again
