@@ -16,6 +16,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Renamed `--pctsim` parameter to `--pctseq`
 * `collapse`
   * Renamed `--pctsim` parameter to `--pctseq`
+  * Speed improvement by short-circuiting during `Matcher.build_match`
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
   * `--multisample` is removed. Now automatically add all samples with `--format`
