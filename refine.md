@@ -25,8 +25,6 @@ To see an example output, look at [test data](https://github.com/ACEnglish/truva
 
 Using `refine.counts.txt`
 ==========================
-             refined       
-Description of the columns. Quick example and figure.
 | Column            | Description                             |
 | ----------------- | --------------------------------------- |
 | chrom             | Region's chromosome                     |
