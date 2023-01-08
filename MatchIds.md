@@ -11,12 +11,12 @@ Where:
  - baseid - The number of the base call from this chunk
  - compid - The number of the comp call from this chunk
 
-Doing basic pairing with MatchIds when results didn't have `--multimatch` is straight forward. For example, to tie tp-base.vcf and tp-comp.vcf calls together, they will have identical MatchIds.
+Doing basic pairing with MatchIds when results didn't use `--pick multi` is straight forward. For example, to tie tp-base.vcf and tp-comp.vcf calls together, they will have identical MatchIds.
 
 MatchIds with `_` for the baseid or compid are calls that were in a chunk without a counterpart (e.g. `5._.0` is the
 first comparison call from the fifth chunk, which had no base calls.)
 
-When using `--multimatch` there can be instances such as:
+When using `--pick multi` there can be instances such as:
 ```
 VCF         MatchId
 tp-base     3.0.0
