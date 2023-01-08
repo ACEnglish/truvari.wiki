@@ -1,10 +1,10 @@
-Truvari only runs on comparing the first alternate allele in the base and comparison calls. If VCFs containing multi-allelic sites:
+Truvari only compares the first alternate allele in VCFs. If a VCF contains multi-allelic sites such as:
 
 ```
 chr2     1948201     .     T     TACAACACGTACGATCAGTAGAC,TCAACACACAACACGTACGATCAGTAGAC     ....
 ```
 
-Pre-process the VCFs with bcftools to get a more complete result:
+Then pre-process the VCFs with bcftools:
 
 ```bash
 bcftools norm -m-any base_calls.vcf.gz | bgzip > base_calls_split.vcf.gz
