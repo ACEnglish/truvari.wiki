@@ -3,6 +3,7 @@
 
 In order to keep Truvari user friendly we have made changes to the UI. Namely, we've updated some default parameters, some command-line arguments, and some outputs. There are also a few new tools and how a couple of tools work has changed. Therefore, we decided to bump to a new major release. If you're using Truvari in any kind of production capacity, be sure to test your pipeline before moving to v4.0.
 
+* New `refine` command for refining benchmarking results. [Details](../refine)
 * `bench`
   * [Unroll](../bench#unroll) is now the default comparison approach. 
   * The `summary.txt` is now named `summary.json`
@@ -13,7 +14,6 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * New `--pick` parameter to control the number of matches a variant can participate in [details](../bench#controlling-the-number-of-matches)
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
-* New `refine` command for refining benchmarking results. [Details](../refine)
 * `collapse`
   * Renamed `--pctsim` parameter to `--pctseq`
 * `vcf2df`
