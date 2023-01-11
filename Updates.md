@@ -14,6 +14,8 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
+  * Fixed bug in `--pick single` where FP/FN weren't getting the correct, highest scoring match reported
+  * Fixed bug in `--pick single|ac` where `INFO/Multi` wasn't being properly applied
 * `collapse`
   * Renamed `--pctsim` parameter to `--pctseq`
   * Runtime reduction by ~40% by short-circuiting during `Matcher.build_match`
@@ -27,6 +29,9 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * `consistency`
   * Slight speed improvement
   * Better json output format
+* `segment`
+  * Added `--passonly` flag
+  * Changed UI, including writing to stdout by default
 * API
   * Began a focused effort on improving re-usability of Truvari code.
   * Entry point to run benchmarking programmatically with [Bench object](https://truvari.readthedocs.io/en/latest/truvari.html#bench).
