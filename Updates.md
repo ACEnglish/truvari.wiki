@@ -32,6 +32,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * `segment`
   * Added `--passonly` flag
   * Changed UI, including writing to stdout by default
+  * Fixed END and 1bp DEL bugs, now adds N to segmented variants' REF, and info fields SVTYPE/SVLEN
 * API
   * Began a focused effort on improving re-usability of Truvari code.
   * Entry point to run benchmarking programmatically with [Bench object](https://truvari.readthedocs.io/en/latest/truvari.html#bench).
