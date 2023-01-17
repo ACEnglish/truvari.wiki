@@ -202,10 +202,6 @@ hap1_seq = ref.get_seq(a1_chrom, start + 1, a1_start).seq + a1_seq + ref.get_seq
 
 Where `a1_seq1` is the longer of the REF or ALT allele.
 
-Future versions of Truvari may take this concept further to reconstruct haplotypes based on phasing information
-between variants in order to allow for more flexibility in complex multi-allelic representations.
-
-
 ## Unroll
 The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
 
