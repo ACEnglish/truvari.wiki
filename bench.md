@@ -257,4 +257,10 @@ To compare samples inside the same vcf, we'd use the command:
 truvari bench -b input.vcf.gz -c input.vcf.gz -o output/ --bSample base --cSample comp --no-ref a
 ```
 
-With `single`, ID1 from base would match to ID1 from comp, and ID2 and ID3 would be false positives. With `ac` ID1 is a TP for both base and comp while ID2 would become a true positive. With `multi`, all variants have a corresponding true positive match.
+This VCF makes different results depending on the `--pick` parameter
+
+| Parameter | ID1 State | ID2 State | ID3 State |
+|-----------|-----------|-----------|-----------|
+| single    |    TP     |   FP      |    FP     |
+| ac        |    TP     |   TP      |    FP     |
+| multi     |    TP     |   TP      |    TP     |
