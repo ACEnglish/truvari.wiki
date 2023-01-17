@@ -237,7 +237,7 @@ Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will
 Controlling the number of matches
 =================================
 
-How many matches a variant is allowed to participate in is controlled by the `--pick` parameter. The available pickers are `single`, `gtcomp`, and `multi`. 
+How many matches a variant is allowed to participate in is controlled by the `--pick` parameter. The available pickers are `single`, `ac`, and `multi`. 
 
 * `single` (the default option) allows each variant to participate in up to one match.  
 * `ac` uses the genotype allele count to control how many matches a variant can have. This means a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. GT ./1 = AC 1.
