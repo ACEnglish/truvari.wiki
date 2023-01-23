@@ -80,16 +80,16 @@ By default, `refine` will use the base/comparison variants from the `bench` resu
 `--regions`
 ===========
 
-This parameter specifies which regions to re-evaluate. If this is not provided, the original `bench` result's `--includebed` is used. If both are `--regions` and `--includebed` are provided, the `--regions` are subset to only those intersecting `--includebed`.
+This parameter specifies which regions to re-evaluate. If this is not provided, the original `bench` result's `--includebed` is used. If both `--regions` and `--includebed` are provided, the `--regions` are subset to only those intersecting `--includebed`.
 
-Note that the larger these regions are the slower MAFFT (used by `phab`) will run. Also, when performing the intersection as described above, there may be edge effects in the reported `refine.summary.json`. For example, if a `--region` partially overlaps an `--includebed` region, you may not be analyzing a subset of calls looked at during the original `bench` run. Therefore, the `*summary.json` should be compared with caution.
-
-`--reference`
-=============
-
-By default, the reference is pulled from the original `bench` result's `params.json`. If reference wasn't used with `bench`, it must be specified with `refine` as it's used to realign variants inside `phab`.
+Note that the larger these regions are the slower MAFFT (used by `phab`) will run. Also, when performing the intersection as described above, there may be edge effects in the reported `refine.variant_summary.json`. For example, if a `--region` partially overlaps an `--includebed` region, you may not be analyzing a subset of calls looked at during the original `bench` run. Therefore, the `*summary.json` should be compared with caution.
 
 `--use-includebed`
 ==================
 
 When intersecting includebed with regions, use includebed coordinates. This is helpful for when the original bench result's `--includebed` boundaries should be used instead of the `--regions`
+
+`--reference`
+=============
+
+By default, the reference is pulled from the original `bench` result's `params.json`. If a reference wasn't used with `bench`, it must be specified with `refine` as it's used by `phab` to realign variants.
