@@ -1,5 +1,3 @@
-Documentation In Progress
-
 As described in the [[phab|phab]] documentation, a constraint on Truvari `bench` finding matches is that there needs to be some consistency in how the variants are represented. To help automate the process of running Truvari `phab` on a benchmarking result, we present the tool `refine`.
 
 Quick Start
