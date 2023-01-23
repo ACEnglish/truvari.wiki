@@ -43,6 +43,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * general
   * Fix for off-by-one errors when using pyintervaltree. See [ticket](https://github.com/ACEnglish/truvari/issues/137)
   * Improved developer documentation. See [readthedocs](https://truvari.readthedocs.io/)
+  * Removed progressbar as it wasn't being used.
 
 # Truvari 3.5
 *August 27, 2022*
