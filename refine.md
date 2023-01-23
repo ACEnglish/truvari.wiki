@@ -64,7 +64,7 @@ These by-region state counts are summarized and written to `refine.region_summar
 | Key         | Definition                                   | Formula                                 |
 |-------------|----------------------------------------------|-----------------------------------------|
 | TP          | True Positive region count                   |                                         |
-| TN          | True Negative regions count                  |                                         |
+| TN          | True Negative region count                   |                                         |
 | FP          | False Positive region count                  |                                         |
 | FN          | False Negative region count                  |                                         |
 | condition P | Regions with base variant(s)                 | TP + FN                                 |
