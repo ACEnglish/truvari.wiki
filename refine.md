@@ -76,6 +76,8 @@ These by-region state counts are summarized and written to `refine.region_summar
 | ACC         | Accuracy                                     | (TP + TN) / (condition P + condition N) |
 | BA          | Balanced Accuracy                            | (TPR + TNR) / 2                         |
 | F1          | f1 score                                     | 2 * ((PPV * TPR) / (PPV + TPR))         |
+| UND         | Regions without an undetermined state        |                                         |
+
 
 Even though PPV is synonymous with precision, we use these abbreviated names when dealing with per-region performance in order to help users differentiate the by-variant performance reports from the by-region performance reports.
 
