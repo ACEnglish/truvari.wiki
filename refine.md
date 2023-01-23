@@ -16,14 +16,15 @@ truvari refine -r subset.bed -f ref.fa result/
 
 Output
 ======
-* `refine.summary.json` - result of re-evaluating calls within the specified regions. Same structure as [[summary.json|bench#summaryjson]]
-* `refine.counts.txt` - Tab-delimited file with per-region variant counts
-* `phab/` - Per-region results from variant re-evaluation
+* `refine.variant_summary.json` - result of re-evaluating calls within the specified regions. Same structure as [[summary.json|bench#summaryjson]]
+* `refine.regions.txt` - Tab-delimited file with per-region variant counts
+* `refine.region_summary.json` - Per-region performance metrics
+* `phab/` - Per-region results from variant re-evaluation (optional)
 * `phab_bench/` - Bench results on the harmonized variants
 
 To see an example output, look at [test data](https://github.com/ACEnglish/truvari/tree/develop/answer_key/refine/refine_output_one)
 
-Using `refine.counts.txt`
+Using `refine.regions.txt`
 ==========================
 | Column            | Description                             |
 | ----------------- | --------------------------------------- |
@@ -39,7 +40,36 @@ Using `refine.counts.txt`
 | out_tp            | Output's true positive comparison count |
 | out_fn            | Outputs false positive count            |
 | out_fp            | Output's false negative count           |
+| state             | True/False state of the region          |
 
+
+Performance by Regions
+======================
+
+Because `truvari phab` can alter variant counts during harmonization, one may wish to assess the performance on a per-region basis rather than the per-variant basis.  In the `refine.regions.txt`, a column `state` will have a TP/FN/FP value as defined by the following rules:
+
+```python
+false_pos = (data['out_fp'] != 0)
+false_neg = (data['out_fn'] != 0)
+any_false = false_pos | false_neg
+
+true_positives = (data['out_tp'] != 0) & (data['out_tpbase'] != 0) & ~any_false
+
+true_negatives = (data[['out_tpbase', 'out_tp', 'out_fn', 'out_fp']] == 0).all(axis=1)
+```
+
+This logic has two edge cases to consider. 1) a region with at least one false-positive and one false-negative will be counted as both a false-positive and a false-negative. 2) Regions within `--refdist` may experience 'variant bleed' where they e.g. have an out_tp, but no other variants because a neighboring region actually contains the the corresponding `out_tpbase`. For the first case, we simply count the region twice and set its state in `refine.regions.txt` to "FP,FN". For the second case, we set the state to 'UNK' and ignore it when calculating the region summary. Future versions may figure out exactly how to handle (prevent?) 'UNK' regions.
+
+These by-region state counts are summarized and written to `refine.region_summary.json`. The definition of metrics inside this json are:
+| Key | Definition                                   | Formula                         |
+| ----| ---------------------------------------------|---------------------------------|
+| PPV | Positive Predictive Value (a.k.a. precision) | TP / (TP + FP)                  |
+| TPR | True Positive Rate (a.k.a. recall)           | TP / (TP + FN)                  |
+| TNR | True Negative Rate (a.k.a. specificity)      | TN / (TN + FP)                  |
+| NPV | Negative Predictive Value                    | TN / (TN + FN)                  |
+| ACC | Accuracy                                     | (TP + TN) / (TP + TN + FP + FN) |
+
+Even though PPV is synonymous with precision, we use these abbreviated names when dealing with per-region performance in order to help users differentiate the by-variant performance reports from the by-region performance reports.
 
 `--use-original`
 ================
