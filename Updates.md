@@ -6,16 +6,16 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * New `refine` command for refining benchmarking results. [Details](refine)
 * `bench`
   * [Unroll](../bench#unroll) is now the default sequence comparison approach. 
+  * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
-  * Output VCFs are sorted/compressed/indexed
+  * Output VCFs are sorted, compressed, and indexed
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
-  * Removed parameters: `--giabreport`, `--gtcomp`,`--multimatch`, `--use-lev`, `--prog`, `--unroll`
-  * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
-  * Fixed bug in `--pick single` where FP/FN weren't getting the correct, highest scoring match reported
-  * Fixed bug in `--pick single|ac` where `INFO/Multi` wasn't being properly applied
+  * Fixed bug where FP/FN weren't getting the correct, highest scoring match reported
+  * Fixed bug where `INFO/Multi` wasn't being properly applied
   * Fixed bug where variants spanning exactly one `--includebed` region were erroneously being counted.
+  * Removed parameters: `--giabreport`, `--gtcomp`,`--multimatch`, `--use-lev`, `--prog`, `--unroll`
 * `collapse`
   * Renamed `--pctsim` parameter to `--pctseq`
   * Runtime reduction by ~40% with short-circuiting during `Matcher.build_match`
