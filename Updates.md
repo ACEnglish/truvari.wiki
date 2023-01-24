@@ -8,18 +8,17 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * [Unroll](../bench#unroll) is now the default sequence comparison approach. 
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
-  * Removed `--giabreport`.
   * Output VCFs are sorted/compressed/indexed
-  * Removed `--gtcomp` and `--multimatch` parameters
-  * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
+  * Removed `--giabreport`, `--gtcomp`,`--multimatch`, `--use-lev`, and `--prog` parameters
+  * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
   * Fixed bug in `--pick single` where FP/FN weren't getting the correct, highest scoring match reported
   * Fixed bug in `--pick single|ac` where `INFO/Multi` wasn't being properly applied
   * Fixed bug where variants spanning exactly one `--includebed` region were erroneously being counted.
 * `collapse`
   * Renamed `--pctsim` parameter to `--pctseq`
-  * Runtime reduction by ~40% by short-circuiting during `Matcher.build_match`
+  * Runtime reduction by ~40% with short-circuiting during `Matcher.build_match`
   * Better output sorting which may allow pipelines to be a little faster.
 * `vcf2df`
   * More granular sizebins for `[0,50)` including better handling of SNPs
@@ -44,7 +43,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * general
   * Fix for off-by-one errors when using pyintervaltree. See [ticket](https://github.com/ACEnglish/truvari/issues/137)
   * Improved developer documentation. See [readthedocs](https://truvari.readthedocs.io/)
-  * Removed progressbar as it wasn't being used.
+  * Removed progressbar and Levenshtein dependencies as they are no longer used.
 
 # Truvari 3.5
 *August 27, 2022*
