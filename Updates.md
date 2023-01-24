@@ -16,6 +16,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Renamed `--pctsim` parameter to `--pctseq`
   * Fixed bug in `--pick single` where FP/FN weren't getting the correct, highest scoring match reported
   * Fixed bug in `--pick single|ac` where `INFO/Multi` wasn't being properly applied
+  * Fixed bug where variants spanning exactly one `--includebed` region were erroneously being counted.
 * `collapse`
   * Renamed `--pctsim` parameter to `--pctseq`
   * Runtime reduction by ~40% by short-circuiting during `Matcher.build_match`
