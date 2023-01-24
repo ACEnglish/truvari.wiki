@@ -11,7 +11,7 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
   * Output VCFs are sorted/compressed/indexed
   * Ambiguous use of 'call' in outputs corrected to 'comp' (e.g. `tp-call.vcf.gz` is now `tp-comp.vcf.gz`)
   * Renamed `--pctsim` parameter to `--pctseq`
-  * Removed `--giabreport`, `--gtcomp`,`--multimatch`, `--use-lev`, and `--prog` parameters
+  * Removed parameters: `--giabreport`, `--gtcomp`,`--multimatch`, `--use-lev`, `--prog`, `--unroll`
   * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
   * Fixed bug in `--pick single` where FP/FN weren't getting the correct, highest scoring match reported
   * Fixed bug in `--pick single|ac` where `INFO/Multi` wasn't being properly applied
