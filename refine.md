@@ -54,6 +54,9 @@ any_false = false_pos | false_neg
 true_positives = (data['out_tp'] != 0) & (data['out_tpbase'] != 0) & ~any_false
 
 true_negatives = (data[['out_tpbase', 'out_tp', 'out_fn', 'out_fp']] == 0).all(axis=1)
+
+condP = (data['out_tpbase'] != 0) | (data['out_fn'] != 0)
+testP = (data['out_tp'] != 0) | (data['out_fp'] != 0)
 ```
 
 This logic has two edge cases to consider. 1) a region with at least one false-positive and one false-negative will be counted as both a false-positive and a false-negative. 2) Regions within `--refdist` may experience 'variant bleed' where they e.g. have an out_tp, but no other variants because a neighboring region actually contains the the corresponding `out_tpbase`. For the first case, we simply count the region twice and set its state in `refine.regions.txt` to "FP,FN". For the second case, we set the state to 'UNK' and ignore it when calculating the region summary. Future versions may figure out exactly how to handle (prevent?) 'UNK' regions.
@@ -65,10 +68,10 @@ These by-region state counts are summarized and written to `refine.region_summar
 | TN          | True Negative region count                   |                                         |
 | FP          | False Positive region count                  |                                         |
 | FN          | False Negative region count                  |                                         |
-| condition P | Regions with base variant(s)                 | TP + FN                                 |
-| condition N | Regions without base variant(s)              | TN + FP                                 |
-| test P      | Regions with comparison variant(s)           | TP + FP                                 |
-| test N      | Regions without comparison variant(s)        | TN + FN                                 |
+| condition P | Regions with base variant(s)                 |                                         |
+| condition N | Regions without base variant(s)              |                                         |
+| test P      | Regions with comparison variant(s)           |                                         |
+| test N      | Regions without comparison variant(s)        |                                         |
 | PPV         | Positive Predictive Value (a.k.a. precision) | TP / test P                             |
 | TPR         | True Positive Rate (a.k.a. recall)           | TP / condition P                        |
 | TNR         | True Negative Rate (a.k.a. specificity)      | TN / condition N                        |
