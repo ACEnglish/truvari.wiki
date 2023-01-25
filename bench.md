@@ -125,10 +125,7 @@ The output vcfs are annotated with INFO fields described above and then sorted, 
 Comparing Sequences of Variants
 ===============================
 
-While many SV overlapping approaches match variants with metrics such as reciprocal overlap and
-start/end distances, few account for the possibility to represent the same sequence change in multiple ways.
-
-Truvari has implemented two approaches to compare variant sequences. The original method is to use the reference context of a pair of variants . The new method is called 'unroll'.
+Truvari has implemented two approaches to compare variant sequences. The default comparison is called 'unroll'. Optionally, a `--reference` can be provided and Truvari will use the reference context of a pair of variants for comparison.
 
 ## Reference context
 For the reference context method, consider a hypothetical tandem repeat expansion of the reference sequence 'AB'. Here, we'll represent the 'insertion' sequence as lower-case 'ab', though it should be considered equivalent to 'AB'. Three equally valid descriptions of this 
