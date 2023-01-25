@@ -161,7 +161,6 @@ This unroll method has a number of benefits and a couple of considerations.
 * In the limited testing performed so far, unroll increase the number of matching SVs
 * Unroll seems to decrease the number of 'suspect' matches in smaller size regimes
 * The pattern between PctSizeSimilarity and PctSeqSimilarity is simpler
-* The PctSeqSimilarity of variant pairs reported by the reference context method is higher than the unroll method. This is mainly due to reference context 'inflating' the similarity (i.e. adding identical sequence to both variants in the pair naturally increases their identity).  However, a majority of pairs seem to have identical similarity reported by either method.
 
 ## SVs without sequences
 
