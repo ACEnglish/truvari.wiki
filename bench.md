@@ -170,8 +170,8 @@ Controlling the number of matches
 How many matches a variant is allowed to participate in is controlled by the `--pick` parameter. The available pickers are `single`, `ac`, and `multi`. 
 
 * `single` (the default option) allows each variant to participate in up to one match.  
-* `ac` uses the genotype allele count to control how many matches a variant can have. This means a homozygous alternate variant can participate in two matches (it's GT is 1/1 so AC==2). A heterozygous variant can only participate in one match (GT 0/1 = AC 1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. GT ./1 = AC 1.
-* `multi` variants can participate in as many matches as they want.
+* `ac` uses the genotype allele count to control how many matches a variant can have. This means a homozygous alternate variant can participate in two matches (its GT is 1/1 so AC=2). A heterozygous variant can only participate in one match (GT 0/1, AC=1). And, a homozygous reference variant cannot be matched. Note that missing genotypes are considered reference alleles and do not add to the AC e.g. (GT ./1, AC=1).
+* `multi` variants can participate in all matches available.
 
 As an example, imagine we have three variants in a pVCF with two samples we want to compare. 
 
@@ -182,7 +182,7 @@ chr20 17785968 ID2 A   ACGCGCGCGCGCG 0/0  0/1
 chr20 17785969 ID3 C   CGCGCGCGCGCGC 0/0  1/1
 ```
 
-To compare samples inside the same vcf, we'd use the command:
+To compare samples inside the same vcf, we would use the command:
 ```bash
 truvari bench -b input.vcf.gz -c input.vcf.gz -o output/ --bSample base --cSample comp --no-ref a
 ```
