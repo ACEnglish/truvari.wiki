@@ -105,8 +105,10 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
   haplotypes have 100% sequence similarity
 ```
 
-Definition of annotations added to vcfs
-==========================================
+Added annotations
+=================
+The output vcfs are annotated with INFO fields described above and then sorted, compressed, and indexed inside of the output directory.
+
 | Anno              | Definition |
 |-------------------|-----------------------------------------------------------------------------------------------------------------|
 | TruScore	    | Truvari score for similarity of match. `((pctseq + pctsize + pctovl) / 3 * 100)`                                |
@@ -117,7 +119,7 @@ Definition of annotations added to vcfs
 | EndDistance       | Distance of the base call's end from comparison call's end                                                      |
 | SizeDiff          | Difference in size of base and comp calls                                                                       |
 | GTMatch           | Base/comp calls' Genotypes match                                                                                |
-| MatchId           | Id to help tie base/comp calls together {chunkid}.{baseid}.{compid} See [[MatchIds wiki|MatchIds]] for details. |
+| MatchId           | Id to help tie base/comp calls together {chunkid}.{baseid}.{compid} See [[MatchIds wiki\|MatchIds]] for details. |
 
 Comparing Sequences of Variants
 =========================================
@@ -202,8 +204,8 @@ This VCF makes different results depending on the `--pick` parameter
 
 Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctseq 0`
 
-Difference between --sizemin and --sizefilt
-===========================================
+--sizemin and --sizefilt
+========================
 
 `--sizemin` is the minimum size of a base call to be considered.  
 
