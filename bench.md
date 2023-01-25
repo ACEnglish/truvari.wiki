@@ -239,8 +239,7 @@ header. Therefore, any comparison calls on contigs not in the base calls will no
 statistics and will not be present in any output vcfs.
 
 Extending an Include Bed
-========================
-
+------------------------
 The option `--extend` extends the regions of interest (set in `--includebed` argument) by the given number of bases on each side, allowing base variants to match comparison variants that are just outside of the original region. If a comparison variant is in the extended regions it can potentially match a base variant that is in the original regions turning it to TP. Comparison variants in the extended regions that don't have a match are not counted as FP. This strategy is similar to the one implemented for size matching where only the base variants longer than sizemin (equal to 50 by default) are considered, but they are allowed to match shorter comparison variants sizefilt (30bp by default) or longer.
 
 See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for details.
