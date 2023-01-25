@@ -60,9 +60,6 @@ Here is a rundown of each matching parameter.
 | pctovl     | 0.0     | Ratio of two calls' (overlapping bases)/(longest span) |
 | typeignore | False   | Types don't need to match to compare calls. |
 
-
-Matching Parameter Diagrams
-===========================
 Below are matching parameter diagrams to illustrate (approximately) how they work.
 
 ```
