@@ -108,31 +108,6 @@ Below are matching parameter diagrams to illustrate (approximately) how they wor
   haplotypes have 100% sequence similarity
 ```
 
-Comparing VCFs without sequence resolved calls
-==============================================
-
-If the base or comp vcfs do not have sequence resolved calls, simply set `--pctseq=0` to turn off
-sequence comparison. The `--reference` does not need to be set when not using sequence comparison.
-
-Difference between --sizemin and --sizefilt
-===========================================
-
-`--sizemin` is the minimum size of a base call to be considered.  
-
-`--sizefilt` is the minimum size of a comparison call that will be matched to base calls. It should
-be less than `sizemin` for edge case variants.
-
-For example: `sizemin` is 50 and `sizefilt` is 30. A 50bp base call is 98% similar to a 49bp comparison
-call at the same position.
-
-These two calls should be considered matching. If we instead removed comparison calls less than `sizemin`, 
-we'd incorrectly classify the 50bp base call as a false negative.
-
-This does have the side effect of artificially inflating specificity. If that same 49bp call in the
-above were below the similarity threshold, it would not be classified as a FP due to the `sizemin`
-threshold. So we're giving the call a better chance to be useful and less chance to be detrimental
-to final statistics.
-
 Definition of annotations added to vcfs
 ==========================================
 | Anno              | Definition |
@@ -146,32 +121,6 @@ Definition of annotations added to vcfs
 | SizeDiff          | Difference in size of base and comp calls                                                                       |
 | GTMatch           | Base/comp calls' Genotypes match                                                                                |
 | MatchId           | Id to help tie base/comp calls together {chunkid}.{baseid}.{compid} See [[MatchIds wiki|MatchIds]] for details. |
-
-
-
-Include Bed & VCF Header Contigs 
-================================
-
-If an `--includebed` is provided, only base and comp calls contained within the defined regions are used 
-for comparison. This is similar to pre-filtering your base/comp calls using:
-
-```bash
-(zgrep "#" my_calls.vcf.gz && bedtools intersect -u -a my_calls.vcf.gz -b include.bed) | bgzip > filtered.vcf.gz
-```
-
-with the exception that Truvari requires the start and the end to be contained in the same includebed region 
-whereas `bedtools intersect` does not.
-
-If an `--includebed` is not provided, the comparison is restricted to only the contigs present in the base VCF
-header. Therefore, any comparison calls on contigs not in the base calls will not be counted toward summary 
-statistics and will not be present in any output vcfs.
-
-Extending an Include Bed
-========================
-
-The option `--extend` extends the regions of interest (set in `--includebed` argument) by the given number of bases on each side, allowing base variants to match comparison variants that are just outside of the original region. If a comparison variant is in the extended regions it can potentially match a base variant that is in the original regions turning it to TP. Comparison variants in the extended regions that don't have a match are not counted as FP. This strategy is similar to the one implemented for size matching where only the base variants longer than sizemin (equal to 50 by default) are considered, but they are allowed to match shorter comparison variants sizefilt (30bp by default) or longer.
-
-See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for details.
 
 Comparing Sequences of Variants
 =========================================
@@ -212,27 +161,13 @@ This unroll method has a number of benefits and a couple of considerations.
 * In the limited testing performed so far, unroll increase the number of matching SVs
 * Unroll seems to decrease the number of 'suspect' matches in smaller size regimes
 * The pattern between PctSizeSimilarity and PctSeqSimilarity is simpler
-* The PctSeqSimilarity of variant pairs reported by the reference context method is higher than the unroll method. This is mainly due to reference context 'inflating' the similarity (i.e. adding identical sequence to both variants in the pair naturally increases their identity).  However, a majority of pairs seem to have identical similarity reported by either method. 
+* The PctSeqSimilarity of variant pairs reported by the reference context method is higher than the unroll method. This is mainly due to reference context 'inflating' the similarity (i.e. adding identical sequence to both variants in the pair naturally increases their identity).  However, a majority of pairs seem to have identical similarity reported by either method.
 
+Comparing VCFs without sequence resolved calls
+==============================================
 
-Methodology
-===========
-Here is a high-level pseudocode description of the steps Truvari bench conducts to compare the two VCFs.
-```
-* zip the Base and Comp calls together in sorted order
-* create chunks of all calls overlapping within ±`--chunksize` basepairs
-* make a |BaseCall| x |CompCall| match matrix for each chunk
-* build a Match for each call pair in the chunk - annotate as TP if >= all thresholds 
-* if the chunk has no Base or Comp calls
-** return them all as FNs/FPs 
-* use `--pick` method to sort and annotate variants with their best match
-```
-![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/TruvariBenchMethod.png)
-
---dup-to-ins
-============
-
-Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctseq 0`
+If the base or comp vcfs do not have sequence resolved calls, simply set `--pctseq=0` to turn off
+sequence comparison. The `--reference` does not need to be set when not using sequence comparison.
 
 Controlling the number of matches
 =================================
@@ -264,3 +199,65 @@ This VCF makes different results depending on the `--pick` parameter
 | single    |    TP     |   FP      |    FP     |
 | ac        |    TP     |   TP      |    FP     |
 | multi     |    TP     |   TP      |    TP     |
+
+--dup-to-ins
+============
+
+Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctseq 0`
+
+Difference between --sizemin and --sizefilt
+===========================================
+
+`--sizemin` is the minimum size of a base call to be considered.  
+
+`--sizefilt` is the minimum size of a comparison call that will be matched to base calls. It should
+be less than `sizemin` for edge case variants.
+
+For example: `sizemin` is 50 and `sizefilt` is 30. A 50bp base call is 98% similar to a 49bp comparison
+call at the same position.
+
+These two calls should be considered matching. If we instead removed comparison calls less than `sizemin`, 
+we'd incorrectly classify the 50bp base call as a false negative.
+
+This does have the side effect of artificially inflating specificity. If that same 49bp call in the
+above were below the similarity threshold, it would not be classified as a FP due to the `sizemin`
+threshold. So we're giving the call a better chance to be useful and less chance to be detrimental
+to final statistics.
+
+Include Bed & VCF Header Contigs 
+================================
+
+If an `--includebed` is provided, only base and comp calls contained within the defined regions are used 
+for comparison. This is similar to pre-filtering your base/comp calls using:
+
+```bash
+(zgrep "#" my_calls.vcf.gz && bedtools intersect -u -a my_calls.vcf.gz -b include.bed) | bgzip > filtered.vcf.gz
+```
+
+with the exception that Truvari requires the start and the end to be contained in the same includebed region 
+whereas `bedtools intersect` does not.
+
+If an `--includebed` is not provided, the comparison is restricted to only the contigs present in the base VCF
+header. Therefore, any comparison calls on contigs not in the base calls will not be counted toward summary 
+statistics and will not be present in any output vcfs.
+
+Extending an Include Bed
+========================
+
+The option `--extend` extends the regions of interest (set in `--includebed` argument) by the given number of bases on each side, allowing base variants to match comparison variants that are just outside of the original region. If a comparison variant is in the extended regions it can potentially match a base variant that is in the original regions turning it to TP. Comparison variants in the extended regions that don't have a match are not counted as FP. This strategy is similar to the one implemented for size matching where only the base variants longer than sizemin (equal to 50 by default) are considered, but they are allowed to match shorter comparison variants sizefilt (30bp by default) or longer.
+
+See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for details.
+
+Methodology
+===========
+Here is a high-level pseudocode description of the steps Truvari bench conducts to compare the two VCFs.
+```
+* zip the Base and Comp calls together in sorted order
+* create chunks of all calls overlapping within ±`--chunksize` basepairs
+* make a |BaseCall| x |CompCall| match matrix for each chunk
+* build a Match for each call pair in the chunk - annotate as TP if >= all thresholds 
+* if the chunk has no Base or Comp calls
+** return them all as FNs/FPs 
+* use `--pick` method to sort and annotate variants with their best match
+```
+![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/TruvariBenchMethod.png)
