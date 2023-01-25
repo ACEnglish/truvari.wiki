@@ -163,10 +163,10 @@ This unroll method has a number of benefits and a couple of considerations.
 * The pattern between PctSizeSimilarity and PctSeqSimilarity is simpler
 * The PctSeqSimilarity of variant pairs reported by the reference context method is higher than the unroll method. This is mainly due to reference context 'inflating' the similarity (i.e. adding identical sequence to both variants in the pair naturally increases their identity).  However, a majority of pairs seem to have identical similarity reported by either method.
 
-## Comparing VCFs without sequence resolved calls
+## SVs without sequences
 
-If the base or comp vcfs do not have sequence resolved calls, simply set `--pctseq=0` to turn off
-sequence comparison. The `--reference` does not need to be set when not using sequence comparison.
+If the base or comp vcfs do not have sequence resolved calls (e.g. `<DEL>`, simply set `--pctseq=0` to turn off
+sequence comparison. The `--reference` does not need to be provided when not using sequence comparison.
 
 Controlling the number of matches
 =================================
