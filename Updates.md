@@ -37,10 +37,10 @@ In order to keep Truvari user friendly we have made changes to the UI. Namely, w
 * API
   * Began a focused effort on improving re-usability of Truvari code.
   * Entry point to run benchmarking programmatically with [Bench object](https://truvari.readthedocs.io/en/latest/truvari.html#bench).
-* backend
-  * Functional tests reorganization
   * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
 * general
+  * msa2vcf now left-trims and decomposes variants into indels 
+  * Functional tests reorganization
   * Fix for off-by-one errors when using pyintervaltree. See [ticket](https://github.com/ACEnglish/truvari/issues/137)
   * Improved developer documentation. See [readthedocs](https://truvari.readthedocs.io/)
   * Removed progressbar and Levenshtein dependencies as they are no longer used.
