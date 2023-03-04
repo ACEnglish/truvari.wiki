@@ -38,11 +38,11 @@ As part of the GIAB TR effort, we have made many changes to Truvari's tooling to
   * Began a focused effort on improving re-usability of Truvari code.
   * Entry point to run benchmarking programmatically with [Bench object](https://truvari.readthedocs.io/en/latest/truvari.html#bench).
   * Better development version tracking. [details](https://github.com/ACEnglish/truvari/commit/4bbf8d9a5be3b6a3f935afbd3a9b323811b676a0)
+  * Improved developer documentation. See [readthedocs](https://truvari.readthedocs.io/)
 * general
   * msa2vcf now left-trims and decomposes variants into indels 
   * Functional tests reorganization
   * Fix for off-by-one errors when using pyintervaltree. See [ticket](https://github.com/ACEnglish/truvari/issues/137)
-  * Improved developer documentation. See [readthedocs](https://truvari.readthedocs.io/)
   * Removed progressbar and Levenshtein dependencies as they are no longer used.
 
 # Truvari 3.5
