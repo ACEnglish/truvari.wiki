@@ -14,6 +14,8 @@ Run [this program](https://github.com/acenglish/usable_vcf) over any VCFs that a
 
 Furthermore, Truvari expects 'resolved' SVs (e.g. DEL/INS) and will not interpret BND signals across SVTYPEs (e.g. combining two BND lines to match a DEL call). A brief description of Truvari bench methodology is linked below.
 
+Finally, Truvari does not handle multi-allelic VCF entries and as of v4.0 will throw an error if multi-allelics are encountered. Please use `bcftools norm` to split multi-allelic entries. 
+
 # Index
 
 - [[Updates|Updates]]
