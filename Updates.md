@@ -5,7 +5,7 @@ As part of the GIAB TR effort, we have made many changes to Truvari's tooling to
 
 * New `refine` command for refining benchmarking results. [Details](refine)
 * `bench`
-  * [Unroll](../bench#unroll) is now the default sequence comparison approach. 
+  * [Unroll](bench#unroll) is now the default sequence comparison approach. 
   * New `--pick` parameter to control the number of matches a variant can participate in [details](bench#controlling-the-number-of-matches)
   * The `summary.txt` is now named `summary.json`
   * Outputs parameters to `params.json`
