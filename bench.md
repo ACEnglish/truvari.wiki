@@ -226,17 +226,17 @@ Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will
 
 `--sizemin` is the minimum size of a base call to be considered.  
 
-`--sizefilt` is the minimum size of a comparison call that will be matched to base calls. It should
+`--sizefilt` is the minimum size of a comparison call that will be matched to base calls. It can 
 be less than `sizemin` for edge case variants.
 
-For example: `sizemin` is 50 and `sizefilt` is 30. A 50bp base call is 98% similar to a 49bp comparison
+For example: Imagine `sizemin` is set at 50 and `sizefilt` at 30, and a 50bp base call is 98% similar to a 49bp comparison
 call at the same position.
 
-These two calls should be considered matching. If we instead removed comparison calls less than `sizemin`, 
-we'd incorrectly classify the 50bp base call as a false negative.
+These two calls could be considered matching. However, if we removed comparison calls less than `sizemin`, 
+we'd incorrectly classify the 50bp base call as a false negative. Instead, we allow comparison calls between `[sizefilt,sizemin)` to find matches.
 
-This does have the side effect of artificially inflating specificity. If that same 49bp call in the
-above were below the similarity threshold, it would not be classified as a FP due to the `sizemin`
+This has the side effect of artificially inflating specificity. For example, if that same 49bp call described
+above were below the similarity threshold, it would not be classified as a FP since it is below the `sizemin`
 threshold. So we're giving the call a better chance to be useful and less chance to be detrimental
 to final statistics.
 
