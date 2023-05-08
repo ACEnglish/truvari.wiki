@@ -1,6 +1,3 @@
-Using MatchId
-=============
-
 MatchIds are used to tie base/comparison calls together in post-processing for debugging or other exploring. MatchIds are in `bench` and `collapse` outputs. In the `collapse` main output, the field is named 'CollapseId'.
 
 MatchIds have a structure of `{chunkid}.{baseid}.{compid}`.
