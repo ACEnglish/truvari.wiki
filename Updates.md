@@ -1,3 +1,14 @@
+# Truvari 4.1
+*in progress*
+
+* `refine`
+  * Faster bed file intersection of `--includebed` and `--regions`
+  * Refine pre-flight check
+  * Correct refine.regions.txt end position from IntervalTree correction
+* Minor updates
+  * Fix some `anno` threading on macOS [#154](https://github.com/ACEnglish/truvari/issues/154)
+  * Monomorphic/multiallelic check fix in `bench`
+
 # Truvari 4.0
 *March 13, 2023*
 
