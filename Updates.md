@@ -8,6 +8,7 @@
   * Faster bed file intersection of `--includebed` and `--regions`
   * Refine pre-flight check
   * Correct refine.regions.txt end position from IntervalTree correction
+  * Better refine region selection with `--use-original`
 * `stratify`
   * parallel parsing of truvari directory to make processing ~4x faster
 * Minor updates
