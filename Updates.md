@@ -2,12 +2,14 @@
 *in progress*
 
 * `phab`
-  * Reduced IO by operating in stages instead of per-region
+  * ~5x faster via reduced IO by operating in stages instead of per-region
   * Removed INS/DEL decomposition of REPL types
 * `refine`
   * Faster bed file intersection of `--includebed` and `--regions`
   * Refine pre-flight check
   * Correct refine.regions.txt end position from IntervalTree correction
+* `stratify`
+  * parallel parsing of truvari directory to make processing ~4x faster
 * Minor updates
   * Fix some `anno` threading on macOS [#154](https://github.com/ACEnglish/truvari/issues/154)
   * Monomorphic/multiallelic check fix in `bench`
