@@ -1,6 +1,9 @@
 # Truvari 4.1
 *in progress*
 
+* `phab`
+  * Reduced IO by operating in stages instead of per-region
+  * Removed INS/DEL decomposition of REPL types
 * `refine`
   * Faster bed file intersection of `--includebed` and `--regions`
   * Refine pre-flight check
