@@ -3,7 +3,7 @@
 
 * `phab`
   * ~5x faster via reduced IO by operating in stages instead of per-region
-  * Removed INS/DEL decomposition of REPL types
+  * Removed most external calls (e.g. samtools doesn't need to be in the environment anymore)
 * `refine`
   * Faster bed file intersection of `--includebed` and `--regions`
   * Refine pre-flight check
@@ -11,7 +11,7 @@
   * Better refine region selection with `--use-original`
 * `stratify`
   * parallel parsing of truvari directory to make processing ~4x faster
-* `msa2vcf` Fixed REPL decomposition bug to now preserve haplotype
+* `msa2vcf` Fixed REPL decomposition bug to now preserve haplotypes
 * Minor updates
   * Fix some `anno` threading on macOS [#154](https://github.com/ACEnglish/truvari/issues/154)
   * Monomorphic/multiallelic check fix in `bench`
