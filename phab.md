@@ -15,15 +15,9 @@ In an ideal world, we would simply get rid of inconsistent variant representatio
 
 Requirements
 ------------
-Since `truvari phab` uses existing tools, it expects them to be found in the environment path. The list of tools `phab` will call are:
+Since `truvari phab` uses mafft v7.505 via a command-line call, it expects it to be in the environment path. Download mafft and have its executable available in the `$PATH` [mafft](https://mafft.cbrc.jp/alignment/software/)
 
-- bcftools 1.10.2
-- vcf-sort 0.1.16
-- tabix / bgzip - 1.10.2-3
-- samtools 1.10
-- mafft v7.505
-
-You can install each of these or you can can build a Truvari [Docker container](Development#docker)
+Alternatively, you can use the Truvari [Docker container](Development#docker) which already has mafft ready for use.
 
 Example
 -------
