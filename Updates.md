@@ -16,6 +16,7 @@
   * Fix some `anno` threading on macOS [#154](https://github.com/ACEnglish/truvari/issues/154)
   * Monomorphic/multiallelic check fix in `bench`
   * `PHAB_WRITE_MAFFT` environment variable to facilitate updating functional test answer key
+  * Slightly slimmer docker container
 
 # Truvari 4.0
 *March 13, 2023*
