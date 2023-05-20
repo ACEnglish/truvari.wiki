@@ -11,6 +11,7 @@
   * Better refine region selection with `--use-original`
 * `stratify`
   * parallel parsing of truvari directory to make processing ~4x faster
+* `msa2vcf` Fixed REPL decomposition bug to now preserve haplotype
 * Minor updates
   * Fix some `anno` threading on macOS [#154](https://github.com/ACEnglish/truvari/issues/154)
   * Monomorphic/multiallelic check fix in `bench`
