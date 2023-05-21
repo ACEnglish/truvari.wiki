@@ -2,7 +2,7 @@
 *in progress*
 
 * `phab`
-  * ~5x faster via reduced IO by operating in stages instead of per-region
+  * ~2x faster via reduced IO by operating in stages instead of per-region
   * Removed most external calls (e.g. samtools doesn't need to be in the environment anymore)
 * `refine`
   * Faster bed file intersection of `--includebed` and `--regions`
