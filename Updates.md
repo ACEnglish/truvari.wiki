@@ -9,7 +9,8 @@
   * Refine pre-flight check
   * Correct refine.regions.txt end position from IntervalTree correction
   * Better refine region selection with `--use-original`
-  * `--use-includebed` switched to `--use-regions` so that default behavior is to prefer the includebed's coordinates
+  * `--use-includebed` switched to `--use-region-coords` so that default behavior is to prefer the includebed's coordinates
+  * `--use-original-vcfs` to use the original pre-bench VCFs
 * `stratify`
   * parallel parsing of truvari directory to make processing ~4x faster
 * `msa2vcf` Fixed REPL decomposition bug to now preserve haplotypes
