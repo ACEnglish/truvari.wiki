@@ -4,6 +4,7 @@
 * `phab`
   * ~2x faster via reduced IO by operating in stages instead of per-region
   * Removed most external calls (e.g. samtools doesn't need to be in the environment anymore)
+  * new `--align wfa` allows much faster (but slightly less accurate) variant harmonization
 * `refine`
   * Faster bed file intersection of `--includebed` and `--regions`
   * Refine pre-flight check
