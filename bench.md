@@ -148,6 +148,17 @@ Comparing Sequences of Variants
 
 Truvari has implemented two approaches to compare variant sequences. The default comparison is called 'unroll'. Optionally, a `--reference` can be provided and Truvari will use the reference context of a pair of variants for comparison.
 
+## Unroll
+The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
+
+The main idea is that in order to move variants upstream/downstream, the reference sequence flanking the variant will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and append it to the end. So in our 'ab' example above, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at POS 2 becomes identical to the INS `ba` at POS 1 by rolling `2-1 = 1` bases from the start to the end.
+
+This unroll method has a number of benefits and a couple of considerations, including:
+* not needing a `--reference` for comparison, which saves I/O time
+* increasing the number of correctly matching SVs
+* decreasing the number of 'suspect' matches in smaller size regimes
+* providing a simpler pattern between PctSizeSimilarity and PctSeqSimilarity
+
 ## Reference context
 For the reference context method, consider a hypothetical tandem repeat expansion of the reference sequence 'AB'. Here, we'll represent the 'insertion' sequence as lower-case 'ab', though it should be considered equivalent to 'AB'. Three equally valid descriptions of this 
 variant would be:
@@ -168,17 +179,6 @@ hap1_seq = ref.get_seq(a1_chrom, start + 1, a1_start).seq + a1_seq + ref.get_seq
 ```
 
 Where `a1_seq1` is the longer of the REF or ALT allele.
-
-## Unroll
-The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
-
-The main idea is that in order to move variants upstream/downstream, the reference sequence flanking the variant will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and append it to the end. So in our 'ab' example above, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at POS 2 becomes identical to the INS `ba` at POS 1 by rolling `2-1 = 1` bases from the start to the end.
-
-This unroll method has a number of benefits and a couple of considerations.
-* Unroll does not need a `--reference` for comparison, which saves I/O time.
-* In the limited testing performed so far, unroll increase the number of matching SVs
-* Unroll seems to decrease the number of 'suspect' matches in smaller size regimes
-* The pattern between PctSizeSimilarity and PctSeqSimilarity is simpler
 
 ## SVs without sequences
 
