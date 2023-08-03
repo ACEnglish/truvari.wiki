@@ -1,8 +1,12 @@
 # Truvari 4.1
 *in progress*
 
+* `bench`
+  * Creates `candidate.refine.bed` which hooks into `refine` on whole-genome VCFs
+  * `--recount` for correctly assessing whole-genome refinement results
+  * experimental 'weighted' summary metrics
 * `phab`
-  * ~2x faster via reduced IO by operating in stages instead of per-region
+  * ~2x faster via reduced IO from operating in stages instead of per-region
   * Removed most external calls (e.g. samtools doesn't need to be in the environment anymore)
   * new `--align wfa` allows much faster (but slightly less accurate) variant harmonization
 * `refine`
@@ -12,6 +16,7 @@
   * Better refine region selection with `--use-original`
   * `--use-includebed` switched to `--use-region-coords` so that default behavior is to prefer the includebed's coordinates
   * `--use-original-vcfs` to use the original pre-bench VCFs
+  * `refine.variant_summary.json` is cleaned of uninformative metrics
 * `stratify`
   * parallel parsing of truvari directory to make processing ~4x faster
 * `msa2vcf` Fixed REPL decomposition bug to now preserve haplotypes
