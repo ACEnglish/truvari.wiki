@@ -10,6 +10,7 @@
   * ~2x faster via reduced IO from operating in stages instead of per-region
   * Removed most external calls (e.g. samtools doesn't need to be in the environment anymore)
   * new `--align wfa` allows much faster (but slightly less accurate) variant harmonization
+  * increased determinism of results [detals](https://github.com/ACEnglish/truvari/commit/81a9ab85b91b0c530f9faeedfa4e7e0d68a5e8c2)
 * `refine`
   * Faster bed file intersection of `--includebed` and `--regions`
   * Refine pre-flight check
