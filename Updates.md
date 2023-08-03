@@ -5,6 +5,7 @@
   * Creates `candidate.refine.bed` which hooks into `refine` on whole-genome VCFs [details](https://github.com/ACEnglish/truvari/wiki/bench#refining-bench-output)
   * `--recount` for correctly assessing whole-genome refinement results
   * experimental 'weighted' summary metrics [details](https://github.com/ACEnglish/truvari/wiki/bench#weighted-performance)
+  * Unresolved SVs (e.g. `ALT == <DEL>`) are filtered when `--pctseq != 0`
 * `phab`
   * ~2x faster via reduced IO from operating in stages instead of per-region
   * Removed most external calls (e.g. samtools doesn't need to be in the environment anymore)
