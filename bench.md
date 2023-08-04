@@ -147,7 +147,7 @@ The output vcfs are annotated with INFO fields described above and then sorted, 
 
 Refining bench output
 =====================
-As described in the [[refine wiki|refine]], a limitation of Truvari bench is 1-to-1 variant comparison. However, `truvari refine` can harmonize the variants to give them more consistent representations. The bed file `candidate.refine.bed` is a set of regions which may benefit from refinement. To use it, simply run
+As described in the [[refine wiki|refine]], a limitation of Truvari bench is 1-to-1 variant comparison. However, `truvari refine` can harmonize the variants to give them more consistent representations. A bed file named `candidate.refine.bed` is created by `truvari bench` and holds a set of regions which may benefit from refinement. To use it, simply run
 ```bash
 truvari bench -b base.vcf.gz -c comp.vcf.gz -o result/
 truvari refine --regions result/candidate.refine.bed \
