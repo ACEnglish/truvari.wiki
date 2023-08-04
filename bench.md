@@ -130,7 +130,7 @@ base
 
 Added annotations
 -----------------
-The output vcfs are annotated with INFO fields described above and then sorted, compressed, and indexed inside of the output directory.
+The output vcfs are annotated with INFO fields and then sorted, compressed, and indexed inside of the output directory.
 
 | Anno              | Definition |
 |-------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -165,7 +165,7 @@ Truvari has implemented two approaches to compare variant sequences. The default
 ## Unroll
 The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
 
-The main idea is that in order to move variants upstream/downstream, the reference sequence flanking the variant will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and append it to the end. So in our 'ab' example above, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at POS 2 becomes identical to the INS `ba` at POS 1 by rolling `2-1 = 1` bases from the start to the end.
+The main idea is that in order to move variants upstream/downstream, the reference sequence flanking the variant will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and append it to the end. So in the 'ab' example used to describe "Reference context" below, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at POS 2 becomes identical to the INS `ba` at POS 1 by rolling `2-1 = 1` bases from the start to the end.
 
 This unroll method has a number of benefits and a couple of considerations, including:
 * not needing a `--reference` for comparison, which saves I/O time
