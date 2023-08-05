@@ -23,6 +23,7 @@
   * parallel parsing of truvari directory to make processing ~4x faster
 * `msa2vcf` Fixed REPL decomposition bug to now preserve haplotypes
 * `anno grpaf` - expanded annotation info fields
+* `anno density` - new parameter `--stepsize` for sliding windows
 * `collapse`
   * New optional `--median-info` fields [#146](https://github.com/ACEnglish/truvari/issues/146)
 * Minor updates
