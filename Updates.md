@@ -1,5 +1,5 @@
 # Truvari 4.1
-*in progress*
+*August 7, 2023*
 
 * `bench`
   * Creates `candidate.refine.bed` which hooks into `refine` on whole-genome VCFs [details](https://github.com/ACEnglish/truvari/wiki/bench#refining-bench-output)
