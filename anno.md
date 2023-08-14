@@ -386,14 +386,14 @@ deviation) number of variants as 'dense'. Outputs a joblib DataFrame with column
 `chrom, start, end, count, anno`.
 
 ```
-usage: density [-h] -g GENOME -o OUTPUT [-m MASK] [-w WINDOWSIZE] [-t THRESHOLD] [input]
+usage: density [-h] -g GENOME -o OUTPUT [-m MASK] [-w WINDOWSIZE] [-s STEPSIZE] [-t THRESHOLD] [input]
 
 Identify 'dense' and 'sparse' variant windows of the genome
 
 positional arguments:
   input                 Input VCF (/dev/stdin)
 
-options:
+optional arguments:
   -h, --help            show this help message and exit
   -g GENOME, --genome GENOME
                         Genome bed file
@@ -402,6 +402,8 @@ options:
   -m MASK, --mask MASK  Mask bed file
   -w WINDOWSIZE, --windowsize WINDOWSIZE
                         Window size (10000)
+  -s STEPSIZE, --stepsize STEPSIZE
+                        Window step size (10000)
   -t THRESHOLD, --threshold THRESHOLD
                         std for identifying 'dense' regions (3)
 ```
