@@ -82,6 +82,10 @@ These by-region state counts are summarized and written to `refine.region_summar
 
 Even though PPV is synonymous with precision, we use these abbreviated names when dealing with per-region performance in order to help users differentiate from the by-variant performance reports.
 
+`--align`
+=========
+By default, Truvari will make the haplotypes and use an external call `mafft` to perform a multiple sequence alignment between them and the reference to harmonize the variants. While this is the most accurate alignment technique, it isn't fast. If you're willing to sacrifice some accuracy for a huge speed increase, you can use `--align wfa`, which also doesn't require an external tool.
+
 `--use-original-vcfs`
 =====================
 
