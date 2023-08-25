@@ -58,7 +58,7 @@ Adds a tandem repeat annotation to sequence resolved Insertion/Deletion variants
 
 ### Annotations added
 | Field Name | Description                                                 |
-|============|=============================================================|
+|------------|-------------------------------------------------------------|
 | TRF        | Entry hits a tandem repeat region                           |
 | TRFdiff    | ALT TR copy difference from reference                       |
 | TRFrepeat  | Repeat motif                                                |
