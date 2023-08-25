@@ -54,9 +54,33 @@ options:
 ```
 
 # truvari anno trf
-Adds a tandem-repeat annotation to each entry in your VCF.
+Adds a tandem repeat annotation to sequence resolved Insertion/Deletion variants a VCF.
 
-Recently refactored in v3.5-dev. Documentation in progress
+### Annotations added
+| Field Name | Description                                                 |
+|============|=============================================================|
+| TRF        | Entry hits a tandem repeat region                           |
+| TRFdiff    | ALT TR copy difference from reference                       |
+| TRFrepeat  | Repeat motif                                                |
+| TRFovl     | Percent of ALT covered by TRF annotation                    |
+| TRFstart   | tart position of discovered repeat                          |
+| TRFend     | End position of discovered repeat                           |
+| TRFperiod  | eriod size of the repeat                                    |
+| TRFcopies  | Number of copies aligned with the consensus pattern         |
+| TRFscore   | Alignment score                                             |
+| TRFentropy | Entropy measure                                             |
+| TRFsim     | Similarity of ALT sequence to generated motif faux sequence |
+
+### Details
+Given a set of tandem repeat regions and a VCF, this annotate the tandem repeat motif and copy number change of insertions and deletions as expansions/contraction. The expected input catalog of tandem repeats is from a subset of columns in the Adotto TR catalog ([link](https://github.com/ACEnglish/adotto/blob/main/regions/DataDescription.md)). This file can be formatted for `truvari anno trf` via:
+```bash
+zcat adotto_TRregions_v1.1.bed.gz | cut -f1-3,18 | bgzip > anno.trf.bed.gz
+tabix anno.trf.bed.gz
+```
+For deletions, the tool simply finds the motif annotation with the highest overlap over the variant's boundaries. It then removes that sequence from the reference and calculates how many copies of the motif are removed with the formula `round(-(ovl_pct * svlen) / anno["period"], 1)`. If a deletion overlaps multiple motifs, the highest scoring motif is chosen based on higher reciprocal overlap percent first and TRF score second (see [code](https://github.com/ACEnglish/truvari/blob/2219f52850252c18dcd8c679da6644bb1cee5b68/truvari/annotations/trf.py#L29)]. 
+
+For insertions, by default the tool first tries to estimate which motif is contained in the alternate sequence. For each overlapping annotation, the copy number difference of the motif is calculated via `copy_diff = len(entry.alts[0][1:]) / anno["period"]`. Next, a 'feaux sequence' is made from `copy_diff` number of the motif. If the sequence is above the `--motif-similarity` with the insertion sequence, that is considered the insertion's motif. If no estimate is above the `--motif-similarity`, the insertion is incorporated into the reference and TRF is run. If the discovered TRF hits match a motif in the tandem repeat regions file, that annotation is used. If the highest scoring TRF hit doesn't match the tandem repeats region file, the nominally de novo annotation is added to the insertion's vcf entry.
+
 ```
 usage: trf [-h] -i INPUT [-o OUTPUT] [-e EXECUTABLE] [-T TRF_PARAMS] -r REPEATS -f REFERENCE [-s MOTIF_SIMILARITY]
            [-m MIN_LENGTH] [-R] [--no-estimate] [-C CHUNK_SIZE] [-t THREADS] [--debug]
