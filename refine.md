@@ -17,7 +17,7 @@ Output
 * `refine.variant_summary.json` - result of re-evaluating calls within the specified regions. Same structure as [[summary.json|bench#summaryjson]]
 * `refine.regions.txt` - Tab-delimited file with per-region variant counts
 * `refine.region_summary.json` - Per-region performance metrics
-* `phab_bench/` - Bench results on the harmonized variants
+* `phab_bench/` - Bench results on the subset of variants harmonized
 
 To see an example output, look at [test data](https://github.com/ACEnglish/truvari/tree/develop/answer_key/refine/refine_output_one)
 
