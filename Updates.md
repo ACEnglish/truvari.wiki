@@ -8,10 +8,11 @@
 * `phab`
   * Correct sample handling with `--bSamples` `--cSamples` parameters
 * general
+  * Bump pysam version
   * Fixed bug in `unroll` sequence similarity that sometimes rolled from the wrong end 
   * Fixed bug for handling of None in ALT field
   * `truvari.compress_index_vcf` forces overwriting of tabix index to prevent annoying crashes
-* Bump pysam version
+  
 
 
 # Truvari 4.1
