@@ -4,6 +4,7 @@
   * Fixed issue with counting duplicates
 * `collapse`
   * New parameter `--gt` disallows intra-sample homozygous events to collapse
+  * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing
   * Preserve phasing information when possible
 * `phab`
   * Correct sample handling with `--bSamples` `--cSamples` parameters
