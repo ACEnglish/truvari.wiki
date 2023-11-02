@@ -47,6 +47,24 @@ Other choosing options are `maxqual` (the call with the highest quality score) o
 Samples with no genotype information in the kept variant will be filled by the first
 collapsed variant containing genotype information.                                                                                    
 
+--gt
+====
+For some results, one may not want to collapse variants with conflicting genotypes from a single sample. For example, if a sample has two neighboring homozygous variants, that may be an indicator that these are two distinct events. With the `--gt` flag, they wouldn't be merged. The first rule for `--gt` is that any sample's homozygous variants can't be collapsed any genotypes except those with 'missing' (e.g. `./1`). The second rule is that if the variants are phased, two hets on the same phase cannot be collapsed (e.g. `0|1` and `0|1` can't, but `0|1` and `1|0` can). The `--gt` flag also counts and updates samples' genotypes (e.g. `0/1` and `0/1` becomes `1/1`)
+
+--intra
+=======
+When a single sample is run through multiple SV callers, one may wish to consolidate those results. After the `bcftools merge` of the VCFs, there will be one SAMPLE column per-input. With `--intra`, collapse will consolidate the sample information so that only a single sample column is present in the output. Since the multiple callers may have different genotypes or other FORMAT fields with conflicting information, `--intra` takes the first column from the VCF, then second, etc. For example, if we have an entry with:
+```
+FORMAT    RESULT1     RESULT2
+GT:GQ:AD  ./.:.:3,0  1/1:20:0,30
+```
+The `--intra` output would be:
+```
+FORMAT    RESULT1
+GT:GQ:AD  1/1:20:3,0
+```
+As you can see in this example, 1) The first sample name is the only one preserved. 2) conflicting FORMAT fields can be consolidated in a non-useful way (here the AD of `3,0` isn't informative to a `1/1` genotype). We're working to provide an API to help users write custom intra-sample consolidation scripts.
+
 --hap mode
 ==========
 When using `--hap`, we assume phased variants from a single individual. Only the
