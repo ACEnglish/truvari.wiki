@@ -105,8 +105,9 @@ Annotations
 `collapse` produces two files. The output file has kept variants along with unanalyzed (< sizemin) variants. The collapsed file contains the variants that were collapsed into the kept variants. 
 
 The output file has only two annotations added to the `INFO`. 
-- `CollapseId` - the identifier of the variant when comparing to the collapse outputs. 
-- `NumCollapsed` - the number of variants collapsed into this variant
+- `CollapseId` - Identifier of the variant when comparing to the collapse outputs. 
+- `NumCollapsed` - Number of variants collapsed into this variant
+- `NumConsolidated` - Number of samples' genotypes consolidated into this call's genotypes
 
 The collapsed file has all of the annotations added by [[bench|bench#definition-of-annotations-added-to-tp-vcfs]]. Note that `MatchId` is tied to the output file's `CollapseId`. See [MatchIds](https://github.com/spiralgenetics/truvari/wiki/MatchIds) for details.
 
