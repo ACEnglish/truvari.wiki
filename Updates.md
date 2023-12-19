@@ -8,6 +8,8 @@
   * Preserve phasing information when possible
 * `phab`
   * Correct sample handling with `--bSamples` `--cSamples` parameters
+  * Faster generation of consensus sequence
+  * Resolved 'overlapping' variant issue causing variants to be dropped
 * general
   * Bump pysam version
   * Fixed bug in `unroll` sequence similarity that sometimes rolled from the wrong end 
