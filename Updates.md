@@ -5,12 +5,15 @@
 * `collapse`
   * New parameter `--gt` disallows intra-sample homozygous events to collapse
   * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing
-  * Preserve phasing information when possible
+  * Preserve phasing information when available
+  * Faster O(n-1) algorithm instead of O(n^2)
+  * Faster sub-chunking strategy makes smaller chunks of variants needing fewer comparisons
 * `phab`
   * Correct sample handling with `--bSamples` `--cSamples` parameters
   * Faster generation of consensus sequence
   * Resolved 'overlapping' variant issue causing variants to be dropped
 * general
+  * Reduced fn matches for unroll sequence similarity by reporting maximum of multiple manipulations of variant sequence (roll up/down/none). Comes at a small, but reasonable, expense of some more fp matches.
   * Bump pysam version
   * Fixed bug in `unroll` sequence similarity that sometimes rolled from the wrong end 
   * Fixed bug for handling of None in ALT field
