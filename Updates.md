@@ -12,6 +12,7 @@
   * Correct sample handling with `--bSamples` `--cSamples` parameters
   * Faster generation of consensus sequence
   * Resolved 'overlapping' variant issue causing variants to be dropped
+  * New `poa` approach to harmonization. Faster than mafft but less accurate. Slower than wfa but more accurate.
 * general
   * Reduced fn matches for unroll sequence similarity by reporting maximum of multiple manipulations of variant sequence (roll up/down/none). Comes at a small, but reasonable, expense of some more fp matches.
   * Bump pysam version
