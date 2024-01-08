@@ -3,7 +3,7 @@
 * `consistency`
   * Fixed issue with counting duplicates
 * `collapse`
-  * New parameter `--gt` disallows intra-sample homozygous events to collapse
+  * New parameter `--gt` disallows intra-sample events to collapse
   * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing
   * Preserve phasing information when available
   * Faster O(n-1) algorithm instead of O(n^2)
