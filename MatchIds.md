@@ -62,12 +62,12 @@ import joblib
 import pandas as pd
 
 # Load the kept variants and set the index.
-kept = joblib.load("kept.jl").rename(columns={"CollapseId":'my_key'}).set_index('my_key')
+kept = joblib.load("kept.jl").set_index('CollapseId')
 
 # Load the removed variants and set the index.
 remov = joblib.load("remov.jl")
-remov['my_key'] = remov['MatchId'].apply(lambda x: x[0])
-remov.set_index('my_key', inplace=True)
+remov['CollapseId'] = remov['MatchId'].apply(lambda x: x[0])
+remov.set_index('CollapseId', inplace=True)
 
 # Join the two sets of variants
 result_df = kept.join(remov, how='right', rsuffix='_removed')
