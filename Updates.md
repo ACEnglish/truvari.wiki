@@ -15,6 +15,7 @@
   * New `poa` approach to harmonization. Faster than mafft but less accurate. Slower than wfa but more accurate.
 * `bench`
   * New, easier `MatchId` field to track which baseline/comparison variants match up [details](https://github.com/ACEnglish/truvari/wiki/MatchIds)
+  * `entry_is_present` method now considers partial missing variants (e.g. `./1`) as present
 * general
   * Reduced fn matches for unroll sequence similarity by reporting maximum of multiple manipulations of variant sequence (roll up/down/none). Comes at a small, but reasonable, expense of some more fp matches.
   * Bump pysam version
