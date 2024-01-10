@@ -1,7 +1,5 @@
 # Truvari 4.2
 *In Progress*
-* `consistency`
-  * Fixed issue with counting duplicates
 * `collapse`
   * New parameter `--gt` disallows intra-sample events to collapse
   * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing
@@ -16,6 +14,8 @@
 * `bench`
   * New, easier `MatchId` field to track which baseline/comparison variants match up [details](https://github.com/ACEnglish/truvari/wiki/MatchIds)
   * `entry_is_present` method now considers partial missing variants (e.g. `./1`) as present
+* `consistency`
+  * Fixed issue with counting duplicates
 * `anno svinfo` now overwrites existing SVLEN/SVTYPE info fields
 * general
   * Reduced fn matches for unroll sequence similarity by reporting maximum of multiple manipulations of variant sequence (roll up/down/none). Comes at a small, but reasonable, expense of some more fp matches.
@@ -23,7 +23,6 @@
   * Fixed bug in `unroll` sequence similarity that sometimes rolled from the wrong end 
   * Fixed bug for handling of None in ALT field
   * `truvari.compress_index_vcf` forces overwriting of tabix index to prevent annoying crashes
-  
 
 
 # Truvari 4.1
