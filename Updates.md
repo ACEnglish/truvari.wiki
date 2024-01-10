@@ -14,6 +14,7 @@
 * `bench`
   * New, easier `MatchId` field to track which baseline/comparison variants match up [details](https://github.com/ACEnglish/truvari/wiki/MatchIds)
   * `entry_is_present` method now considers partial missing variants (e.g. `./1`) as present
+  * Removed the 'weighted' metrics from `summary.json`
 * `consistency`
   * Fixed issue with counting duplicates
 * `anno svinfo` now overwrites existing SVLEN/SVTYPE info fields
