@@ -290,8 +290,4 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 ** return them all as FNs/FPs 
 * use `--pick` method to sort and annotate variants with their best match
 ```
-![](https://github.com/spiralgenetics/truvari/blob/develop/imgs/TruvariBenchMethod.png)
-
-Weighted Performance
-====================
-An experimental feature is weighted performance metrics. For normal performance metrics, every variant has a weight of 1 i.e. a single True Positive is worth +1 to the TP counts. With 'weighted' performance, variants' worth is equivalent to the `PctSeqSimilarity` or `PctSizeSimilarity`. For example, if a TP base variant has 90% sequence similarity to its counterpart, we add +0.9 to the TP-base and +0.1 to the FN. This creates counts that approximate how many variant bases are shared between the base/comparison VCFs. This feature is interesting, but it has yet to be proven to have any practical value.
+![](https://github.com/acenglish/truvari/blob/develop/imgs/TruvariBenchMethod.png)
