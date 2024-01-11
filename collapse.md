@@ -49,7 +49,7 @@ collapsed variant containing genotype information.
 
 --gt
 ====
-For some results, one may not want to collapse variants with conflicting genotypes from a single sample. With the `--gt` flag, variants which are present (non `0/0` or `./.`) in the same sample are not collapsed.
+For some results, one may not want to collapse variants with conflicting genotypes from a single sample. With the `--gt all` parameter, variants which are present (non `0/0` or `./.`) in the same sample are not collapsed. With the `-gt het` parameter, only variants which are both heterozygous in a sample (e.g. `0/1` and `0/1`) are prevented from collapsing. The `--gt het` is useful for some SV callers which will redundantly call variants and typically genotype them all as `1/1`.
 
 --intra
 =======
