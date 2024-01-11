@@ -16,7 +16,8 @@
   * `entry_is_present` method now considers partial missing variants (e.g. `./1`) as present
   * Removed the 'weighted' metrics from `summary.json`
 * `consistency`
-  * Fixed issue with counting duplicates
+  * Fixed issue with counting duplicate records
+  * Added flag to optionally ignore duplicate records
 * `anno svinfo` now overwrites existing SVLEN/SVTYPE info fields
 * general
   * Reduced fn matches for unroll sequence similarity by reporting maximum of multiple manipulations of variant sequence (roll up/down/none). Comes at a small, but reasonable, expense of some more fp matches.
