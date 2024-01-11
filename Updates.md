@@ -1,11 +1,12 @@
 # Truvari 4.2
 *In Progress*
 * `collapse`
-  * New parameter `--gt` disallows intra-sample events to collapse
-  * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing
+  * New parameter `--gt` disallows intra-sample events to collapse ([details](https://github.com/ACEnglish/truvari/wiki/collapse#--gt))
+  * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing ([details](https://github.com/ACEnglish/truvari/wiki/collapse#--intra))
   * Preserve phasing information when available
   * Faster O(n-1) algorithm instead of O(n^2)
   * Faster sub-chunking strategy makes smaller chunks of variants needing fewer comparisons
+  * Fixed non-determinism error in cases where multiple variants are at the same position and thus could be ordered differently.
 * `phab`
   * Correct sample handling with `--bSamples` `--cSamples` parameters
   * Faster generation of consensus sequence
