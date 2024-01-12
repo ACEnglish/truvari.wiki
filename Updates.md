@@ -1,5 +1,5 @@
 # Truvari 4.2
-*In Progress*
+*January 12, 2024*
 * `collapse`
   * New parameter `--gt` disallows intra-sample events to collapse ([details](https://github.com/ACEnglish/truvari/wiki/collapse#--gt))
   * New parameter `--intra` for consolidating SAMPLE information during intra-sample collapsing ([details](https://github.com/ACEnglish/truvari/wiki/collapse#--intra))
