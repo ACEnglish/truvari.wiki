@@ -6,7 +6,7 @@
   * Preserve phasing information when available
   * Faster O(n-1) algorithm instead of O(n^2)
   * Faster sub-chunking strategy makes smaller chunks of variants needing fewer comparisons
-  * Fixed rare non-determinism error in cases where multiple variants are at the same position and thus could be ordered differently.
+  * Fixed rare non-determinism error in cases where multiple variants are at the same position and equal qual/ac could be ordered differently.
 * `phab`
   * Correct sample handling with `--bSamples` `--cSamples` parameters
   * Faster generation of consensus sequence
