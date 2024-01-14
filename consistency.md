@@ -5,20 +5,24 @@ Running
 =======
 
 ```
-usage: consistency [-h] [-j] VCFs [VCFs ...]
+usage: consistency [-h] [-d] [-j] [-o OUTPUT] VCFs [VCFs ...]
 
 Over multiple vcfs, calculate their intersection/consistency.
 
 Calls will match between VCFs if they have a matching key of:
-    CHROM:POS ID REF ALT
+    CHROM POS ID REF ALT
 
 positional arguments:
-  VCFs        VCFs to intersect
+  VCFs                  VCFs to intersect
 
 optional arguments:
-  -h, --help  show this help message and exit
-  -j, --json  Output report in json format
+  -h, --help            show this help message and exit
+  -d, --no-dups         Disallow duplicate SVs
+  -j, --json            Output report in json format
+  -o OUTPUT, --output OUTPUT
+                        Write tsv of variant keys and their flag
 ```
+
 Example
 =======
 
@@ -29,7 +33,12 @@ truvari consistency fileA.vcf fileB.vcf fileC.vcf
 Matching Entries
 ================
 
-VCF entries will be considered matching if and only if they have an exact same key of `CHROM:POS ID REF ALT`. Because of this stringency, it is recommend that you compare the tp-base.vcf or fn.vcf results from each individual VCF's Truvari output.
+VCF entries will be considered matching if and only if they have an exact same key of `CHROM POS ID REF ALT`. Because of this stringency, it is recommend that you compare the tp-base.vcf or fn.vcf results from each individual VCF's Truvari output. The key and flags can be written with the `--output` option.
+
+Duplicates
+==========
+
+If there are VCFs with duplicate keys, they are handled by appending a e.g. `.1` to the key. If you'd like to ignore duplicates, just add `--no-dups`
 
 Output Report
 =============
