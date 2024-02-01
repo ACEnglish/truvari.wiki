@@ -20,14 +20,14 @@ After making a `bench` result:
 ```bash
 truvari bench -b base.vcf.gz -c comp.vcf.gz --includebed hc_regions.bed -o result/
 ```
-Use `refine` on the `result/` analyzing only the regions with putative FP/FN that would benefit from alignment
+Use `refine` on the `result/` analyzing only the regions with putative FP/FN that would benefit from harmonization
 ```bash
 truvari refine -R -U -f ref.fa --regions result/candidate.refine.bed result/
 ```
 
 Tandem Repeats
 --------------
-For benchmarks such as the GIAB TR (source), a TR caller may analyze a different subset of regions. In order to avoid unnecessarily penalizing the performance with FNs from unanalyzed regions:
+For benchmarks such as the [GIAB TR](https://www.biorxiv.org/content/10.1101/2023.10.29.564632v1), a TR caller may analyze a different subset of regions. In order to avoid unnecessarily penalizing the performance with FNs from unanalyzed regions:
 
 ```bash
 truvari bench -b base.vcf.gz -c comp.vcf.gz --includebed hc_regions.bed -o result/
