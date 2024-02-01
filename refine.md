@@ -3,6 +3,8 @@ As described in the [[phab|phab]] documentation, a constraint on Truvari `bench`
 Quick Start
 ===========
 
+Basic
+-----
 After making a `bench` result:
 ```bash
 truvari bench -b base.vcf.gz -c comp.vcf.gz -o result/
@@ -10,6 +12,30 @@ truvari bench -b base.vcf.gz -c comp.vcf.gz -o result/
 Use `refine` on the `result/`
 ```bash
 truvari refine -r subset.bed -f ref.fa result/
+```
+
+Whole genome
+------------
+After making a `bench` result:
+```bash
+truvari bench -b base.vcf.gz -c comp.vcf.gz --includebed hc_regions.bed -o result/
+```
+Use `refine` on the `result/` analyzing only the regions with putative FP/FN that would benefit from alignment
+```bash
+truvari refine -R -U -f ref.fa --regions result/candidate.refine.bed result/
+```
+
+Tandem Repeats
+--------------
+For benchmarks such as the GIAB TR (source), a TR caller may analyze a different subset of regions. In order to avoid unnecessarily penalizing the performance with FNs from unanalyzed regions:
+
+```bash
+truvari bench -b base.vcf.gz -c comp.vcf.gz --includebed hc_regions.bed -o result/
+```
+
+Use `refine` on the `result/` analyzing only the `hc_regions.bed` covered by the TR caller's `tool_regions.bed`
+```
+truvari refine -f ref.fa --regions tool_regions.bed result/
 ```
 
 Output
