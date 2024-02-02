@@ -1,3 +1,10 @@
+# Truvari 4.2.1
+*In Progress*
+* `collapse`
+  * Faster handling of genotype data for `--gt` and `--keep common`
+* general
+  * Fix to bed end position bug for including variants ([details](https://github.com/ACEnglish/truvari/issues/193))
+
 # Truvari 4.2
 *January 12, 2024*
 * `collapse`
