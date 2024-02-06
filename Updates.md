@@ -1,5 +1,5 @@
 # Truvari 4.2.1
-*In Progress*
+*February 6, 2024*
 * `collapse`
   * Faster handling of genotype data for `--gt` and `--keep common`
 * general
