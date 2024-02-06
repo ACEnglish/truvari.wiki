@@ -4,6 +4,7 @@
   * Faster handling of genotype data for `--gt` and `--keep common`
 * general
   * Fix to bed end position bug for including variants ([details](https://github.com/ACEnglish/truvari/issues/193))
+  * Fix to Dockerfile
 * `refine`
   * Changes to `--recount` that accompany the fix to bed end positions.
 * New command `ga4gh` to convert Truvari results into GA4GH truth/query VCFs with intermediates tags
