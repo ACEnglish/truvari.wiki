@@ -2,7 +2,7 @@
 *in progress*
 * `refine`
   * Assures variants are sequence resolved before incorporating into consensus
-  * `bench --pass --sizemax` parameters are used when building consensus for a region
+  * `bench --passonly --sizemax` parameters are used when building consensus for a region. Useful for `refine --use-original-vcfs`
   * When a refined region has more than 5k variants, it is skipped and a warning of the region is written to the log
 * general
   * Dynamic bed/vcf parsing tries to choose faster of streaming/fetching variants
