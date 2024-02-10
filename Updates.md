@@ -1,5 +1,9 @@
 # Truvari 4.2.2
 *in progress*
+* `collapse`
+  * Fewer comparisons needed per-chunk on average
+* `bench`
+  * Faster result at the sacrifice of less complete annotations with `--short` flag
 * `refine`
   * Assures variants are sequence resolved before incorporating into consensus
   * `bench --passonly --sizemax` parameters are used when building consensus for a region. Useful for `refine --use-original-vcfs`
