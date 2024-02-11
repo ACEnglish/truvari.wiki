@@ -14,7 +14,7 @@ Manual Installation
 ===================
 To build Truvari directly, clone the repository and switch to a specific tag.
 ```
-git clone https://github.com/spiralgenetics/truvari.git
+git clone https://github.com/ACEnglish/truvari.git
 git checkout tags/v3.0.0
 python3 -m pip install .
 ```
