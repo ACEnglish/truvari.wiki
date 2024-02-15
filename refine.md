@@ -14,6 +14,8 @@ Use `refine` on the `result/`
 truvari refine -r subset.bed -f ref.fa result/
 ```
 
+The regions spanned by `subset.bed` should be shorter and focused around the breakpoints of putative FNs/FPs. Haplotypes from these boundaries are fed into a realignment procedure which can take an extremely long time on e.g entire chromosomes. Also, the genotypes within these regions must be phased.
+
 Whole genome
 ------------
 After making a `bench` result:
