@@ -3,6 +3,7 @@
 * `collapse`
   * Fewer comparisons needed per-chunk on average
   * Fixed `--chain` functionality ([details](https://github.com/ACEnglish/truvari/issues/196))
+  * Fixed `--gt` consolidation of format fields
 * `bench`
   * Faster result at the cost of less complete annotations with `--short` flag
 * `refine`
