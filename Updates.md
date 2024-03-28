@@ -1,5 +1,6 @@
 # Truvari 4.2.2
-*in progress*
+*March 28, 2024*
+
 * `collapse`
   * Fewer comparisons needed per-chunk on average
   * Fixed `--chain` functionality ([details](https://github.com/ACEnglish/truvari/issues/196))
