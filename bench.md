@@ -236,8 +236,10 @@ This VCF makes different results depending on the `--pick` parameter
 
 Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctseq 0`
 
---sizemin and --sizefilt
-========================
+Size filtering
+==============
+
+`--sizemax` is the maximum size of a base or comparison call to be considered.
 
 `--sizemin` is the minimum size of a base call to be considered.  
 
