@@ -54,3 +54,19 @@ The default branch is `develop`, which holds in-development changes. This is for
 Docker
 ======
 See [Development](https://github.com/spiralgenetics/truvari/wiki/Development#docker) for details on building a docker container.
+
+edlib error
+===========
+Some environments have a hard time installing edlib due to a possible cython bug ([source](https://bugs.launchpad.net/ubuntu/+source/cython/+bug/2006404)). If you seen an error such as the following:
+```
+edlib.bycython.cpp:198:12: fatal error: longintrepr.h: No such file or directory
+     198 |  #include "longintrepr.h"
+```
+
+One method to prevent the error message is to run the following commands ([source](https://github.com/Martinsos/edlib/issues/212))
+```bash
+python3 -m venv my_env
+source my_env/bin/activate
+python3 -m pip install --no-cache-dir cython setuptools wheel
+EDLIB_USE_CYTHON=1 python3 -m pip install truvari --no-cache
+```
