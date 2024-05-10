@@ -27,7 +27,7 @@ For example, consider two vcfs:
 This VCF can then be collapsed to allow 'fuzzier' matching than the exact merge just performed.
 
 ```bash
-truvari collapse -i merge.vcf.gz -o truvari_merge.vcf -c truvari_collapsed.vcf -f /path/to/reference.fa
+truvari collapse -i merge.vcf.gz -o truvari_merge.vcf -c truvari_collapsed.vcf
 ```
 
 For example, if we collapsed our example merge.vcf by matching any calls within 3bp, we'd create:
