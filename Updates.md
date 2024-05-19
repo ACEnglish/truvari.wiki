@@ -1,3 +1,11 @@
+# Truvari 4.2.3
+*in progress*
+* general
+  * Propagating MAFFT errors ([#204](https://github.com/ACEnglish/truvari/issues/204))
+  * FIPS compliance ([#205](https://github.com/ACEnglish/truvari/issues/205))
+  * Allow csi-indexed vcf files ([#209](https://github.com/ACEnglish/truvari/issues/209))
+  * bcftools sort tempfile ([#213](https://github.com/ACEnglish/truvari/issues/213))
+
 # Truvari 4.2.2
 *March 28, 2024*
 
