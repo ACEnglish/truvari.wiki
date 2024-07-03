@@ -40,7 +40,7 @@ For example, if we collapsed our example merge.vcf by matching any calls within 
 
 --choose behavior
 =================
-When collapsing, the default `--choose` behavior is to take the first variant from a cluster to
+When collapsing, the default `--choose` behavior is to take the `first` variant by position from a cluster to
 be written to the output while the others will be placed in the collapsed output. 
 Other choosing options are `maxqual` (the call with the highest quality score) or `common` (the call with the highest minor allele count).
 
