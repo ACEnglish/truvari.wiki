@@ -1,6 +1,9 @@
-# Truvari 4.2.3
+# Truvari 4.3.0
 *in progress*
+* `refine` & `stratify`
+  * Fixed variant and bed boundary overlapping issue 
 * general
+  * Definition of variants within a region now includes replacement style from TR callers having an anchor base 1bp upstream of catalog/includebed regions
   * Propagating MAFFT errors ([#204](https://github.com/ACEnglish/truvari/issues/204))
   * FIPS compliance ([#205](https://github.com/ACEnglish/truvari/issues/205))
   * Allow csi-indexed vcf files ([#209](https://github.com/ACEnglish/truvari/issues/209))
