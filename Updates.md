@@ -1,5 +1,5 @@
 # Truvari 4.3.0
-*in progress*
+*July 31, 2024*
 * `refine` & `stratify`
   * Fixed variant and bed boundary overlapping issue 
 * general
