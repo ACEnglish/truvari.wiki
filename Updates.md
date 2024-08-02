@@ -1,7 +1,7 @@
 # Truvari 4.3.1
 *in progress*
 * `bench`
-  * Correctly filtering `ALT=*` alleles
+  * Correctly filtering `ALT=*` alleles ([details](https://github.com/ACEnglish/truvari/discussions/219))
 
 # Truvari 4.3.0
 *July 31, 2024*
