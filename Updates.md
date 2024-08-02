@@ -1,3 +1,8 @@
+# Truvari 4.3.1
+*in progress*
+* `bench`
+  * Correctly filtering `ALT=*` alleles
+
 # Truvari 4.3.0
 *July 31, 2024*
 * `refine` & `stratify`
