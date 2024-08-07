@@ -2,6 +2,9 @@
 *in progress*
 * `bench`
   * Correctly filtering `ALT=*` alleles ([details](https://github.com/ACEnglish/truvari/discussions/219))
+* `stratify`
+  * Default behavior is to count variants within ([#221](https://github.com/ACEnglish/truvari/issues/221))
+
 
 # Truvari 4.3.0
 *July 31, 2024*
