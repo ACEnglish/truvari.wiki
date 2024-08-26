@@ -1,7 +1,8 @@
 # Truvari 4.3.1
 *in progress*
 * `bench`
-  * Correctly filtering `ALT=*` alleles ([details](https://github.com/ACEnglish/truvari/discussions/219))
+  * Correctly filtering `ALT=*` alleles ([details](https://github.com/ACEnglish/truvari/discussions/219)) and monomorphic reference
+    * including test coverage this time
 * `stratify`
   * Default behavior is to count variants within ([#221](https://github.com/ACEnglish/truvari/issues/221))
 
