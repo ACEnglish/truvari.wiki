@@ -5,6 +5,8 @@
     * including test coverage this time
 * `stratify`
   * Default behavior is to count variants within ([#221](https://github.com/ACEnglish/truvari/issues/221))
+* `anno chunks`
+  * New command for identifying windows with a high number of SVs ([details](https://github.com/ACEnglish/truvari/wiki/Collapse-on-Regions-with-a-High%E2%80%90Density-of-SVs))
 
 
 # Truvari 4.3.0
