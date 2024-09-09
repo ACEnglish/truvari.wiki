@@ -1,10 +1,12 @@
 # Truvari 4.3.1
-*in progress*
+*September 9, 2024*
 * `bench`
   * Correctly filtering `ALT=*` alleles ([details](https://github.com/ACEnglish/truvari/discussions/219)) and monomorphic reference
     * including test coverage this time
 * `stratify`
   * Default behavior is to count variants within ([#221](https://github.com/ACEnglish/truvari/issues/221))
+* `collapse`
+  * Faster sub-chunking operations by dropping use of pyintervaltree
 * `anno chunks`
   * New command for identifying windows with a high number of SVs ([details](https://github.com/ACEnglish/truvari/wiki/Collapse-on-Regions-with-a-High%E2%80%90Density-of-SVs))
 
