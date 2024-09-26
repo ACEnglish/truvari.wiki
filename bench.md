@@ -197,7 +197,7 @@ Where `a1_seq1` is the longer of the REF or ALT allele.
 ## SVs without sequences
 
 If the base or comp vcfs do not have sequence resolved calls (e.g. `<DEL>`, simply set `--pctseq=0` to turn off
-sequence comparison. The `--reference` does not need to be provided when not using sequence comparison. If
+sequence comparison. If
 `--pctseq != 0` and an unresolved SV is encountered, a warning will be raised and the variant will not be compared.
 
 Controlling the number of matches
