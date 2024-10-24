@@ -116,6 +116,12 @@ options:
   --debug               Verbose logging
 ```
 
+### Notes about the Adotto catalog
+If using an older version of Truvari (≤4.3.1) or adotto catalog v1.2, you may have incompatibility issues due to the 'repeat' field being named 'motif'. This can be fixed by running:
+```
+zcat adotto_TRregions_v1.2.bed.gz | cut -f1-3,18 | sed 's/"\[/[/g; s/"$//; s/""/"/g; s/"motif":/"repeat":/g' | bgzip > anno.trf.bed.gz
+```
+
 # truvari anno grm
 
 For every SV, we create a kmer over the the upstream and downstream reference and alternate breakpoints. 
