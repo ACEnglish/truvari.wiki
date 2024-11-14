@@ -1,7 +1,6 @@
 # Truvari 5.0
 *in progress*
 
-Finished
 * Reference context sequence comparison is now deprecated. (Needs docs)
 * Symbolic variants (`<DEL>`, `<INV>`, `<DUP>`) can now be resolved for sequence comparison when a `--reference` is provided. (Needs docs)
 * Redundant variants which are collapsed into kept variants now more clearly labeled (`--redundant-output` instead of `--collapsed-output`)
