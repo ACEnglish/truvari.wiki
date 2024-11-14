@@ -160,45 +160,15 @@ See [[refine wiki|refine]] for details.
 Comparing Sequences of Variants
 ===============================
 
-Truvari has implemented two approaches to compare variant sequences. The default comparison is called 'unroll'. Optionally, a `--reference` can be provided and Truvari will use the reference context of a pair of variants for comparison.
-
-## Unroll
-The method of giving a pair of calls the same reference context can be achieved using an 'unroll' method. For a formal description, see [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
+Two SV insertions could theoretically be at the exact same position and exact same size, but have completely different sequences. Truvari's high specificity when matching variants is due in large part to comparing sequences. The formal description for how truvari compares sequences (which we call unrolling) can be found in [this gist](https://gist.github.com/ACEnglish/1e7421c46ee10c71bee4c03982e5df6c). 
 
 The main idea is that in order to move variants upstream/downstream, the reference sequence flanking the variant will need to be moved downstream/upstream respectively. Or, to say this another way, we can think of the alternate sequences as being circular instead of linear. This means that in order to move the variant e.g. 1bp downstream for an INS, we could remove the first base from the ALT and append it to the end. So in the 'ab' example used to describe "Reference context" below, we only need to unroll the insertion at a position by the distance between it and another variant e.g. the INS `ab` at POS 2 becomes identical to the INS `ba` at POS 1 by rolling `2-1 = 1` bases from the start to the end.
 
-This unroll method has a number of benefits and a couple of considerations, including:
-* not needing a `--reference` for comparison, which saves I/O time
-* increasing the number of correctly matching SVs
-* decreasing the number of 'suspect' matches in smaller size regimes
-* providing a simpler pattern between PctSizeSimilarity and PctSeqSimilarity
-
-## Reference context
-For the reference context method, consider a hypothetical tandem repeat expansion of the reference sequence 'AB'. Here, we'll represent the 'insertion' sequence as lower-case 'ab', though it should be considered equivalent to 'AB'. Three equally valid descriptions of this 
-variant would be:
-
-```text
-#POS INS  Haplotype
-  0  ab   abAB
-  1  ba   AbaB
-  2  ab   ABab
-```
-
-Therefore, to compare the sequence similarity, Truvari builds the haplotypes over the range of a pair of calls'
-`min(starts):max(ends)` before making the the sequence change introduced by the variants. In python, this line 
-looks like:
-
-``` python
-hap1_seq = ref.get_seq(a1_chrom, start + 1, a1_start).seq + a1_seq + ref.get_seq(a1_chrom, a1_end + 1, end).seq
-```
-
-Where `a1_seq1` is the longer of the REF or ALT allele.
+As of truvari v5.0, the unroll method is the only supported sequence comparison technique
 
 ## SVs without sequences
 
-If the base or comp vcfs do not have sequence resolved calls (symbolic alleles such as `<DEL>`), simply set `--pctseq=0` to turn off
-sequence comparison. If
-`--pctseq != 0` and a symbolic SV is encountered, a warning will be raised and the variant will not be compared.
+As of truvari v5.0, some symbolic alts can be compared with sequence similarity turned on. `<DEL>`, `<INV>`, sequences will be filled in when a `--reference` is provided. Additionally, `<DUP>` variants can have their sequences filled in if `--dup-to-ins` is also provided. The duplications are assumed to be perfect copies of the reference range spanned by the SV and are placed as a point insertion at the start position. Alternatively, one can turn off sequence comparison and resolving of symbolic alts by specifying `--pctseq 0`.
 
 Controlling the number of matches
 =================================
