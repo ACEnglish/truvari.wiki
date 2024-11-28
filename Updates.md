@@ -4,6 +4,7 @@
 * Reference context sequence comparison is now deprecated. (Needs docs)
 * Symbolic variants (`<DEL>`, `<INV>`, `<DUP>`) can now be resolved for sequence comparison when a `--reference` is provided. The function for resolving the sequences is largely similar to [this discussion](https://github.com/ACEnglish/truvari/discussions/216)
 * Redundant variants which are collapsed into kept variants now more clearly labeled (`--redundant-output` instead of `--collapsed-output`)
+* Fixed 'Unknown error' caused by unset TMPDIR ([#229](https://github.com/ACEnglish/truvari/issues/229) and [#245](https://github.com/ACEnglish/truvari/issues/245))
 
 # Truvari 4.3.1
 *September 9, 2024*
