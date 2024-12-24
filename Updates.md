@@ -3,7 +3,8 @@
 
 * Reference context sequence comparison is now deprecated. (Needs docs)
 * Symbolic variants (`<DEL>`, `<INV>`, `<DUP>`) can now be resolved for sequence comparison when a `--reference` is provided. The function for resolving the sequences is largely similar to [this discussion](https://github.com/ACEnglish/truvari/discussions/216)
-* Redundant variants which are collapsed into kept variants now more clearly labeled (`--redundant-output` instead of `--collapsed-output`)
+* Redundant variants which are collapsed into kept (a.k.a. removed) variants now more clearly labeled (`--removed-output` instead of `--collapsed-output`)
+* Improved sequence similarity calculation by also checking lexicographically minimum rotation's similarity.
 * Fixed 'Unknown error' caused by unset TMPDIR ([#229](https://github.com/ACEnglish/truvari/issues/229) and [#245](https://github.com/ACEnglish/truvari/issues/245))
 * Fixes to minor record keeping bugs in refine/ga4gh better ensure all variants are counted/preserved
 
