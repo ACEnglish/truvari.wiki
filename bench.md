@@ -166,9 +166,9 @@ The main idea of rotating sequences is that in order to move variants upstream/d
 
 As of truvari v5.0, the unroll method is the only supported sequence comparison technique
 
-## SVs without sequences
+## Symbolic alleles
 
-As of truvari v5.0, some symbolic alts can be compared with sequence similarity turned on. `<DEL>`, `<INV>`, sequences will be filled in when a `--reference` is provided. Additionally, `<DUP>` variants can have their sequences filled in if `--dup-to-ins` is also provided. The duplications are assumed to be perfect copies of the reference range spanned by the SV and are placed as a point insertion at the start position. Alternatively, one can turn off sequence comparison and resolving of symbolic alts by specifying `--pctseq 0`.
+As of truvari v5.0, some symbolic alts can be compared with sequence similarity turned on. `<DEL>`, `<INV>`, sequences will be filled in when a `--reference` is provided. Additionally, `<DUP>` variants can have their sequences filled in if `--dup-to-ins` is also provided. The duplications are assumed to be perfect copies of the reference range spanned by the SV and are placed as a point insertion at the start position. Alternatively, one can turn off sequence comparison and resolving of symbolic alts by specifying `--pctseq 0`. Additionally, Symbolic Alt sub-types are ignored e.g. `<DUP:TANDEM>` is considered just `<DUP>`.
 
 Controlling the number of matches
 =================================
