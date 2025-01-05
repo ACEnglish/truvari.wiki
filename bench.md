@@ -270,4 +270,4 @@ Breakend (BND) variants are compared by checking a few conditions using a single
 
 BND's will be annotated with in the truvari output with all of the same INFO fields, however, most fields will be None. The three populated fields are StartDistance (baseline minus comparison POS), EndDistance (baseline minus comparison join position), and TruScore which describes the percent of the allowed distance needed to find this match (`(1 - ((abs(StartDistance) + abs(EndDistance)) / 2) / bnddist) * 100`)
 
-BNDs do not use the `--typeignore` parameter and can only match to other BNDs, meaning there is no attempt to infer that a BND represents the same event as an e.g. DEL.  BND comparison can be turned off by setting `--bnddist -1`
+BNDs do not use the `--typeignore` parameter and can only match to other BNDs, meaning there is no attempt to infer that a BND represents the same event as an e.g. DEL.  BND comparison can be turned off by setting `--bnddist -1` Single-end BNDs (e.g. ALT=`TTT.`) are still ignored.
