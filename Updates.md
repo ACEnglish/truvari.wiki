@@ -8,7 +8,7 @@
 * Fixed 'Unknown error' caused by unset TMPDIR ([#229](https://github.com/ACEnglish/truvari/issues/229) and [#245](https://github.com/ACEnglish/truvari/issues/245))
 * Fixes to minor record keeping bugs in refine/ga4gh better ensure all variants are counted/preserved
 * BND variants are now compared by bench ([details](https://github.com/ACEnglish/truvari/wiki/bench#bnd-comparison))
-* Matching annotations (e.g. `PctSeqSimilarity`) that are `None` are no longer added to outputs for cleaner.
+* Cleaner outputs by not writing matching annotations (e.g. `PctSeqSimilarity`) that are `None`
 
 # Truvari 4.3.1
 *September 9, 2024*
