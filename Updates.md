@@ -9,6 +9,7 @@
 * Fixes to minor record keeping bugs in refine/ga4gh better ensure all variants are counted/preserved
 * BND variants are now compared by bench ([details](https://github.com/ACEnglish/truvari/wiki/bench#bnd-comparison))
 * Cleaner outputs by not writing matching annotations (e.g. `PctSeqSimilarity`) that are `None`
+* Major refactor of Truvari package API for easy reuse of SV comparison functions ([details](https://truvari.readthedocs.io/en/latest/))
 
 # Truvari 4.3.1
 *September 9, 2024*
