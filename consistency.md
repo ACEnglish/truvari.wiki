@@ -177,3 +177,8 @@ Below is a consistency report in json format.
     ]
 }
 ```
+
+Output TSV
+==========
+
+When given a `--output`, a TSV is written which holds the variant key used for comparison (first 5 columns of the VCF entry), the FLAG corresponding to the 'group' in the main output (e.g. FLAG 3 == group 0011), and a COUNT of how many VCFs the key was found in.
