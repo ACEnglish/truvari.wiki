@@ -174,6 +174,20 @@ Symbolic Alt sub-types are ignored e.g. `<DUP:TANDEM>` is considered just `<DUP>
 
 Truvari can replace the symbolic alt of resolved SVs in the output VCF with the parameter `--write-resolved`. 
 
+BND Comparison
+==============
+Breakend (BND) variants are compared by checking a few conditions using a single threshold of `--bnddist` which holds the maximum distance around a breakpoint position to search for a match. Similar to the `--refdist` parameter, truvari looks for overlaps between the `dist` 'buffered' boundaries (e.g. `overlaps( POS_base - dist, POS_base + dist, POS_comp - dist, POS_comp + dist)` 
+
+The baseline and comparison BNDs' POS and their joined position must both be within `--bnddist` to be a match candidate (i.e. no partial matches). Furthermore, the direction and strand of the two BNDs must match, for example `t[p[` (piece extending to the right of p is joined after t) only matches with `t[p[` and won't match to `[p[t` (reverse comp piece extending right of p is joined before t). 
+
+BND's are annotated in the truvari output with fields:  StartDistance (baseline minus comparison POS); EndDistance (baseline minus comparison join position);  TruScore which describes the percent of the allowed distance needed to find this match (`(1 - ((abs(StartDistance) + abs(EndDistance)) / 2) / (bnddist*2)) * 100`). For example, two BNDs 20bp apart with bnddist of 100 makes a score of 90.
+
+Another complication for matching BNDs is that they may represent an event which could be 'resolved' in another VCFs. For example, a tandem duplication between `start-end` could be represented as two BNDs of `start to N[{chrom}:{end}[` and `end to ]{self.chrom}:{start}]N`. Therefore, truvari also attempts to compare symbolic alt SVs (ALT = `<DEL>`, `<INV>`, `<DUP>`) to a BND by decomposing the symbolic alt into its breakpoints. These decomposed BNDs are then each checked against a comparison BND and the highest TruScore match kept. 
+
+Note that DUPs are always decomposed to DUP:TANDEM breakpoints. Note that with `--pick single`, a decomposed SV will only match to one BND, so `--pick multi` is recommended to ensure all BNDs will match to a single decomposed SV.
+
+BND comparison can be turned off by setting `--bnddist -1`. Symbolic ALT decomposition can be turned off with `--no-decompose`. Single-end BNDs (e.g. ALT=`TTT.`) are still ignored.
+
 Controlling the number of matches
 =================================
 
@@ -257,6 +271,9 @@ See this [discussion](https://github.com/ACEnglish/truvari/discussions/99)for de
 Methodology
 ===========
 Here is a high-level pseudocode description of the steps Truvari bench conducts to compare the two VCFs.
+
+![](https://github.com/acenglish/truvari/blob/develop/imgs/TruvariBenchMethod.png)
+
 ```
 * zip the Base and Comp calls together in sorted order
 * create chunks of all calls overlapping within ±`--chunksize` basepairs
@@ -266,12 +283,3 @@ Here is a high-level pseudocode description of the steps Truvari bench conducts 
 ** return them all as FNs/FPs 
 * use `--pick` method to sort and annotate variants with their best match
 ```
-![](https://github.com/acenglish/truvari/blob/develop/imgs/TruvariBenchMethod.png)
-
-BND Comparison
-==============
-Breakend (BND) variants are compared by checking a few conditions using a single threshold of `--bnddist` which holds the maximum distance between breakpoint positions to allow a match. The baseline and comparison BNDs' POS and their joined position must both be within `--bnddist` to be a match candidate. Furthermore, the direction and strand of the two BNDs must match, for example `t[p[` (piece extending to the right of p is joined after t) only matches with `t[p[` and won't match to `[p[t` (reverse comp piece extending right of p is joined before t). 
-
-BND's will be annotated with in the truvari output with all of the same INFO fields, however, most fields will be None. The three populated fields are StartDistance (baseline minus comparison POS), EndDistance (baseline minus comparison join position), and TruScore which describes the percent of the allowed distance needed to find this match (`(1 - ((abs(StartDistance) + abs(EndDistance)) / 2) / bnddist) * 100`)
-
-BNDs do not use the `--typeignore` parameter and can only match to other BNDs, meaning there is no attempt to infer that a BND represents the same event as an e.g. DEL.  BND comparison can be turned off by setting `--bnddist -1` Single-end BNDs (e.g. ALT=`TTT.`) are still ignored.
