@@ -168,7 +168,9 @@ As of truvari v5.0, the unroll method is the only supported sequence comparison 
 
 ## Symbolic alleles
 
-As of truvari v5.0, some symbolic alts can be compared with sequence similarity turned on. `<DEL>`, `<INV>`, sequences will be filled in when a `--reference` is provided. Additionally, `<DUP>` variants can have their sequences filled in if `--dup-to-ins` is also provided. The duplications are assumed to be perfect copies of the reference range spanned by the SV and are placed as a point insertion at the start position. Alternatively, one can turn off sequence comparison and resolving of symbolic alts by specifying `--pctseq 0`. 
+As of truvari v5.0, some symbolic alts can be compared with sequence similarity turned on. `<DEL>`, `<INV>` sequences will be filled in when a `--reference` is provided if the variant's size is smaller than `--max-resolve` (default 25kbp). Additionally, `<DUP>` variants can have their sequences filled in if `--dup-to-ins` is also provided. The duplications are assumed to be perfect copies of the reference range spanned by the SV and are placed as a point insertion at the start position. 
+
+Variants that are symbolic alts (even after attempting to resolve) can be compared with sequence resolved SVs, so there is no need to specify `--pctseq 0`. Note, however the `PctSeqSimilarity` field will not be populated.
 
 Symbolic Alt sub-types are ignored e.g. `<DUP:TANDEM>` is considered just `<DUP>`. 
 
