@@ -186,10 +186,16 @@ BND's are annotated in the truvari output with fields:  StartDistance (baseline 
 
 BND comparison can be turned off by setting `--bnddist -1`. Single-end BNDs (e.g. ALT=`TTT.`) are still ignored.
 
-Cross Representation Matching
+Cross-Representation Matching
 =============================
 
-Truvari considers there to be three possible representation styles of SVs. 1) Resolved: SVs with the full REF and ALT sequences, most frequently representing INS and DEL. 2) Symbolic: SVs without the REF or ALT sequences having an ALT of e.g. <DEL>, <DUP>, etc. 3) BNDs: SV breakends represented with the e.g. `t[p[` ALT field.  Comparing SVs across these representation styles have the following caveats:
+Truvari considers there to be three possible representation styles of SVs. 
+
+1. Resolved: SVs with the full REF and ALT sequences, most frequently representing INS and DEL. 
+2. Symbolic: SVs without the REF or ALT sequences having an ALT of e.g. `<DEL>, <DUP>`, etc. 
+3. BNDs: SV breakends represented with the e.g. `t[p[` ALT field.
+
+Comparing SVs across these representation styles have the following caveats:
 
 1. When comparing Resolved and Symbolic SVs, sequence similarity is turned off for thresholding matches. If a user provides a `--reference`, symbolic SVs shorter than the `--max-resolve` parameter (default 25kbp) can be turned into Resolved SVs [details in API docs](https://truvari.readthedocs.io/en/latest/truvari.package.html#truvari.VariantRecord.resolve) and therefore the sequence similarity thresholds are still enforced.
 2. When a BND is compared to a with Resolved or Symbolic SV, the SV is 'decomposed' into a set of BNDs and each is compared with the original BND. If any of the decomposed BNDs matches to the original BND, the Resolved/Symbolic SV and BND are considered matching. Details of SV decomposition are [in the API docs](https://truvari.readthedocs.io/en/latest/truvari.package.html#truvari.VariantRecord.decompose)
