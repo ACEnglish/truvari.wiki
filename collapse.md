@@ -40,6 +40,24 @@ For example, if we collapsed our example merge.vcf by matching any calls within 
     >> truvari_collapsed.vcf
     chr1 7 ... GT ./. 0/1    
 
+Symbolic Variants
+=================
+bcftools v1.18 (and presumably earlier versions, as well) may not handle symbolic variants correctly since it doesn't consider their END position. To correct for this, ensure that every input variant has a unique ID and use `bcftools merge -m id`. For example:
+```
+# A.vcf
+chr1	147022730	SV1	N	<DEL>	.	PASS	SVLEN=-570334;END=147593064
+# B.vcf
+chr1	147022730	SV2	N	<DEL>	.	PASS	SVLEN=-990414;END=148013144
+
+# bcftools merge -m none A.vcf B.vcf
+# Premature collapse
+chr1	147022730	SV1;SV2	N	<DEL>	.	PASS	SVLEN=-570334;END=147593064
+
+# bcftools merge -m id A.vcf B.vcf
+chr1	147022730	SV1	N	<DEL>	.	PASS	SVLEN=-570334;END=147593064
+chr1	147022730	SV2	N	<DEL>	.	PASS	SVLEN=-990414;END=148013144
+```
+
 --choose behavior
 =================
 When collapsing, the default `--choose` behavior is to take the `first` variant by position from a cluster to
