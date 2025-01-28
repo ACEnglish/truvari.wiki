@@ -43,7 +43,7 @@ For example, if we collapsed our example merge.vcf by matching any calls within 
 
 Symbolic Variants
 =================
-bcftools v1.18 (and presumably earlier versions, as well) may not handle symbolic variants correctly since it doesn't consider their END position. To correct for this, ensure that every input variant has a unique ID and use `bcftools merge -m id`. For example:
+bcftools may not handle symbolic variants correctly since it doesn't consider their END position. To correct for this, ensure that every input variant has a unique ID and use `bcftools merge -m id`. For example:
 ```
 # A.vcf
 chr1	147022730	SV1	N	<DEL>	.	PASS	SVLEN=-570334;END=147593064
@@ -58,6 +58,8 @@ chr1	147022730	SV1;SV2	N	<DEL>	.	PASS	SVLEN=-570334;END=147593064
 chr1	147022730	SV1	N	<DEL>	.	PASS	SVLEN=-570334;END=147593064
 chr1	147022730	SV2	N	<DEL>	.	PASS	SVLEN=-990414;END=148013144
 ```
+
+This bug has been replicated with bcftools 1.18 and 1.21.
 
 --choose behavior
 =================
