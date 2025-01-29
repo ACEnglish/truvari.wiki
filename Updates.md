@@ -1,3 +1,14 @@
+# Truvari 5.0.1
+*in progress*
+* Fix BND bugs
+  * pysam.VariantFile.allele_variant_types falsely identified some BNDs as INDELs, causing incorrect filtering by Truvari
+  * SVs Decomposed to BNDs strandedness flipped to be more representative of original SV
+* `collapse`
+  * Add `--dup-to-ins`
+* misc
+  * Long SV roll limit speeds - ≥500bp, rolling is turned off
+  * truvari.VariantRecord.within edge case fix
+
 # Truvari 5.0
 *January 9, 2025*
 
