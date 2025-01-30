@@ -6,6 +6,8 @@
 * `collapse`
   * Add `--dup-to-ins`
 * misc
+  * unroll seqsim checks all directions
+  * Match sorting breaks seq/size ties with start/end distance
   * Long SV roll limit speeds - ≥500bp, rolling is turned off
   * `truvari.VariantRecord.within` edge case fix
 
