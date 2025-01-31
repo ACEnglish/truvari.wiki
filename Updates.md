@@ -5,6 +5,8 @@
   * SVs Decomposed to BNDs strandedness flipped to be more representative of original SV
 * `collapse`
   * Add `--dup-to-ins`
+  * Fixed bug where regions with >100 variants would sometimes not have all variants compared
+  * `--chain` functionality now capped to do only 1 transitive match, preventing uncontrolled over-merging
 * misc
   * unroll seqsim checks all directions
   * Match sorting breaks seq/size ties with start/end distance
