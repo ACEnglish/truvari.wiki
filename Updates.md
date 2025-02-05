@@ -1,5 +1,5 @@
 # Truvari 5.1.1
-*in progress*
+*February 5, 2025*
 
 * `bench`
   *  new automatic hook into the refine step via `truvari bench --refine`
