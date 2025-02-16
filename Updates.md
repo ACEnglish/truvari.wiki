@@ -1,3 +1,11 @@
+# Truvari 5.2
+*in progress*
+
+* The default `--align` method for `phab` and `bench` switched to POA. See [discussion](https://github.com/ACEnglish/truvari/discussions/261) for details.
+* Fix bug in `--pick ac` where FN/FP variants were not being counted/output.
+* Fix `--dup-to-ins` Ticket [#258](https://github.com/ACEnglish/truvari/issues/258)
+* `ga4gh` now also writes a the variant count summary json
+
 # Truvari 5.1.1
 *February 5, 2025*
 
