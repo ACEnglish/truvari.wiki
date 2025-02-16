@@ -1,4 +1,4 @@
-# Truvari 5.2
+# Truvari 5.2.0
 *February 16, 2025*
 
 * The default `--align` method for `phab` and `bench` switched to POA. See [discussion](https://github.com/ACEnglish/truvari/discussions/261) for details.
