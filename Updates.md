@@ -1,3 +1,8 @@
+# Truvari 5.2.1
+*in progress*
+
+* Fixed FP BNDs being dropped [details](https://github.com/ACEnglish/truvari/discussions/263). 
+
 # Truvari 5.2.0
 *February 16, 2025*
 
