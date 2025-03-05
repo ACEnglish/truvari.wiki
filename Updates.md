@@ -3,6 +3,7 @@
 
 * Fixed FP BNDs being dropped [details](https://github.com/ACEnglish/truvari/discussions/263). 
 * Restore default `--sizemax` - Some callers make SVs that span the entire chromosome, which disrupts truvari's chunking strategy
+* Fixed `anno grpaf` header tags. Some tools (e.g. IGV) don't link Type before Number.
 
 # Truvari 5.2.0
 *February 16, 2025*
