@@ -146,7 +146,7 @@ The allele-count (AC) shows a 15% reduction in singletons and removal of all var
 Limitations
 -----------
 * Creating and aligning haplotypes is impractical for very long sequences and maybe practically impossible for entire human chromosomes. Therefore, `truvari phab` is recommended to only be run on sub-regions.
-* By giving the variants new representations, variant counts will likely change. 
+* By giving the variants new representations, variant counts will likely change and all original variant metadata (e.g. `FORMAT/DP`) is lost. 
 * `phab` should only be used on phased variants unless you really know what you're doing. While it can run on unphased variants, it isn't recommended. If regions contain unphased Hets or overlapping variants, it becomes more difficult to build an accurate haplotype from the variants, and in many cases the final constructed haplotype will not represent any sequence observed in a sample, which will create entirely false variants. So you can try out unphased variants, but proceed with caution.
 
 Timeouts
