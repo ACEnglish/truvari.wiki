@@ -10,6 +10,8 @@
   * Api refactor to facilitate phab.VCFtoHaplotypes
   * Much lower memory usage, especially for larger jobs
   * Much faster for larger jobs, maybe a tiny bit slower for small jobs
+* `bench`
+  * Can now run on vcfs without SAMPLE columns (e.g. annotation files)
 
 # Truvari 5.2.0
 *February 16, 2025*
