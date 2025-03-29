@@ -5,6 +5,11 @@
 * Restore default `--sizemax` - Some callers make SVs that span the entire chromosome, which disrupts truvari's chunking strategy
 * Fixed `anno grpaf` header tags. Some tools (e.g. IGV) don't link Type before Number.
 * Fixed edge case when iterating variants not inside regions
+* `phab`
+  * Progress bars and process pool monitoring for better stats tracking of possibly failed harmonization jobs
+  * Api refactor to facilitate phab.VCFtoHaplotypes
+  * Much lower memory usage, especially for larger jobs
+  * Much faster for larger jobs, maybe a tiny bit slower for small jobs
 
 # Truvari 5.2.0
 *February 16, 2025*
