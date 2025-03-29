@@ -155,3 +155,11 @@ Limitations
 * By giving the variants new representations, variant counts will likely change. 
 * Early testing on `phab` is on phased variants. While it can run on unphased variants, we can't yet recommend it. If regions contain unphased Hets or overlapping variants, it becomes more difficult to build a consensus sequence. So you can try out unphased variants, but proceed with caution.
 
+Timeouts
+--------
+Sometimes the haplotype alignment job can fail outside of python's control. For example, `abpoa` can log an error on jobs with a large number of haplotypes.
+```
+[SIMDMalloc] posix_memalign fail!
+Size: 274877906944, Error: ENOMEM
+```
+To prevent `phab` from waiting forever on that failed result, it enforces timeouts that default to 5 minutes. If a job hasn't finished in 5 minutes, it is killed if it isn't dead. To disable timeouts, execute `PHAB_TIMEOUT=-1 truvari phab ...`. Or set a custom timeout in minutes (e.g. 30) `PHAB_TIMEOUT=30 truvari phab`.
