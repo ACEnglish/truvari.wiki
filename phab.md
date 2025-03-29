@@ -143,11 +143,9 @@ The allele-count (AC) shows a 15% reduction in singletons and removal of all var
     1 150    1 81
 ```
 
-(TODO: pull the adotto TR region annotations and run this example through `truvari anno trf`. I bet we'll get a nice spectrum of copy-diff of the same motif in the `phab` calls.)
-
 `--align`
 =========
-By default, `phab` will make the haplotypes and use an external call `mafft` to perform a multiple sequence alignment between them and the reference to harmonize the variants. While this is the most accurate alignment technique, it isn't fast. If you're willing to sacrifice some accuracy for a huge speed increase, you can use `--align wfa`, which also doesn't require an external tool. Another option is `--align poa` which performs a partial order alignment which is faster than mafft but less accurate and slower than wfa but more accurate. However, `poa` appears to be non-deterministic which is not ideal for some benchmarking purposes.
+By default, `phab` will make the haplotypes and use `abpoa` to perform a multiple sequence alignment between them and the reference to harmonize variants. Note that `abpoa` may be non-deterministic in some cases.  Another available MSA algorithm is an external call `mafft` which can have its parameters customized via e.g. `--mafft-params "--maxiterate 1000"`. While `mafft` is likely a more accurate alignment technique, it isn't fast. If you're willing to sacrifice accuracy for a huge speed increase, you can use `--align wfa`. However, this isn't an MSA technique and instead independently aligns each haplotype, which will not produce the most parsimonious set of variants.
 
 Limitations
 -----------
