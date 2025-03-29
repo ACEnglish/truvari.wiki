@@ -162,4 +162,11 @@ Sometimes the haplotype alignment job can fail outside of python's control. For 
 [SIMDMalloc] posix_memalign fail!
 Size: 274877906944, Error: ENOMEM
 ```
-To prevent `phab` from waiting forever on that failed result, it enforces timeouts that default to 5 minutes. If a job hasn't finished in 5 minutes, it is killed if it isn't dead. To disable timeouts, execute `PHAB_TIMEOUT=-1 truvari phab ...`. Or set a custom timeout in minutes (e.g. 30) `PHAB_TIMEOUT=30 truvari phab`.
+To prevent `phab` from waiting forever on that failed result, it enforces timeouts that default to 5 minutes. If a job hasn't finished in 5 minutes, it is killed if it isn't dead. Users can set custom timeout limits via:
+
+```bash
+# disable timeouts, execute 
+PHAB_TIMEOUT=-1 truvari phab ...
+# 30 minute timeout
+PHAB_TIMEOUT=30 truvari phab ...
+```
