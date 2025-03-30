@@ -3,16 +3,16 @@
 
 * Fixed FP BNDs being dropped [details](https://github.com/ACEnglish/truvari/discussions/263). 
 * Restore default `--sizemax` - Some callers make SVs that span the entire chromosome, which disrupts truvari's chunking strategy
-* Fixed `anno grpaf` header tags. Some tools (e.g. IGV) don't link Type before Number.
-* Fixed edge case when iterating variants not inside regions
 * `phab`
   * Can now harmonize samples' variants across any number of VCFs. This entails a UI change of no more `-b/-c`.
-  * Progress bars and process pool monitoring for better stats tracking of possibly failed harmonization jobs
-  * Api refactor to programmatically build haplotypes with `phab.VCFtoHaplotypes` or call `from truvari import phab; phab.run_poa`
+  * Progress bars and process pool monitoring for better tracking of failed harmonization jobs
+  * Api refactor to programmatically build haplotypes with `phab.VCFtoHaplotypes` and other phab functions
   * Much lower memory usage, especially for larger jobs
   * Much faster for larger jobs, maybe a tiny bit slower for small jobs
 * `bench`
   * Can now run on vcfs without SAMPLE columns (e.g. annotation files)
+* Fixed `anno grpaf` header tags. Some tools (e.g. IGV) don't link Type before Number.
+* Fixed edge case when iterating variants not inside regions
 
 # Truvari 5.2.0
 *February 16, 2025*
