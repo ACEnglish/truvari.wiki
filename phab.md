@@ -149,18 +149,15 @@ Limitations
 * By giving the variants new representations, variant counts will likely change and all original variant metadata (e.g. `FORMAT/DP`) is lost. 
 * `phab` should only be used on phased variants unless you really know what you're doing. While it can run on unphased variants, it isn't recommended. If regions contain unphased Hets or overlapping variants, it becomes more difficult to build an accurate haplotype from the variants, and in many cases the final constructed haplotype will not represent any sequence observed in a sample, which will create entirely false variants. So you can try out unphased variants, but proceed with caution.
 
-Timeouts
---------
+Failed Jobs
+-----------
 Sometimes the haplotype alignment job can fail outside of python's control. For example, `abpoa` can log an error on jobs with a large number of haplotypes.
 ```
 [SIMDMalloc] posix_memalign fail!
 Size: 274877906944, Error: ENOMEM
 ```
-To prevent `phab` from waiting forever on that failed result, it enforces timeouts that default to 5 minutes. If a job hasn't finished in 5 minutes, it is killed if it isn't dead. Users can set custom timeout limits via:
+Phab will monitor these processes and catch their errors. Therefore, it is possible for phab to have an exit status of 0, even though some (or even all) of the harmonization tasks did not complete. The variants inside these failed regions will not be in the output vcf. 
 
-```bash
-# disable timeouts, execute 
-PHAB_TIMEOUT=-1 truvari phab ...
-# 30 minute timeout
-PHAB_TIMEOUT=30 truvari phab ...
-```
+`--no-dedup`
+------------
+By default, phab will only harmonize one representation of each observed haplotype. This gives huge performance boosts and produces identical results for `--align wfa/poa`. However, `mafft` results are not identical between when deduplicating haplotypes because it considers the relative weight of sequences based on their frequency.
