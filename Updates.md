@@ -1,5 +1,5 @@
 # Truvari 5.3
-*in progress*
+*April 21, 2025*
 
 * Fixed FP BNDs being dropped [details](https://github.com/ACEnglish/truvari/discussions/263). 
 * Restore default `--sizemax` - Some callers make SVs that span the entire chromosome, which disrupts truvari's chunking strategy
