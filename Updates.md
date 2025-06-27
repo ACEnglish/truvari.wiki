@@ -2,6 +2,7 @@
 *in progress*
 
 * `truvari.VariantRecord.allele_freq_annos` now stores the results to speed up reuse in e.g. `collapse`.
+* UI Improvements
 
 # Truvari 5.3
 *April 21, 2025*
