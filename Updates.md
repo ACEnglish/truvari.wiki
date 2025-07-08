@@ -3,6 +3,7 @@
 
 * `truvari.VariantRecord.allele_freq_annos` now stores the results to speed up reuse in e.g. `collapse`.
 * UI Improvements
+* Fix bug where resolved symbolic variants without `INFO/SVLEN` were being mis-sized during comparison (#284)
 
 # Truvari 5.3
 *April 21, 2025*
