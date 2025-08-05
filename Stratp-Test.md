@@ -28,14 +28,14 @@ The columns in the stratp report are:
 #### How to interpret stratp_test output
 As an example, consider the below, truncated StratP test report
 
-| feature   | value           | acc    | delta     | q1       | q50     | q99     | obs   | pval   | adj_pval | reject |
-| --------- | --------------- | ------ | --------- | -------- | ------- | ------- | ----- | ------ | -------- | ------ |
-| VAF_bin   | SomaticLow(<5%) | 0.140  | -111.7586 | -22.653  | -0.0418 | 22.6734 | 13184 | 0.0    | 0.0      | True   |
-| isolated  | False           | 0.391  | -49.437   | -20.6976 | 0.0522  | 21.1852 | 12401 | 0.0    | 0.0      | True   |
-| svtype    | INS             | 0.4985 | -18.8122  | -21.0539 | -0.0179 | 21.2513 | 20545 | 0.0182 | 0.1213   | False  |
-| szbin     | [200,300)       | 0.5299 | 2.3111    | -31.8288 | -0.0405 | 31.6662 | 2546  | 0.5651 | 1.0      | False  |
-| svtype    | DEL             | 0.6264 | 18.8122   | -21.1796 | -0.0359 | 21.0722 | 13595 | 0.9806 | 1.0      | False  |
-| VAF_bin   | GermlineHom     | 0.9446 | 72.259    | -24.9471 | -0.0244 | 24.533  | 5308  | 1.0    | 1.0      | False  |
+| feature   | value           | acc    | obs   | delta     | q1       | q50     | q99     | pval   | adj_pval | reject |
+| --------- | --------------- | ------ | ----- | --------- | -------- | ------- | ------- | ------ | -------- | ------ |
+| VAF_bin   | SomaticLow(<5%) | 0.140  | 13184 | -111.7586 | -22.653  | -0.0418 | 22.6734 | 0.0    | 0.0      | True   |
+| isolated  | False           | 0.391  | 12401 | -49.437   | -20.6976 | 0.0522  | 21.1852 | 0.0    | 0.0      | True   |
+| svtype    | INS             | 0.4985 | 20545 | -18.8122  | -21.0539 | -0.0179 | 21.2513 | 0.0182 | 0.1213   | False  |
+| szbin     | [200,300)       | 0.5299 | 2546  | 2.3111    | -31.8288 | -0.0405 | 31.6662 | 0.5651 | 1.0      | False  |
+| svtype    | DEL             | 0.6264 | 13595 | 18.8122   | -21.1796 | -0.0359 | 21.0722 | 0.9806 | 1.0      | False  |
+| VAF_bin   | GermlineHom     | 0.9446 | 5308  | 72.259    | -24.9471 | -0.0244 | 24.533  | 1.0    | 1.0      | False  |
 
 This report tells us that from top-to-bottom (lowest to highest p-value), we have ranked features on which the caller's
 accuracy is most dependent. For example, the top hit of `VAF_bin SomaticLow(<5%)` indicates that the
