@@ -31,6 +31,7 @@ Finally, Truvari does not handle multi-allelic VCF entries and as of v4.0 will t
   - [[refine|refine]]
   - [[segment|segment]]
   - [[stratify|stratify]]
+  - [[stratp|Stratp-Test]]
   - [[vcf2df|vcf2df]]
 - [[Development|Development]]
 - [[Citations|Citations]]
