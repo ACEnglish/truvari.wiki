@@ -1,4 +1,4 @@
-The StratP test identifieds variant stratifications that significantly impact a tool’s performance. The test evaluates whether a caller’s accuracy (e.g., recall) is dependent on a stratification by computing a directional enrichment score using expected counts under independence. P-values of the significance of this enrichment is then calculated via permutation-based resampling. This is necessary because variant features can co-occur non-randomly. For example, tandem repeats may more frequently contain insertions than deletions, creating imbalanced subgroups that could bias naive stratification analyses. By evaluating enrichment across groups defined by combinations of feature values and assessing significance through permutation, StratP helps mitigate such confounding effects without requiring explicit modeling of feature dependencies. The resulting p-values provide a robust, interpretable measure for prioritizing stratifications that are impactful to a tool.
+The StratP test identifies variant stratifications that significantly impact a tool’s performance. The test evaluates whether a caller’s accuracy (e.g., recall) is dependent on a stratification by computing a directional enrichment score using expected counts under independence. P-values of the significance of this enrichment is then calculated via permutation-based resampling. This is necessary because variant features can co-occur non-randomly. For example, tandem repeats may more frequently contain insertions than deletions, creating imbalanced subgroups that could bias naive stratification analyses. By evaluating enrichment across groups defined by combinations of feature values and assessing significance through permutation, StratP helps mitigate such confounding effects without requiring explicit modeling of feature dependencies. The resulting p-values provide a robust, interpretable measure for prioritizing stratifications that are impactful to a tool.
 
 The simplest way to start using the StratP test is to compare to SV benchmarks with pre-set stratifications. Currently available presets are from GIAB v1.1 SVs and the SMaHT MIMS SV benchmarks.
 
@@ -60,9 +60,11 @@ StratP starts by converting a truvari output directory into a pandas DataFrame v
 1. `--feature TruScore:w3`
 
 This will look for the minimum/maximum values of TruScore and then make 3 equal-width bins across the domain with `pd.cut(df['TruScore`], bins=3)`. The value 3 can be any integer that corresponds to the number of bins made.
+
 2. `--feature TruScore:f5` 
 
 This will look at the distribution of TruScore values and use `pd.qcut(df['TruScore'], q=5)` to make bins that have equal frequency of values in each. The value 5 can be any integer that corresponds to the number of bins made.
+
 3. `--feature TruScore:c0-70-80-95-100`
 
 This makes custom bins around the `-` delimited integers with `pd.cut(df['TruScore`], bins=[0, 70, 80, 95, 100])` The values for the bins can be any set of integers or floats.
@@ -79,5 +81,5 @@ Left tail corresponds to testing for stratifications that reduce accuracy wherea
 
 ## --states
 
-By default, strap will check the states for baseline SVs to identify the true/false variants per-group. This means it will only analyze the baseline SVs. For `--states comp`, it will only analyze the comparison SVs. 
+By default, strap will check the states for baseline SVs to identify the true/false variants per-group. This means it will only analyze the baseline SVs the the reported `acc` reflects recall. For `--states comp`, it will only analyze the comparison SVs and the reported `acc` reflects precision. 
 
