@@ -249,9 +249,12 @@ Note that multi-matching should be used with care. By allowing SVs to match mult
 
 Most SV benchmarks only report DEL and INS SVTYPEs. The flag `--dup-to-ins` will interpret SVs with SVTYPE == DUP to SVTYPE == INS. Note that DUPs generally aren't sequence resolved (i.e. the ALT isn't a sequence) like INS. Therefore, `--dup-to-ins` typically should be used without sequence comparison via `--pctseq 0`
 
-Size filtering
-==============
+Internal filtering
+===================
 
+Truvari will filter calls based on parameters as well as a few universal assumptions. These filters can be broken down into three types, size, location, and other.
+
+### Size Filtering
 `--sizemax` is the maximum size of a base or comparison call to be considered.
 
 `--sizemin` is the minimum size of a base call to be considered.  
@@ -269,6 +272,16 @@ This has the side effect of artificially inflating specificity. For example, if 
 above were below the similarity threshold, it would not be classified as a FP since it is below the `sizemin`
 threshold. So we're giving the call a better chance to be useful and less chance to be detrimental
 to final statistics.
+
+### Other Filters
+* Multi-allelic records are disallowed. 
+* Monomorphic reference sites (i.e. `ALT='.'`) are always filtered. 
+* If passonly is enabled and the entry does not have `FILTER` value of `PASS` or `.`, it is filtered.
+* If `no_ref` is set, the sample must be present in the entry e.g. `GT != 0/0 & GT != ./.`. 
+* Single-end BNDs are always filtered
+
+### Location Filter
+If an `--includebed` is provided, VCF entries' start and end must be within a single region. Additional documentation is below in the "Include Bed & VCF Header Contigs". A diagram illustrating the location possibilities is available [here](https://github.com/TimD1/vcfdist/wiki/03-Variant-Filtering#bed-region).
 
 Include Bed & VCF Header Contigs 
 ================================
