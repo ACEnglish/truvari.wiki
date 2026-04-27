@@ -181,6 +181,8 @@ Symbolic Alt sub-types are ignored e.g. `<DUP:TANDEM>` is considered just `<DUP>
 
 Truvari can replace the symbolic alt of resolved SVs in the output VCF with the parameter `--write-resolved`. 
 
+Note that symbolic allele VCF entries must have an `INFO/END` and/or a `INFO/SVLEN` in order to have their size determined according to the [truvari size logic](https://truvari.readthedocs.io/en/latest/truvari.package.html#truvari.VariantRecord.var_size).
+
 BND Comparison
 ==============
 Breakend (BND) variants are compared by checking a few conditions using a single threshold of `--bnddist` which holds the maximum distance around a breakpoint position to search for a match. Similar to the `--refdist` parameter, truvari looks for overlaps between the `dist` 'buffered' boundaries (e.g. `overlaps( POS_base - dist, POS_base + dist, POS_comp - dist, POS_comp + dist)` Additionally, if the CIPOS and and CIEND info tags are available in the entry, the e.g. POS is further buffered by `-abs(CIPOS[0])` and `+(abs(CIPOS[1])`.
