@@ -1,4 +1,4 @@
-We enjoy using [pandas](https://pandas.pydata.org/)/[seaborn](https://seaborn.pydata.org/) for python plotting, so we've made the command `truvari vcf2df`. This will turn a VCF into a pandas DataFrame and save it to a file using joblib. The resulting DataFrame will always have the columns:
+We enjoy using [pandas](https://pandas.pydata.org/)/[seaborn](https://seaborn.pydata.org/) for python plotting, so we've made the command `truvari vcf2df`. This will turn a VCF into a pandas DataFrame and save it to a file using joblib or parquet. The resulting DataFrame will always have the columns:
 * chrom: variant chromosome
 * start: 0-based start from pysam.VariantRecord.start
 * end: 0-based end from pysam.VariantRecord.stop
