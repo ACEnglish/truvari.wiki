@@ -1,5 +1,6 @@
 # Truvari 5.5.0
-*in progress*
+*September 19, 2026*
+
 * Fix `--no-consolidate` bug (#304)
 * Update pysam usage for new behavior (#307)
 * Add `mate_chrom` and `mate_pos` to `truvari vcf2df` for BND svtypes
