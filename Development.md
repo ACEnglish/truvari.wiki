@@ -51,8 +51,11 @@ Test the code and generate a coverage report with
 ```bash
 bash repo_utils/truvari_ssshtests.sh
 ```
+An individual tests can be run by adding its name as the first parameter to the above command.
 
 Truvari leverages github actions to perform these checks when new code is pushed to the repository. We've noticed that the actions sometimes hangs through no fault of the code. If this happens, cancel and resubmit the job. Once FuncTests are successful, it uploads an artifact of the `coverage html` report which you can download to see a line-by-line accounting of test coverage.
+
+Unittest are performed as part of the `truvari_ssshtests.sh`. To add a new unittest, simply create a new python file under `repo_utils/unittests/` with a `unittest.TestCase` class and add the import of that class to `repo_utils/unittests/__init__.py`.  Generally, each file (e.g. `repo_utils/unittests/test_phab.py`) should try to hold one test class and its own copy of any helper methods. The primary entry point for all unittests is `repo_utils/run_unittests.py`, however, this file shouldn't be edited. Run an individual unittest via e.g. `python3 repo_utils/run_unittests.py TestBoundaries`.
 
 # git flow
 
